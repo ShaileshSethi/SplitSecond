@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'none'; object-src 'none'">
+<title>Splitsecond · Timeline simulator</title>
+<style>__CSS__</style></head>
+<body>
+<header><div class="word row"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 7h6c9 0 7 18 16 18h4M3 25h6c9 0 7-18 16-18h4" stroke="#c3fa73" stroke-width="4" fill="none"/><path d="M18 3h7v8M18 21h7v8" transform="translate(4 0)" stroke="#c3fa73" stroke-width="3" fill="none"/></svg>Splitsecond</div><div class="meta row"><span class="dot"></span>Runs offline</div></header>
+<main>
+<section class="hero"><div class="meta tag">Offline simulator &nbsp;/&nbsp; Scripted example</div>
+<h1 id="title">Two agents. One claim.</h1>
+<p id="intro">A customer asks for help in chat and by email. Both agents see the same ₹2,000 order as unresolved. What happens if they act at the same time?</p></section>
+<div class="tools split"><div class="row"><span class="meta">Channels</span><div class="seg"><button id="two" aria-pressed="true">2 agents</button><button id="three" aria-pressed="false">3 agents</button></div></div>
+<button id="guard" role="switch" aria-checked="false">Limit to one resolution per claim <i aria-hidden="true"></i></button></div>
+<div class="layout">
+<section class="panel replay"><div class="split"><span class="meta" id="kind">Learned replay</span><span class="badge" id="status"></span></div>
+<h2 id="scenario">Order #4821</h2>
+<div id="steps"></div>
+<div class="rail"><button class="play" id="play">Replay</button><input type="range" min="0" max="4" value="4" id="scrub" aria-label="Current step"><span class="tiny" id="position"></span></div></section>
+<section class="panel"><div class="money"><div class="meta">Value issued · simulated</div><div aria-live="polite" class="total" id="money"></div>
+<div class="light" id="moneydesc"></div></div>
+<div class="line"></div>
+<div class="split"><strong class="count" id="failure"></strong><span class="tiny">Timelines</span></div>
+<div id="grid" aria-label="All possible action orders"></div>
+<div class="key"><span class="ok">● Within policy</span><span class="bad">× Duplicate</span><span>□ Selected</span></div>
+<p style="margin-top:12px" id="explain"></p>
+<div class="split export"><button class="textbtn" id="learn">Show learned replay</button><button class="textbtn" id="save">Save test JSON ↓</button></div>
+</section></div>
+<p class="note">Select any timeline to inspect it. Switch on the shared rule to replay the same actions. Counts describe every ordering in this small model. They do not estimate the likelihood of real incidents.</p>
+<details open><summary>What the AI learns</summary><div class="gridcopy">
+<article><b>Find the most expensive timing</b>A tiny reinforcement learning agent chooses which channel goes next. It earns a point for each extra resolution. After 2,000 simulated rounds in this browser, it replays its learned sequence. The chat, email and voice agents follow fixed two-step scripts. No language model is involved.</article>
+<article><b>Check the answer independently</b>A separate function lists all possible sequences in which every agent checks before acting. A shared rule makes checking and claiming the case one indivisible operation when an agent acts. Each resolution counts at the full order value. The demo assumes successful actions and one claim.</article>
+</div></details>
+<details><summary>How do I test my own agent?</summary><div class="gridcopy">
+<article><b>Connect a test copy</b>Open START_HERE.html in the full kit. Run <code>node tools/agents.mjs demo</code> to compare two example programs. The connected runner accepts trusted local JavaScript, Python and loopback adapters.</article>
+<article><b>Review a new run</b>Use an isolated, offline copy of your decision code without live credentials or tools. Inspect the failing step in the report, change your adapter or policy, then rerun the suite against the same cases. This page only simulates fixed scripts.</article>
+</div></details>
+</main><footer><span>Splitsecond / timeline simulator</span><span>Synthetic data only</span></footer>
+<script>
+__LAB__
+__UI__
+</script>
+<!-- Bundled fonts under the SIL Open Font License
+__OFL__
+-->
+</body></html>

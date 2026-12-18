@@ -1,0 +1,25 @@
+{
+  "name": "splitsecond-genhacks",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local decision testing and retesting for support agents, with a separate offline timeline simulator.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node tools/start.mjs",
+    "build": "node tools/build-site.mjs",
+    "build:offline": "node tools/build.mjs",
+    "check:site": "node tests/site.mjs",
+    "package": "node tools/package.mjs",
+    "verify": "node tools/verify-release.mjs",
+    "check:browser": "node tests/chrome.mjs",
+    "check:local": "node tools/check-local.mjs",
+    "test": "node tools/check.mjs",
+    "check": "node tools/check.mjs",
+    "accept:m1": "node tools/accept-m1.mjs",
+    "demo": "node tools/agents.mjs demo",
+    "check:python": "node tools/check-python.mjs",
+    "check:http": "node tools/check-http.mjs"
+  }
+}

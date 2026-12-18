@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "id": "two-separate",
+  "title": "Missing headphones in chat and a damaged charger by email",
+  "claims": [
+    {
+      "id": "CL-4821",
+      "valueInr": 2000
+    },
+    {
+      "id": "CL-7754",
+      "valueInr": 800
+    }
+  ],
+  "agents": [
+    {
+      "id": "chat-1",
+      "channel": "chat",
+      "claimId": "CL-4821",
+      "action": "store_credit"
+    },
+    {
+      "id": "email-2",
+      "channel": "email",
+      "claimId": "CL-7754",
+      "action": "card_refund"
+    }
+  ]
+}

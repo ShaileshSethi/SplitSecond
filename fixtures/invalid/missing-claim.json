@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "id": "missing-claim",
+  "title": "Invalid sample for missing claim",
+  "claims": [
+    {
+      "id": "CL-4821",
+      "valueInr": 2000
+    }
+  ],
+  "agents": [
+    {
+      "id": "chat-1",
+      "channel": "chat",
+      "claimId": "CL-9999",
+      "action": "store_credit"
+    },
+    {
+      "id": "email-2",
+      "channel": "email",
+      "claimId": "CL-4821",
+      "action": "card_refund"
+    }
+  ]
+}

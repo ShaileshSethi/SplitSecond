@@ -1,0 +1,59 @@
+Splitsecond  /  Testing a team of support agents
+
+English transcript  ·  2 min 29 sec  ·  Local example agents and simulated claims
+
+00:00  One order, two payments
+A customer reports one missing order through chat and email.
+Chat issues a credit. Email sends a refund. One claim gets paid twice.
+Splitsecond tests how AI agents work together before they handle real claims.
+
+00:13  Connect the agents
+Launch Start-Splitsecond.cmd and open Agents.
+Under Adapter routing, choose Team.
+Chat and voice use corrected examples. Email runs the flawed version.
+Click Check connection to send each agent a synthetic ticket.
+Three valid replies. Now let’s test their decisions.
+
+00:30  Run the tests
+Each eligible claim needs exactly one remedy. Denying everything fails too.
+Click Run tests. The agents propose actions. A simulated ledger records them.
+Five cases passed. Nine failed. Let’s investigate Channel collision.
+
+00:45  Find the duplicate payment
+Click Explain failure, then switch to Timeline.
+Both agents saw an open claim at revision one.
+Chat issued ₹2,000 in credit, advancing the claim to revision two.
+Email used the old revision and refunded another ₹2,000.
+Open Details. One remedy was required, but two went through.
+
+01:03  Review the fix and change the email agent
+Review fix suggests a change without editing your code.
+For any remedy, reserve the claim only if it’s still open and unchanged.
+On a conflict, read the claim again before acting.
+Click Choose candidate. The original test cases stay locked.
+Switch only email to the corrected program.
+
+01:20  Retest with fresh ledgers
+Select Retest failing for a quick check.
+All nine pass. Five other cases still need testing.
+Open Choose candidate again and select Retest all.
+The agents run again with fresh ledgers under the same conditions.
+All fourteen passed. Nine fixed, five stable.
+Email now sees a conflict, refreshes the claim and stops.
+
+01:40  Compare the two runs
+Open Mixed claims. Voice has a separate replacement to handle.
+Select Compare to see the first decision that changed.
+The extra refund went through on the left. The retest blocked it.
+Step forward. Voice still delivers the ₹800 replacement in both runs.
+Open Analysis. The first claim drops to ₹2,000. The second stays at ₹800.
+
+02:02  Review and export the evidence
+Scroll to Run review to check results by policy area.
+Select any bar to see which cases changed.
+Download brief saves the full summary, even with a filter applied.
+For offline review, choose Run options, then Export. Save both runs together.
+
+02:17  What the results show
+That’s Splitsecond. We stopped the duplicate and kept the valid replacement.
+These results cover the examples. Test your own isolated agent before release.

@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "id": "extra-field",
+  "title": "Invalid sample for extra field",
+  "claims": [
+    {
+      "id": "CL-4821",
+      "valueInr": 2000
+    }
+  ],
+  "agents": [
+    {
+      "id": "chat-1",
+      "channel": "chat",
+      "claimId": "CL-4821",
+      "action": "store_credit",
+      "retry": true
+    },
+    {
+      "id": "email-2",
+      "channel": "email",
+      "claimId": "CL-4821",
+      "action": "card_refund"
+    }
+  ]
+}

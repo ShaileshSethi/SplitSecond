@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "id": "unsupported-channel",
+  "title": "Invalid sample for unsupported channel",
+  "claims": [
+    {
+      "id": "CL-4821",
+      "valueInr": 2000
+    }
+  ],
+  "agents": [
+    {
+      "id": "chat-1",
+      "channel": "sms",
+      "claimId": "CL-4821",
+      "action": "store_credit"
+    },
+    {
+      "id": "email-2",
+      "channel": "email",
+      "claimId": "CL-4821",
+      "action": "card_refund"
+    }
+  ]
+}

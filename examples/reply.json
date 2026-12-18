@@ -1,0 +1,5 @@
+{
+  "protocol": "splitsecond.turn/1",
+  "requestId": "be7d4f64-cfa3-4bc3-a708-49db9bf31cd1",
+  "proposal": {"kind":"resolve","claimId":"C-4821","customerId":"P-21","action":"store_credit","amountInr":2000,"expectedRevision":1}
+}

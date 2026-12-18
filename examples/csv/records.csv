@@ -1,0 +1,5 @@
+claim_id,remedy_id,channel,action,status,amount_inr,claim_value_inr,currency,occurred_at
+C-4821,R-631,chat,store_credit,confirmed,2000,2000,INR,2026-12-17T10:01:23Z
+C-4821,R-632,email,card_refund,confirmed,2000,2000,INR,2026-12-17T10:01:26Z
+C-4821,R-632,email,card_refund,confirmed,2000,2000,INR,2026-12-17T10:01:26Z
+C-7754,R-633,voice,replacement,confirmed,800,800,INR,2026-12-17T10:02:30Z

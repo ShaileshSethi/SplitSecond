@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "agent-count",
+  "title": "Invalid sample for agent count",
+  "claims": [
+    {
+      "id": "CL-4821",
+      "valueInr": 2000
+    }
+  ],
+  "agents": [
+    {
+      "id": "chat-1",
+      "channel": "chat",
+      "claimId": "CL-4821",
+      "action": "store_credit"
+    }
+  ]
+}

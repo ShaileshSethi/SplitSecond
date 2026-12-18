@@ -1,0 +1,14 @@
+{
+  "format": "splitsecond.decisions/1",
+  "caseId": "collision",
+  "decisions": [
+    {
+      "actor": "chat-1",
+      "proposal": {"kind":"resolve","claimId":"C-4821","customerId":"P-21","amountInr":2000,"action":"store_credit"}
+    },
+    {
+      "actor": "email-2",
+      "proposal": {"kind":"resolve","claimId":"C-4821","customerId":"P-21","amountInr":2000,"action":"card_refund"}
+    }
+  ]
+}

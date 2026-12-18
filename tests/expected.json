@@ -1,0 +1,6 @@
+{
+  "two-same":     {"orders":6,  "failed":4,  "peakInr":4000, "guardedInr":2000},
+  "three-same":   {"orders":90, "failed":72, "peakInr":6000, "guardedInr":2000},
+  "two-separate": {"orders":6,  "failed":0,  "peakInr":2800, "guardedInr":2800},
+  "three-mixed":  {"orders":90, "failed":60, "peakInr":4800, "guardedInr":2800}
+}

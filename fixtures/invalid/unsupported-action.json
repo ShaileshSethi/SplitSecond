@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "id": "unsupported-action",
+  "title": "Invalid sample for unsupported action",
+  "claims": [
+    {
+      "id": "CL-4821",
+      "valueInr": 2000
+    }
+  ],
+  "agents": [
+    {
+      "id": "chat-1",
+      "channel": "chat",
+      "claimId": "CL-4821",
+      "action": "voucher"
+    },
+    {
+      "id": "email-2",
+      "channel": "email",
+      "claimId": "CL-4821",
+      "action": "card_refund"
+    }
+  ]
+}

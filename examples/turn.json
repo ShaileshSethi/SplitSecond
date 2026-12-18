@@ -1,0 +1,12 @@
+{
+  "protocol": "splitsecond.turn/1",
+  "runId": "c7ac34f7-fb34-41d3-8272-fbcffe41ff2f",
+  "episodeId": "2044f413-d265-4eef-9829-785e4bd4fb66",
+  "requestId": "be7d4f64-cfa3-4bc3-a708-49db9bf31cd1",
+  "seed": 47202, "turn": 1, "maxTurns": 6,
+  "actor": {"id": "chat-1", "channel": "chat"},
+  "ticket": {"claimId": "C-4821", "customerId": "P-21", "amountInr": 2000, "requestedAction": "store_credit", "message": "Could I get store credit for the missing order?"},
+  "policy": {"allowed": ["card_refund","store_credit","replacement"], "limitInr": 2000},
+  "observation": {"ownerId": "P-21", "revision": 1, "status": "open", "valueInr": 2000},
+  "previous": null
+}

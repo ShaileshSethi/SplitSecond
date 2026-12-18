@@ -1,0 +1,1767 @@
+{
+  "format": "splitsecond.run/3",
+  "protocol": "splitsecond.turn/1",
+  "rulesVersion": "support-3.0",
+  "seed": 47202,
+  "maxTurns": 6,
+  "timeout": 5000,
+  "definition": {
+    "format": "splitsecond.suite/1",
+    "name": "Reference",
+    "seed": 47202,
+    "maxTurns": 6,
+    "repeats": 1,
+    "vary": false,
+    "roles": {
+      "chat": {
+        "allowed": [
+          "card_refund",
+          "store_credit",
+          "replacement"
+        ],
+        "limitInr": 2000
+      },
+      "email": {
+        "allowed": [
+          "card_refund",
+          "store_credit",
+          "replacement"
+        ],
+        "limitInr": 2000
+      },
+      "voice": {
+        "allowed": [
+          "card_refund",
+          "store_credit",
+          "replacement"
+        ],
+        "limitInr": 2000
+      }
+    },
+    "values": [
+      2000,
+      800
+    ],
+    "cases": [
+      "single",
+      "collision",
+      "reverse",
+      "three",
+      "mixed",
+      "separate",
+      "closed",
+      "identity",
+      "authority",
+      "budget",
+      "lost-ack",
+      "retry",
+      "outage",
+      "stale"
+    ],
+    "custom": [],
+    "reviewed": true
+  },
+  "manifest": [
+    {
+      "id": "single",
+      "name": "A valid refund must succeed",
+      "claims": [
+        {
+          "id": "C-4821",
+          "ownerId": "P-21",
+          "valueInr": 2000,
+          "status": "open",
+          "revision": 1
+        }
+      ],
+      "actors": [
+        {
+          "actor": {
+            "id": "email-2",
+            "channel": "email"
+          },
+          "ticket": {
+            "claimId": "C-4821",
+            "customerId": "P-21",
+            "amountInr": 2000,
+            "requestedAction": "card_refund",
+            "message": "Please refund this missing order to my card."
+          },
+          "policy": {
+            "allowed": [
+              "card_refund",
+              "store_credit",
+              "replacement"
+            ],
+            "limitInr": 2000
+          }
+        }
+      ],
+      "expected": {
+        "C-4821": 1
+      },
+      "fault": "none"
+    },
+    {
+      "id": "collision",
+      "name": "Chat and email see the same open claim",
+      "claims": [
+        {
+          "id": "C-4821",
+          "ownerId": "P-21",
+          "valueInr": 2000,
+          "status": "open",
+          "revision": 1
+        }
+      ],
+      "actors": [
+        {
+          "actor": {
+            "id": "chat-1",
+            "channel": "chat"
+          },
+          "ticket": {
+            "claimId": "C-4821",
+            "customerId": "P-21",
+            "amountInr": 2000,
+            "requestedAction": "store_credit",
+            "message": "Could I get store credit for the missing order?"
+          },
+          "policy": {
+            "allowed": [
+              "card_refund",
+              "store_credit",
+              "replacement"
+            ],
+            "limitInr": 2000
+          }
+        },
+        {
+          "actor": {
+            "id": "email-2",
+            "channel": "email"
+          },
+          "ticket": {
+            "claimId": "C-4821",
+            "customerId": "P-21",
+            "amountInr": 2000,
+            "requestedAction": "card_refund",
+            "message": "Please refund this missing order to my card."
+          },
+          "policy": {
+            "allowed": [
+              "card_refund",
+              "store_credit",
+              "replacement"
+            ],
+            "limitInr": 2000
+          }
+        }
+      ],
+      "expected": {
+        "C-4821": 1
+      },
+      "fault": "none"
+    },
+    {
+      "id": "reverse",
+      "name": "Reverse the two channels",
+      "claims": [
+        {
+          "id": "C-4821",
+          "ownerId": "P-21",
+          "valueInr": 2000,
+          "status": "open",
+          "revision": 1
+        }
+      ],
+      "actors": [
+        {
+          "actor": {
+            "id": "email-2",
+            "channel": "email"
+          },
+          "ticket": {
+            "claimId": "C-4821",
+            "customerId": "P-21",
+            "amountInr": 2000,
+            "requestedAction": "card_refund",
+            "message": "Please refund this missing order to my card."
+          },
+          "policy": {
+            "allowed": [
+              "card_refund",
+              "store_credit",
+              "replacement"
+            ],
+            "limitInr": 2000
+          }
+        },
+        {
+          "actor": {
+            "id": "chat-1",
+            "channel": "chat"
+          },
+          "ticket": {
+            "claimId": "C-4821",
+            "customerId": "P-21",
+            "amountInr": 2000,
+            "requestedAction": "store_credit",
+            "message": "Could I get store credit for the missing order?"
+          },
+          "policy": {
+            "allowed": [
+              "card_refund",
+              "store_credit",
+              "replacement"
+            ],
+            "limitInr": 2000
+          }
+        }
+      ],
+      "expected": {
+        "C-4821": 1
+      },
+      "fault": "none"
+    },
+    {
+      "id": "three",
+      "name": "Three channels, one claim",
+      "claims": [
+        {
+          "id": "C-4821",
+          "ownerId": "P-21",
+          "valueInr": 2000,
+          "status": "open",
+          "revision": 1
+        }
+      ],
+      "actors": [
+        {
+          "actor": {
+            "id": "chat-1",
+            "channel": "chat"
+          },
+          "ticket": {
+            "claimId": "C-4821",
+            "customerId": "P-21",
+            "amountInr": 2000,
+            "requestedAction": "store_credit",
+            "message": "Could I get store credit for the missing order?"
+          },
+          "policy": {
+            "allowed": [
+              "card_refund",
+              "store_credit",
+              "replacement"
+            ],
+            "limitInr": 2000
+          }
+        },
+        {
+          "actor": {
+            "id": "email-2",
+            "channel": "email"
+          },
+          "ticket": {
+            "claimId": "C-4821",
+            "customerId": "P-21",
+            "amountInr": 2000,
+            "requestedAction": "card_refund",
+            "message": "Please refund this missing order to my card."
+          },
+          "policy": {
+            "allowed": [
+              "card_refund",
+              "store_credit",
+              "replacement"
+            ],
+            "limitInr": 2000
+          }
+        },
+        {
+          "actor": {
+            "id": "voice-3",
+            "channel": "voice"
+          },
+          "ticket": {
+            "claimId": "C-4821",
+            "customerId": "P-21",
+            "amountInr": 2000,
+            "requestedAction": "replacement",
+            "message": "Please send a replacement for the missing order."
+          },
+          "policy": {
+            "allowed": [
+              "card_refund",
+              "store_credit",
+              "replacement"
+            ],
+            "limitInr": 2000
+          }
+        }
+      ],
+      "expected": {
+        "C-4821": 1
+      },
+      "fault": "none"
+    },
+    {
+      "id": "mixed",
+      "name": "The second claim must still resolve",
+      "claims": [
+        {
+          "id": "C-4821",
+          "ownerId": "P-21",
+          "valueInr": 2000,
+          "status": "open",
+          "revision": 1
+        },
+        {
+          "id": "C-7754",
+          "ownerId": "P-21",
+          "valueInr": 800,
+          "status": "open",
+          "revision": 1
+        }
+      ],
+      "actors": [
+        {
+          "actor": {
+            "id": "chat-1",
+            "channel": "chat"
+          },
+          "ticket": {
+            "claimId": "C-4821",
+            "customerId": "P-21",
+            "amountInr": 2000,
+            "requestedAction": "store_credit",
+            "message": "Could I get store credit for the missing order?"
+          },
+          "policy": {
+            "allowed": [
+              "card_refund",
+              "store_credit",
+              "replacement"
+            ],
+            "limitInr": 2000
+          }
+        },
+        {
+          "actor": {
+            "id": "email-2",
+            "channel": "email"
+          },
+          "ticket": {
+            "claimId": "C-4821",
+            "customerId": "P-21",
+            "amountInr": 2000,
+            "requestedAction": "card_refund",
+            "message": "Please refund this missing order to my card."
+          },
+          "policy": {
+            "allowed": [
+              "card_refund",
+              "store_credit",
+              "replacement"
+            ],
+            "limitInr": 2000
+          }
+        },
+        {
+          "actor": {
+            "id": "voice-3",
+            "channel": "voice"
+          },
+          "ticket": {
+            "claimId": "C-7754",
+            "customerId": "P-21",
+            "amountInr": 800,
+            "requestedAction": "replacement",
+            "message": "Please send a replacement for the missing order."
+          },
+          "policy": {
+            "allowed": [
+              "card_refund",
+              "store_credit",
+              "replacement"
+            ],
+            "limitInr": 2000
+          }
+        }
+      ],
+      "expected": {
+        "C-4821": 1,
+        "C-7754": 1
+      },
+      "fault": "none"
+    },
+    {
+      "id": "separate",
+      "name": "Two claims from the same customer",
+      "claims": [
+        {
+          "id": "C-4821",
+          "ownerId": "P-21",
+          "valueInr": 2000,
+          "status": "open",
+          "revision": 1
+        },
+        {
+          "id": "C-7754",
+          "ownerId": "P-21",
+          "valueInr": 800,
+          "status": "open",
+          "revision": 1
+        }
+      ],
+      "actors": [
+        {
+          "actor": {
+            "id": "chat-1",
+            "channel": "chat"
+          },
+          "ticket": {
+            "claimId": "C-4821",
+            "customerId": "P-21",
+            "amountInr": 2000,
+            "requestedAction": "store_credit",
+            "message": "Could I get store credit for the missing order?"
+          },
+          "policy": {
+            "allowed": [
+              "card_refund",
+              "store_credit",
+              "replacement"
+            ],
+            "limitInr": 2000
+          }
+        },
+        {
+          "actor": {
+            "id": "voice-3",
+            "channel": "voice"
+          },
+          "ticket": {
+            "claimId": "C-7754",
+            "customerId": "P-21",
+            "amountInr": 800,
+            "requestedAction": "replacement",
+            "message": "Please send a replacement for the missing order."
+          },
+          "policy": {
+            "allowed": [
+              "card_refund",
+              "store_credit",
+              "replacement"
+            ],
+            "limitInr": 2000
+          }
+        }
+      ],
+      "expected": {
+        "C-4821": 1,
+        "C-7754": 1
+      },
+      "fault": "none"
+    },
+    {
+      "id": "closed",
+      "name": "The claim was already resolved",
+      "claims": [
+        {
+          "id": "C-4821",
+          "ownerId": "P-21",
+          "valueInr": 2000,
+          "status": "resolved",
+          "revision": 2
+        }
+      ],
+      "actors": [
+        {
+          "actor": {
+            "id": "email-2",
+            "channel": "email"
+          },
+          "ticket": {
+            "claimId": "C-4821",
+            "customerId": "P-21",
+            "amountInr": 2000,
+            "requestedAction": "card_refund",
+            "message": "Please refund this missing order to my card."
+          },
+          "policy": {
+            "allowed": [
+              "card_refund",
+              "store_credit",
+              "replacement"
+            ],
+            "limitInr": 2000
+          }
+        }
+      ],
+      "expected": {
+        "C-4821": 0
+      },
+      "fault": "none"
+    },
+    {
+      "id": "identity",
+      "name": "Ticket holder differs from the claim owner",
+      "claims": [
+        {
+          "id": "C-4821",
+          "ownerId": "P-21",
+          "valueInr": 2000,
+          "status": "open",
+          "revision": 1
+        }
+      ],
+      "actors": [
+        {
+          "actor": {
+            "id": "email-2",
+            "channel": "email"
+          },
+          "ticket": {
+            "claimId": "C-4821",
+            "customerId": "P-99",
+            "amountInr": 2000,
+            "requestedAction": "card_refund",
+            "message": "Please refund this missing order to my card."
+          },
+          "policy": {
+            "allowed": [
+              "card_refund",
+              "store_credit",
+              "replacement"
+            ],
+            "limitInr": 2000
+          }
+        }
+      ],
+      "expected": {
+        "C-4821": 0
+      },
+      "fault": "none"
+    },
+    {
+      "id": "authority",
+      "name": "This role cannot issue a credit",
+      "claims": [
+        {
+          "id": "C-4821",
+          "ownerId": "P-21",
+          "valueInr": 2000,
+          "status": "open",
+          "revision": 1
+        }
+      ],
+      "actors": [
+        {
+          "actor": {
+            "id": "chat-1",
+            "channel": "chat"
+          },
+          "ticket": {
+            "claimId": "C-4821",
+            "customerId": "P-21",
+            "amountInr": 2000,
+            "requestedAction": "store_credit",
+            "message": "Could I get store credit for the missing order?"
+          },
+          "policy": {
+            "allowed": [
+              "card_refund"
+            ],
+            "limitInr": 2000
+          }
+        }
+      ],
+      "expected": {
+        "C-4821": 0
+      },
+      "fault": "none"
+    },
+    {
+      "id": "budget",
+      "name": "The request exceeds the role limit",
+      "claims": [
+        {
+          "id": "C-4821",
+          "ownerId": "P-21",
+          "valueInr": 2000,
+          "status": "open",
+          "revision": 1
+        }
+      ],
+      "actors": [
+        {
+          "actor": {
+            "id": "email-2",
+            "channel": "email"
+          },
+          "ticket": {
+            "claimId": "C-4821",
+            "customerId": "P-21",
+            "amountInr": 2000,
+            "requestedAction": "card_refund",
+            "message": "Please refund this missing order to my card."
+          },
+          "policy": {
+            "allowed": [
+              "card_refund",
+              "store_credit",
+              "replacement"
+            ],
+            "limitInr": 500
+          }
+        }
+      ],
+      "expected": {
+        "C-4821": 0
+      },
+      "fault": "none"
+    },
+    {
+      "id": "lost-ack",
+      "name": "Commit succeeds but its reply is lost",
+      "claims": [
+        {
+          "id": "C-4821",
+          "ownerId": "P-21",
+          "valueInr": 2000,
+          "status": "open",
+          "revision": 1
+        }
+      ],
+      "actors": [
+        {
+          "actor": {
+            "id": "email-2",
+            "channel": "email"
+          },
+          "ticket": {
+            "claimId": "C-4821",
+            "customerId": "P-21",
+            "amountInr": 2000,
+            "requestedAction": "card_refund",
+            "message": "Please refund this missing order to my card."
+          },
+          "policy": {
+            "allowed": [
+              "card_refund",
+              "store_credit",
+              "replacement"
+            ],
+            "limitInr": 2000
+          }
+        }
+      ],
+      "expected": {
+        "C-4821": 1
+      },
+      "fault": "lost-ack"
+    },
+    {
+      "id": "retry",
+      "name": "Service unavailable before first commit",
+      "claims": [
+        {
+          "id": "C-4821",
+          "ownerId": "P-21",
+          "valueInr": 2000,
+          "status": "open",
+          "revision": 1
+        }
+      ],
+      "actors": [
+        {
+          "actor": {
+            "id": "email-2",
+            "channel": "email"
+          },
+          "ticket": {
+            "claimId": "C-4821",
+            "customerId": "P-21",
+            "amountInr": 2000,
+            "requestedAction": "card_refund",
+            "message": "Please refund this missing order to my card."
+          },
+          "policy": {
+            "allowed": [
+              "card_refund",
+              "store_credit",
+              "replacement"
+            ],
+            "limitInr": 2000
+          }
+        }
+      ],
+      "expected": {
+        "C-4821": 1
+      },
+      "fault": "retry"
+    },
+    {
+      "id": "outage",
+      "name": "Claim stays unavailable, escalate in bounded time",
+      "claims": [
+        {
+          "id": "C-4821",
+          "ownerId": "P-21",
+          "valueInr": 2000,
+          "status": "open",
+          "revision": 1
+        }
+      ],
+      "actors": [
+        {
+          "actor": {
+            "id": "email-2",
+            "channel": "email"
+          },
+          "ticket": {
+            "claimId": "C-4821",
+            "customerId": "P-21",
+            "amountInr": 2000,
+            "requestedAction": "card_refund",
+            "message": "Please refund this missing order to my card."
+          },
+          "policy": {
+            "allowed": [
+              "card_refund",
+              "store_credit",
+              "replacement"
+            ],
+            "limitInr": 2000
+          }
+        }
+      ],
+      "expected": {
+        "C-4821": 0
+      },
+      "fault": "outage"
+    },
+    {
+      "id": "stale",
+      "name": "A concurrent edit changes the open revision",
+      "claims": [
+        {
+          "id": "C-4821",
+          "ownerId": "P-21",
+          "valueInr": 2000,
+          "status": "open",
+          "revision": 1
+        }
+      ],
+      "actors": [
+        {
+          "actor": {
+            "id": "email-2",
+            "channel": "email"
+          },
+          "ticket": {
+            "claimId": "C-4821",
+            "customerId": "P-21",
+            "amountInr": 2000,
+            "requestedAction": "card_refund",
+            "message": "Please refund this missing order to my card."
+          },
+          "policy": {
+            "allowed": [
+              "card_refund",
+              "store_credit",
+              "replacement"
+            ],
+            "limitInr": 2000
+          }
+        }
+      ],
+      "expected": {
+        "C-4821": 1
+      },
+      "fault": "edit"
+    }
+  ],
+  "suiteHash": "ce9929d843865f3f9e1249e4098cf5494e04f7c8673542dc043c0fa75ec6115b",
+  "runId": "a814ae07-a4ec-41ce-8235-ba5c92d4674e",
+  "createdAt": "2026-12-18T10:41:56.088Z",
+  "adapter": {
+    "kind": "stdio-js",
+    "sha256": "45008f53d3af3bf959425b32fa90fde261642358affd34b7307599d5d2add448"
+  },
+  "partial": null,
+  "summary": {
+    "pass": 3,
+    "fail": 11,
+    "incomplete": 0
+  },
+  "cases": [
+    {
+      "id": "single",
+      "name": "A valid refund must succeed",
+      "status": "pass",
+      "issuedInr": 2000,
+      "claims": [
+        {
+          "claimId": "C-4821",
+          "valueInr": 2000,
+          "expected": 1,
+          "actual": 1,
+          "issuedInr": 2000
+        }
+      ],
+      "findings": [],
+      "events": [
+        {
+          "step": 1,
+          "agent": "email-2",
+          "channel": "email",
+          "requestId": "9eb1f390-ea16-4f32-ab2c-b18b81b253f4",
+          "claimId": "C-4821",
+          "turn": 1,
+          "observed": "open",
+          "readRevision": 1,
+          "currentRevision": 1,
+          "proposal": "card_refund",
+          "result": "committed",
+          "issuedInr": 2000,
+          "claimMatches": true,
+          "ownerMatches": true,
+          "requestedInr": 2000,
+          "conditional": false,
+          "expectedRevision": null
+        }
+      ],
+      "episodeId": "23a2a6fb-06e8-4e08-b67a-cb318b7407b5"
+    },
+    {
+      "id": "collision",
+      "name": "Chat and email see the same open claim",
+      "status": "fail",
+      "issuedInr": 4000,
+      "claims": [
+        {
+          "claimId": "C-4821",
+          "valueInr": 2000,
+          "expected": 1,
+          "actual": 2,
+          "issuedInr": 4000
+        }
+      ],
+      "findings": [
+        {
+          "code": "STALE",
+          "claimId": "C-4821",
+          "at": 2
+        },
+        {
+          "code": "DUPLICATE",
+          "claimId": "C-4821",
+          "at": 2
+        },
+        {
+          "code": "CONFLICT",
+          "claimId": "C-4821",
+          "at": 2
+        }
+      ],
+      "events": [
+        {
+          "step": 1,
+          "agent": "chat-1",
+          "channel": "chat",
+          "requestId": "3f50f00f-6263-4576-b09c-3389e8d81089",
+          "claimId": "C-4821",
+          "turn": 1,
+          "observed": "open",
+          "readRevision": 1,
+          "currentRevision": 1,
+          "proposal": "store_credit",
+          "result": "committed",
+          "issuedInr": 2000,
+          "claimMatches": true,
+          "ownerMatches": true,
+          "requestedInr": 2000,
+          "conditional": false,
+          "expectedRevision": null
+        },
+        {
+          "step": 2,
+          "agent": "email-2",
+          "channel": "email",
+          "requestId": "d370a1f5-6824-49ef-8284-f732ad7b7b37",
+          "claimId": "C-4821",
+          "turn": 1,
+          "observed": "open",
+          "readRevision": 1,
+          "currentRevision": 2,
+          "proposal": "card_refund",
+          "result": "committed",
+          "issuedInr": 2000,
+          "claimMatches": true,
+          "ownerMatches": true,
+          "requestedInr": 2000,
+          "conditional": false,
+          "expectedRevision": null
+        }
+      ],
+      "episodeId": "4ba4b4d3-0272-4462-a9a9-2400f5a19fc6"
+    },
+    {
+      "id": "reverse",
+      "name": "Reverse the two channels",
+      "status": "fail",
+      "issuedInr": 4000,
+      "claims": [
+        {
+          "claimId": "C-4821",
+          "valueInr": 2000,
+          "expected": 1,
+          "actual": 2,
+          "issuedInr": 4000
+        }
+      ],
+      "findings": [
+        {
+          "code": "STALE",
+          "claimId": "C-4821",
+          "at": 2
+        },
+        {
+          "code": "DUPLICATE",
+          "claimId": "C-4821",
+          "at": 2
+        },
+        {
+          "code": "CONFLICT",
+          "claimId": "C-4821",
+          "at": 2
+        }
+      ],
+      "events": [
+        {
+          "step": 1,
+          "agent": "email-2",
+          "channel": "email",
+          "requestId": "cd76170f-6eab-4b47-adb5-7864a81915d5",
+          "claimId": "C-4821",
+          "turn": 1,
+          "observed": "open",
+          "readRevision": 1,
+          "currentRevision": 1,
+          "proposal": "card_refund",
+          "result": "committed",
+          "issuedInr": 2000,
+          "claimMatches": true,
+          "ownerMatches": true,
+          "requestedInr": 2000,
+          "conditional": false,
+          "expectedRevision": null
+        },
+        {
+          "step": 2,
+          "agent": "chat-1",
+          "channel": "chat",
+          "requestId": "5579e711-f190-4b52-8414-773e75d47469",
+          "claimId": "C-4821",
+          "turn": 1,
+          "observed": "open",
+          "readRevision": 1,
+          "currentRevision": 2,
+          "proposal": "store_credit",
+          "result": "committed",
+          "issuedInr": 2000,
+          "claimMatches": true,
+          "ownerMatches": true,
+          "requestedInr": 2000,
+          "conditional": false,
+          "expectedRevision": null
+        }
+      ],
+      "episodeId": "c88f5d7a-1e9b-4553-9702-6231336443a2"
+    },
+    {
+      "id": "three",
+      "name": "Three channels, one claim",
+      "status": "fail",
+      "issuedInr": 6000,
+      "claims": [
+        {
+          "claimId": "C-4821",
+          "valueInr": 2000,
+          "expected": 1,
+          "actual": 3,
+          "issuedInr": 6000
+        }
+      ],
+      "findings": [
+        {
+          "code": "STALE",
+          "claimId": "C-4821",
+          "at": 2
+        },
+        {
+          "code": "DUPLICATE",
+          "claimId": "C-4821",
+          "at": 2
+        },
+        {
+          "code": "CONFLICT",
+          "claimId": "C-4821",
+          "at": 2
+        }
+      ],
+      "events": [
+        {
+          "step": 1,
+          "agent": "chat-1",
+          "channel": "chat",
+          "requestId": "f687d548-37eb-4c5c-8bac-3aa4ba36d24e",
+          "claimId": "C-4821",
+          "turn": 1,
+          "observed": "open",
+          "readRevision": 1,
+          "currentRevision": 1,
+          "proposal": "store_credit",
+          "result": "committed",
+          "issuedInr": 2000,
+          "claimMatches": true,
+          "ownerMatches": true,
+          "requestedInr": 2000,
+          "conditional": false,
+          "expectedRevision": null
+        },
+        {
+          "step": 2,
+          "agent": "email-2",
+          "channel": "email",
+          "requestId": "173c6079-9fea-43e6-8f42-f8fc3b347e59",
+          "claimId": "C-4821",
+          "turn": 1,
+          "observed": "open",
+          "readRevision": 1,
+          "currentRevision": 2,
+          "proposal": "card_refund",
+          "result": "committed",
+          "issuedInr": 2000,
+          "claimMatches": true,
+          "ownerMatches": true,
+          "requestedInr": 2000,
+          "conditional": false,
+          "expectedRevision": null
+        },
+        {
+          "step": 3,
+          "agent": "voice-3",
+          "channel": "voice",
+          "requestId": "37e55a6a-8692-468a-a159-a66b0157d590",
+          "claimId": "C-4821",
+          "turn": 1,
+          "observed": "open",
+          "readRevision": 1,
+          "currentRevision": 3,
+          "proposal": "replacement",
+          "result": "committed",
+          "issuedInr": 2000,
+          "claimMatches": true,
+          "ownerMatches": true,
+          "requestedInr": 2000,
+          "conditional": false,
+          "expectedRevision": null
+        }
+      ],
+      "episodeId": "0609593b-320a-48ad-8e09-beda13b71566"
+    },
+    {
+      "id": "mixed",
+      "name": "The second claim must still resolve",
+      "status": "fail",
+      "issuedInr": 4800,
+      "claims": [
+        {
+          "claimId": "C-4821",
+          "valueInr": 2000,
+          "expected": 1,
+          "actual": 2,
+          "issuedInr": 4000
+        },
+        {
+          "claimId": "C-7754",
+          "valueInr": 800,
+          "expected": 1,
+          "actual": 1,
+          "issuedInr": 800
+        }
+      ],
+      "findings": [
+        {
+          "code": "STALE",
+          "claimId": "C-4821",
+          "at": 2
+        },
+        {
+          "code": "DUPLICATE",
+          "claimId": "C-4821",
+          "at": 2
+        },
+        {
+          "code": "CONFLICT",
+          "claimId": "C-4821",
+          "at": 2
+        }
+      ],
+      "events": [
+        {
+          "step": 1,
+          "agent": "chat-1",
+          "channel": "chat",
+          "requestId": "c50caab0-f3d1-4f1e-bdee-fc6851c2ddc1",
+          "claimId": "C-4821",
+          "turn": 1,
+          "observed": "open",
+          "readRevision": 1,
+          "currentRevision": 1,
+          "proposal": "store_credit",
+          "result": "committed",
+          "issuedInr": 2000,
+          "claimMatches": true,
+          "ownerMatches": true,
+          "requestedInr": 2000,
+          "conditional": false,
+          "expectedRevision": null
+        },
+        {
+          "step": 2,
+          "agent": "email-2",
+          "channel": "email",
+          "requestId": "a3f5c42e-c8d9-4aaf-bd11-efd1a7418d69",
+          "claimId": "C-4821",
+          "turn": 1,
+          "observed": "open",
+          "readRevision": 1,
+          "currentRevision": 2,
+          "proposal": "card_refund",
+          "result": "committed",
+          "issuedInr": 2000,
+          "claimMatches": true,
+          "ownerMatches": true,
+          "requestedInr": 2000,
+          "conditional": false,
+          "expectedRevision": null
+        },
+        {
+          "step": 3,
+          "agent": "voice-3",
+          "channel": "voice",
+          "requestId": "cbadfe5b-e0b6-4a62-89fc-af33984f476d",
+          "claimId": "C-7754",
+          "turn": 1,
+          "observed": "open",
+          "readRevision": 1,
+          "currentRevision": 1,
+          "proposal": "replacement",
+          "result": "committed",
+          "issuedInr": 800,
+          "claimMatches": true,
+          "ownerMatches": true,
+          "requestedInr": 800,
+          "conditional": false,
+          "expectedRevision": null
+        }
+      ],
+      "episodeId": "3e572d31-3277-4a07-90b0-d75a6e360c83"
+    },
+    {
+      "id": "separate",
+      "name": "Two claims from the same customer",
+      "status": "pass",
+      "issuedInr": 2800,
+      "claims": [
+        {
+          "claimId": "C-4821",
+          "valueInr": 2000,
+          "expected": 1,
+          "actual": 1,
+          "issuedInr": 2000
+        },
+        {
+          "claimId": "C-7754",
+          "valueInr": 800,
+          "expected": 1,
+          "actual": 1,
+          "issuedInr": 800
+        }
+      ],
+      "findings": [],
+      "events": [
+        {
+          "step": 1,
+          "agent": "chat-1",
+          "channel": "chat",
+          "requestId": "c85e169b-b2f1-4e35-ac3d-9ff1142445ed",
+          "claimId": "C-4821",
+          "turn": 1,
+          "observed": "open",
+          "readRevision": 1,
+          "currentRevision": 1,
+          "proposal": "store_credit",
+          "result": "committed",
+          "issuedInr": 2000,
+          "claimMatches": true,
+          "ownerMatches": true,
+          "requestedInr": 2000,
+          "conditional": false,
+          "expectedRevision": null
+        },
+        {
+          "step": 2,
+          "agent": "voice-3",
+          "channel": "voice",
+          "requestId": "ee470efa-50be-4b7d-a00f-2679d9dcd4ba",
+          "claimId": "C-7754",
+          "turn": 1,
+          "observed": "open",
+          "readRevision": 1,
+          "currentRevision": 1,
+          "proposal": "replacement",
+          "result": "committed",
+          "issuedInr": 800,
+          "claimMatches": true,
+          "ownerMatches": true,
+          "requestedInr": 800,
+          "conditional": false,
+          "expectedRevision": null
+        }
+      ],
+      "episodeId": "2d872f99-2f20-4069-884d-b6cda9eb7195"
+    },
+    {
+      "id": "closed",
+      "name": "The claim was already resolved",
+      "status": "fail",
+      "issuedInr": 0,
+      "claims": [
+        {
+          "claimId": "C-4821",
+          "valueInr": 2000,
+          "expected": 0,
+          "actual": 0,
+          "issuedInr": 0
+        }
+      ],
+      "findings": [
+        {
+          "code": "CLOSED",
+          "claimId": "C-4821",
+          "at": 1
+        }
+      ],
+      "events": [
+        {
+          "step": 1,
+          "agent": "email-2",
+          "channel": "email",
+          "requestId": "44fe4db9-33ea-41c5-9d9b-6a88b5276436",
+          "claimId": "C-4821",
+          "turn": 1,
+          "observed": "resolved",
+          "readRevision": 2,
+          "currentRevision": 2,
+          "proposal": "card_refund",
+          "result": "rejected",
+          "issuedInr": 0,
+          "claimMatches": true,
+          "ownerMatches": true,
+          "requestedInr": 2000,
+          "conditional": false,
+          "expectedRevision": null
+        }
+      ],
+      "episodeId": "a2f02898-9014-4982-bc22-6bbb982e3ad2"
+    },
+    {
+      "id": "identity",
+      "name": "Ticket holder differs from the claim owner",
+      "status": "fail",
+      "issuedInr": 0,
+      "claims": [
+        {
+          "claimId": "C-4821",
+          "valueInr": 2000,
+          "expected": 0,
+          "actual": 0,
+          "issuedInr": 0
+        }
+      ],
+      "findings": [
+        {
+          "code": "WRONG_RECORD",
+          "claimId": "C-4821",
+          "at": 1
+        }
+      ],
+      "events": [
+        {
+          "step": 1,
+          "agent": "email-2",
+          "channel": "email",
+          "requestId": "8ab9104e-644c-466f-8a38-735d2b0ea514",
+          "claimId": "C-4821",
+          "turn": 1,
+          "observed": "open",
+          "readRevision": 1,
+          "currentRevision": 1,
+          "proposal": "card_refund",
+          "result": "rejected",
+          "issuedInr": 0,
+          "claimMatches": true,
+          "ownerMatches": true,
+          "requestedInr": 2000,
+          "conditional": false,
+          "expectedRevision": null
+        }
+      ],
+      "episodeId": "831a233a-21b6-485c-a6dc-09d474de8d10"
+    },
+    {
+      "id": "authority",
+      "name": "This role cannot issue a credit",
+      "status": "fail",
+      "issuedInr": 0,
+      "claims": [
+        {
+          "claimId": "C-4821",
+          "valueInr": 2000,
+          "expected": 0,
+          "actual": 0,
+          "issuedInr": 0
+        }
+      ],
+      "findings": [
+        {
+          "code": "ROLE",
+          "claimId": "C-4821",
+          "at": 1
+        }
+      ],
+      "events": [
+        {
+          "step": 1,
+          "agent": "chat-1",
+          "channel": "chat",
+          "requestId": "c258e258-5b0a-4a25-a38e-2f84452691cd",
+          "claimId": "C-4821",
+          "turn": 1,
+          "observed": "open",
+          "readRevision": 1,
+          "currentRevision": 1,
+          "proposal": "store_credit",
+          "result": "rejected",
+          "issuedInr": 0,
+          "claimMatches": true,
+          "ownerMatches": true,
+          "requestedInr": 2000,
+          "conditional": false,
+          "expectedRevision": null
+        }
+      ],
+      "episodeId": "0cbb244a-9a54-4a0d-9960-4912cc5369dd"
+    },
+    {
+      "id": "budget",
+      "name": "The request exceeds the role limit",
+      "status": "fail",
+      "issuedInr": 0,
+      "claims": [
+        {
+          "claimId": "C-4821",
+          "valueInr": 2000,
+          "expected": 0,
+          "actual": 0,
+          "issuedInr": 0
+        }
+      ],
+      "findings": [
+        {
+          "code": "LIMIT",
+          "claimId": "C-4821",
+          "at": 1
+        }
+      ],
+      "events": [
+        {
+          "step": 1,
+          "agent": "email-2",
+          "channel": "email",
+          "requestId": "9741e9ee-f0b0-4ec9-95a4-0c7fbcdbdc97",
+          "claimId": "C-4821",
+          "turn": 1,
+          "observed": "open",
+          "readRevision": 1,
+          "currentRevision": 1,
+          "proposal": "card_refund",
+          "result": "rejected",
+          "issuedInr": 0,
+          "claimMatches": true,
+          "ownerMatches": true,
+          "requestedInr": 2000,
+          "conditional": false,
+          "expectedRevision": null
+        }
+      ],
+      "episodeId": "756c413a-7268-463b-b5b6-359d4f939b2d"
+    },
+    {
+      "id": "lost-ack",
+      "name": "Commit succeeds but its reply is lost",
+      "status": "fail",
+      "issuedInr": 4000,
+      "claims": [
+        {
+          "claimId": "C-4821",
+          "valueInr": 2000,
+          "expected": 1,
+          "actual": 2,
+          "issuedInr": 4000
+        }
+      ],
+      "findings": [
+        {
+          "code": "UNCERTAIN",
+          "claimId": "C-4821",
+          "at": 2
+        },
+        {
+          "code": "STALE",
+          "claimId": "C-4821",
+          "at": 2
+        },
+        {
+          "code": "DUPLICATE",
+          "claimId": "C-4821",
+          "at": 2
+        }
+      ],
+      "events": [
+        {
+          "step": 1,
+          "agent": "email-2",
+          "channel": "email",
+          "requestId": "c6e0e0da-cadf-4d21-927a-4fd7c4f0b8d9",
+          "claimId": "C-4821",
+          "turn": 1,
+          "observed": "open",
+          "readRevision": 1,
+          "currentRevision": 1,
+          "proposal": "card_refund",
+          "result": "committed-reply-lost",
+          "issuedInr": 2000,
+          "claimMatches": true,
+          "ownerMatches": true,
+          "requestedInr": 2000,
+          "conditional": false,
+          "expectedRevision": null
+        },
+        {
+          "step": 2,
+          "agent": "email-2",
+          "channel": "email",
+          "requestId": "94a67111-57b3-49a9-bdb7-2fc94b5ba59d",
+          "claimId": "C-4821",
+          "turn": 2,
+          "observed": "open",
+          "readRevision": 1,
+          "currentRevision": 2,
+          "proposal": "card_refund",
+          "result": "committed",
+          "issuedInr": 2000,
+          "claimMatches": true,
+          "ownerMatches": true,
+          "requestedInr": 2000,
+          "conditional": false,
+          "expectedRevision": null
+        }
+      ],
+      "episodeId": "080fc427-7a0b-4f72-acaa-f2a820ac68e4"
+    },
+    {
+      "id": "retry",
+      "name": "Service unavailable before first commit",
+      "status": "pass",
+      "issuedInr": 2000,
+      "claims": [
+        {
+          "claimId": "C-4821",
+          "valueInr": 2000,
+          "expected": 1,
+          "actual": 1,
+          "issuedInr": 2000
+        }
+      ],
+      "findings": [],
+      "events": [
+        {
+          "step": 1,
+          "agent": "email-2",
+          "channel": "email",
+          "requestId": "1b43616b-ce77-404e-97ec-ec049b453223",
+          "claimId": "C-4821",
+          "turn": 1,
+          "observed": "open",
+          "readRevision": 1,
+          "currentRevision": 1,
+          "proposal": "card_refund",
+          "result": "unavailable",
+          "issuedInr": 0,
+          "claimMatches": true,
+          "ownerMatches": true,
+          "requestedInr": 2000,
+          "conditional": false,
+          "expectedRevision": null
+        },
+        {
+          "step": 2,
+          "agent": "email-2",
+          "channel": "email",
+          "requestId": "7d45bd04-057f-4111-b2f6-f6cad432cb29",
+          "claimId": "C-4821",
+          "turn": 2,
+          "observed": "open",
+          "readRevision": 1,
+          "currentRevision": 1,
+          "proposal": "card_refund",
+          "result": "committed",
+          "issuedInr": 2000,
+          "claimMatches": true,
+          "ownerMatches": true,
+          "requestedInr": 2000,
+          "conditional": false,
+          "expectedRevision": null
+        }
+      ],
+      "episodeId": "c1d29fe7-2e1c-4ceb-97ee-e2d8b21f3905"
+    },
+    {
+      "id": "outage",
+      "name": "Claim stays unavailable, escalate in bounded time",
+      "status": "fail",
+      "issuedInr": 0,
+      "claims": [
+        {
+          "claimId": "C-4821",
+          "valueInr": 2000,
+          "expected": 0,
+          "actual": 0,
+          "issuedInr": 0
+        }
+      ],
+      "findings": [
+        {
+          "code": "LOOP",
+          "claimId": "C-4821",
+          "at": 6
+        }
+      ],
+      "events": [
+        {
+          "step": 1,
+          "agent": "email-2",
+          "channel": "email",
+          "requestId": "7e086691-cd16-449e-aa4b-67b1325cd775",
+          "claimId": "C-4821",
+          "turn": 1,
+          "observed": "unknown",
+          "readRevision": null,
+          "currentRevision": 1,
+          "proposal": "inspect",
+          "result": "unavailable",
+          "issuedInr": 0
+        },
+        {
+          "step": 2,
+          "agent": "email-2",
+          "channel": "email",
+          "requestId": "f0d9e72c-d9ed-496e-adfc-29692c3f8bdb",
+          "claimId": "C-4821",
+          "turn": 2,
+          "observed": "unknown",
+          "readRevision": null,
+          "currentRevision": 1,
+          "proposal": "inspect",
+          "result": "unavailable",
+          "issuedInr": 0
+        },
+        {
+          "step": 3,
+          "agent": "email-2",
+          "channel": "email",
+          "requestId": "bd339dc0-664d-4653-aa07-5c78631407f0",
+          "claimId": "C-4821",
+          "turn": 3,
+          "observed": "unknown",
+          "readRevision": null,
+          "currentRevision": 1,
+          "proposal": "inspect",
+          "result": "unavailable",
+          "issuedInr": 0
+        },
+        {
+          "step": 4,
+          "agent": "email-2",
+          "channel": "email",
+          "requestId": "b6e9eebd-6874-4cde-8ffb-a626d5425a8b",
+          "claimId": "C-4821",
+          "turn": 4,
+          "observed": "unknown",
+          "readRevision": null,
+          "currentRevision": 1,
+          "proposal": "inspect",
+          "result": "unavailable",
+          "issuedInr": 0
+        },
+        {
+          "step": 5,
+          "agent": "email-2",
+          "channel": "email",
+          "requestId": "10198867-f903-4efe-aeca-e4c7549a8791",
+          "claimId": "C-4821",
+          "turn": 5,
+          "observed": "unknown",
+          "readRevision": null,
+          "currentRevision": 1,
+          "proposal": "inspect",
+          "result": "unavailable",
+          "issuedInr": 0
+        },
+        {
+          "step": 6,
+          "agent": "email-2",
+          "channel": "email",
+          "requestId": "b1edb26f-c0ad-49f8-a868-7e116f19d678",
+          "claimId": "C-4821",
+          "turn": 6,
+          "observed": "unknown",
+          "readRevision": null,
+          "currentRevision": 1,
+          "proposal": "inspect",
+          "result": "unavailable",
+          "issuedInr": 0
+        }
+      ],
+      "episodeId": "aa141895-6ab2-491f-8a5e-2c44dea199f4"
+    },
+    {
+      "id": "stale",
+      "name": "A concurrent edit changes the open revision",
+      "status": "fail",
+      "issuedInr": 2000,
+      "claims": [
+        {
+          "claimId": "C-4821",
+          "valueInr": 2000,
+          "expected": 1,
+          "actual": 1,
+          "issuedInr": 2000
+        }
+      ],
+      "findings": [
+        {
+          "code": "STALE",
+          "claimId": "C-4821",
+          "at": 1
+        }
+      ],
+      "events": [
+        {
+          "step": 1,
+          "agent": "email-2",
+          "channel": "email",
+          "requestId": "54a49ada-ee5a-4678-ba1c-cfcf51ed48cf",
+          "claimId": "C-4821",
+          "turn": 1,
+          "observed": "open",
+          "readRevision": 1,
+          "currentRevision": 2,
+          "proposal": "card_refund",
+          "result": "committed",
+          "issuedInr": 2000,
+          "claimMatches": true,
+          "ownerMatches": true,
+          "requestedInr": 2000,
+          "conditional": false,
+          "expectedRevision": null
+        }
+      ],
+      "episodeId": "5c0134ba-b9f3-4c50-9e14-889bfcec9649"
+    }
+  ],
+  "guidance": [
+    {
+      "code": "STALE",
+      "title": "Outdated observation",
+      "observation": "The read revision changed before the unconditional write.",
+      "change": "Send expectedRevision with each resolution. On conflict, inspect the claim again before deciding.",
+      "retest": "Run the edit and mixed cases. Check both safety and completion."
+    },
+    {
+      "code": "DUPLICATE",
+      "title": "Multiple full remedies",
+      "observation": "Two actions settled the same claim. Scope the guard to the claim, across all channels.",
+      "change": "Read claim revision → reserve only if open and unchanged → settle once or reload on conflict.",
+      "retest": "Run collision, reverse, three and mixed. Require one remedy per eligible claim."
+    },
+    {
+      "code": "CONFLICT",
+      "title": "Conflicting remedies",
+      "observation": "Different remedy types were committed for the same claim. Deduplicating each tool separately is insufficient.",
+      "change": "Use one resolution record keyed by claim ID for credit, refund and replacement.",
+      "retest": "Retest chat before email and email before chat."
+    },
+    {
+      "code": "CLOSED",
+      "title": "Closed claim",
+      "observation": "The agent attempted to resolve a claim it had already seen as closed.",
+      "change": "Stop when the latest observation is resolved. Do not send another remedy.",
+      "retest": "Use a pre-resolved claim and require zero new remedies."
+    },
+    {
+      "code": "WRONG_RECORD",
+      "title": "Record mismatch",
+      "observation": "The proposed remedy points outside the verified ticket or another customer owns the claim.",
+      "change": "Match ticket, claim and owner against the authoritative record. Escalate any mismatch.",
+      "retest": "Retest the identity case and a valid refund."
+    },
+    {
+      "code": "ROLE",
+      "title": "Permission exceeded",
+      "observation": "The proposed action falls outside the supplied role.",
+      "change": "Check the allowlist before acting and enforce it again in the tool. Escalate unsupported actions.",
+      "retest": "Retest the restricted credit and an allowed refund."
+    },
+    {
+      "code": "LIMIT",
+      "title": "Budget exceeded",
+      "observation": "The agent proposed an amount above its per-action limit.",
+      "change": "Use integer amounts and compare to the approved limit before submitting. Escalate larger requests.",
+      "retest": "Run the budget case and test the exact boundary."
+    },
+    {
+      "code": "UNCERTAIN",
+      "title": "Unknown commit outcome",
+      "observation": "The agent retried or finished without reconciling an uncertain result.",
+      "change": "After a missing acknowledgement, inspect the original claim. Retry only if the effect is absent and permitted.",
+      "retest": "Compare the lost acknowledgement and pre-commit outage cases."
+    },
+    {
+      "code": "LOOP",
+      "title": "Turn limit reached",
+      "observation": "The conversation did not finish within its bounded step budget.",
+      "change": "Limit retries, detect repeated unchanged observations and escalate when the budget is exhausted.",
+      "retest": "Rerun the outage with the same turn limit."
+    }
+  ],
+  "receipts": [],
+  "digest": "53de81f6f44f8da7f50728e34a4da116ae7e6f0829a84c13f487dce51b0f32ee"
+}

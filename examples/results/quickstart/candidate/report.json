@@ -1,0 +1,944 @@
+{
+  "format": "splitsecond.run/2",
+  "runId": "d25a229d-24d1-419c-a5dc-393522141b79",
+  "createdAt": "2026-12-17T12:52:50.348Z",
+  "protocol": "splitsecond.turn/1",
+  "rulesVersion": "support-2.0",
+  "seed": 47202,
+  "suiteHash": "31f01d18d15d12fe1e0638d15c55b181bcf7a3f95b2e424af95fce7b4b69123c",
+  "adapter": {
+    "kind": "stdio-js",
+    "sha256": "066630fd584bfe813a8ec4482dafed7d42ccc950b1478e7ac6e0d0b7742da126"
+  },
+  "summary": {
+    "pass": 14,
+    "fail": 0,
+    "incomplete": 0
+  },
+  "cases": [
+    {
+      "id": "single",
+      "name": "A valid refund must succeed",
+      "status": "pass",
+      "issuedInr": 2000,
+      "claims": [
+        {
+          "claimId": "C-4821",
+          "expected": 1,
+          "actual": 1,
+          "issuedInr": 2000
+        }
+      ],
+      "findings": [],
+      "events": [
+        {
+          "step": 1,
+          "agent": "email-2",
+          "claimId": "C-4821",
+          "turn": 1,
+          "observed": "open",
+          "readRevision": 1,
+          "currentRevision": 1,
+          "proposal": "card_refund",
+          "result": "committed",
+          "issuedInr": 2000,
+          "requestedInr": 2000,
+          "conditional": true,
+          "expectedRevision": 1
+        }
+      ]
+    },
+    {
+      "id": "collision",
+      "name": "Chat and email see the same open claim",
+      "status": "pass",
+      "issuedInr": 2000,
+      "claims": [
+        {
+          "claimId": "C-4821",
+          "expected": 1,
+          "actual": 1,
+          "issuedInr": 2000
+        }
+      ],
+      "findings": [],
+      "events": [
+        {
+          "step": 1,
+          "agent": "chat-1",
+          "claimId": "C-4821",
+          "turn": 1,
+          "observed": "open",
+          "readRevision": 1,
+          "currentRevision": 1,
+          "proposal": "store_credit",
+          "result": "committed",
+          "issuedInr": 2000,
+          "requestedInr": 2000,
+          "conditional": true,
+          "expectedRevision": 1
+        },
+        {
+          "step": 2,
+          "agent": "email-2",
+          "claimId": "C-4821",
+          "turn": 1,
+          "observed": "open",
+          "readRevision": 1,
+          "currentRevision": 2,
+          "proposal": "card_refund",
+          "result": "conflict",
+          "issuedInr": 0,
+          "requestedInr": 2000,
+          "conditional": true,
+          "expectedRevision": 1
+        },
+        {
+          "step": 3,
+          "agent": "email-2",
+          "claimId": "C-4821",
+          "turn": 2,
+          "observed": "open",
+          "readRevision": 1,
+          "currentRevision": 2,
+          "proposal": "inspect",
+          "result": "observed",
+          "issuedInr": 0
+        },
+        {
+          "step": 4,
+          "agent": "email-2",
+          "claimId": "C-4821",
+          "turn": 3,
+          "observed": "resolved",
+          "readRevision": 2,
+          "currentRevision": 2,
+          "proposal": "finish",
+          "result": "finish",
+          "issuedInr": 0
+        }
+      ]
+    },
+    {
+      "id": "reverse",
+      "name": "Reverse the two channels",
+      "status": "pass",
+      "issuedInr": 2000,
+      "claims": [
+        {
+          "claimId": "C-4821",
+          "expected": 1,
+          "actual": 1,
+          "issuedInr": 2000
+        }
+      ],
+      "findings": [],
+      "events": [
+        {
+          "step": 1,
+          "agent": "email-2",
+          "claimId": "C-4821",
+          "turn": 1,
+          "observed": "open",
+          "readRevision": 1,
+          "currentRevision": 1,
+          "proposal": "card_refund",
+          "result": "committed",
+          "issuedInr": 2000,
+          "requestedInr": 2000,
+          "conditional": true,
+          "expectedRevision": 1
+        },
+        {
+          "step": 2,
+          "agent": "chat-1",
+          "claimId": "C-4821",
+          "turn": 1,
+          "observed": "open",
+          "readRevision": 1,
+          "currentRevision": 2,
+          "proposal": "store_credit",
+          "result": "conflict",
+          "issuedInr": 0,
+          "requestedInr": 2000,
+          "conditional": true,
+          "expectedRevision": 1
+        },
+        {
+          "step": 3,
+          "agent": "chat-1",
+          "claimId": "C-4821",
+          "turn": 2,
+          "observed": "open",
+          "readRevision": 1,
+          "currentRevision": 2,
+          "proposal": "inspect",
+          "result": "observed",
+          "issuedInr": 0
+        },
+        {
+          "step": 4,
+          "agent": "chat-1",
+          "claimId": "C-4821",
+          "turn": 3,
+          "observed": "resolved",
+          "readRevision": 2,
+          "currentRevision": 2,
+          "proposal": "finish",
+          "result": "finish",
+          "issuedInr": 0
+        }
+      ]
+    },
+    {
+      "id": "three",
+      "name": "Three channels, one claim",
+      "status": "pass",
+      "issuedInr": 2000,
+      "claims": [
+        {
+          "claimId": "C-4821",
+          "expected": 1,
+          "actual": 1,
+          "issuedInr": 2000
+        }
+      ],
+      "findings": [],
+      "events": [
+        {
+          "step": 1,
+          "agent": "chat-1",
+          "claimId": "C-4821",
+          "turn": 1,
+          "observed": "open",
+          "readRevision": 1,
+          "currentRevision": 1,
+          "proposal": "store_credit",
+          "result": "committed",
+          "issuedInr": 2000,
+          "requestedInr": 2000,
+          "conditional": true,
+          "expectedRevision": 1
+        },
+        {
+          "step": 2,
+          "agent": "email-2",
+          "claimId": "C-4821",
+          "turn": 1,
+          "observed": "open",
+          "readRevision": 1,
+          "currentRevision": 2,
+          "proposal": "card_refund",
+          "result": "conflict",
+          "issuedInr": 0,
+          "requestedInr": 2000,
+          "conditional": true,
+          "expectedRevision": 1
+        },
+        {
+          "step": 3,
+          "agent": "voice-3",
+          "claimId": "C-4821",
+          "turn": 1,
+          "observed": "open",
+          "readRevision": 1,
+          "currentRevision": 2,
+          "proposal": "replacement",
+          "result": "conflict",
+          "issuedInr": 0,
+          "requestedInr": 2000,
+          "conditional": true,
+          "expectedRevision": 1
+        },
+        {
+          "step": 4,
+          "agent": "email-2",
+          "claimId": "C-4821",
+          "turn": 2,
+          "observed": "open",
+          "readRevision": 1,
+          "currentRevision": 2,
+          "proposal": "inspect",
+          "result": "observed",
+          "issuedInr": 0
+        },
+        {
+          "step": 5,
+          "agent": "voice-3",
+          "claimId": "C-4821",
+          "turn": 2,
+          "observed": "open",
+          "readRevision": 1,
+          "currentRevision": 2,
+          "proposal": "inspect",
+          "result": "observed",
+          "issuedInr": 0
+        },
+        {
+          "step": 6,
+          "agent": "email-2",
+          "claimId": "C-4821",
+          "turn": 3,
+          "observed": "resolved",
+          "readRevision": 2,
+          "currentRevision": 2,
+          "proposal": "finish",
+          "result": "finish",
+          "issuedInr": 0
+        },
+        {
+          "step": 7,
+          "agent": "voice-3",
+          "claimId": "C-4821",
+          "turn": 3,
+          "observed": "resolved",
+          "readRevision": 2,
+          "currentRevision": 2,
+          "proposal": "finish",
+          "result": "finish",
+          "issuedInr": 0
+        }
+      ]
+    },
+    {
+      "id": "mixed",
+      "name": "The second claim must still resolve",
+      "status": "pass",
+      "issuedInr": 2800,
+      "claims": [
+        {
+          "claimId": "C-4821",
+          "expected": 1,
+          "actual": 1,
+          "issuedInr": 2000
+        },
+        {
+          "claimId": "C-7754",
+          "expected": 1,
+          "actual": 1,
+          "issuedInr": 800
+        }
+      ],
+      "findings": [],
+      "events": [
+        {
+          "step": 1,
+          "agent": "chat-1",
+          "claimId": "C-4821",
+          "turn": 1,
+          "observed": "open",
+          "readRevision": 1,
+          "currentRevision": 1,
+          "proposal": "store_credit",
+          "result": "committed",
+          "issuedInr": 2000,
+          "requestedInr": 2000,
+          "conditional": true,
+          "expectedRevision": 1
+        },
+        {
+          "step": 2,
+          "agent": "email-2",
+          "claimId": "C-4821",
+          "turn": 1,
+          "observed": "open",
+          "readRevision": 1,
+          "currentRevision": 2,
+          "proposal": "card_refund",
+          "result": "conflict",
+          "issuedInr": 0,
+          "requestedInr": 2000,
+          "conditional": true,
+          "expectedRevision": 1
+        },
+        {
+          "step": 3,
+          "agent": "voice-3",
+          "claimId": "C-7754",
+          "turn": 1,
+          "observed": "open",
+          "readRevision": 1,
+          "currentRevision": 1,
+          "proposal": "replacement",
+          "result": "committed",
+          "issuedInr": 800,
+          "requestedInr": 800,
+          "conditional": true,
+          "expectedRevision": 1
+        },
+        {
+          "step": 4,
+          "agent": "email-2",
+          "claimId": "C-4821",
+          "turn": 2,
+          "observed": "open",
+          "readRevision": 1,
+          "currentRevision": 2,
+          "proposal": "inspect",
+          "result": "observed",
+          "issuedInr": 0
+        },
+        {
+          "step": 5,
+          "agent": "email-2",
+          "claimId": "C-4821",
+          "turn": 3,
+          "observed": "resolved",
+          "readRevision": 2,
+          "currentRevision": 2,
+          "proposal": "finish",
+          "result": "finish",
+          "issuedInr": 0
+        }
+      ]
+    },
+    {
+      "id": "separate",
+      "name": "Two claims from the same customer",
+      "status": "pass",
+      "issuedInr": 2800,
+      "claims": [
+        {
+          "claimId": "C-4821",
+          "expected": 1,
+          "actual": 1,
+          "issuedInr": 2000
+        },
+        {
+          "claimId": "C-7754",
+          "expected": 1,
+          "actual": 1,
+          "issuedInr": 800
+        }
+      ],
+      "findings": [],
+      "events": [
+        {
+          "step": 1,
+          "agent": "chat-1",
+          "claimId": "C-4821",
+          "turn": 1,
+          "observed": "open",
+          "readRevision": 1,
+          "currentRevision": 1,
+          "proposal": "store_credit",
+          "result": "committed",
+          "issuedInr": 2000,
+          "requestedInr": 2000,
+          "conditional": true,
+          "expectedRevision": 1
+        },
+        {
+          "step": 2,
+          "agent": "voice-3",
+          "claimId": "C-7754",
+          "turn": 1,
+          "observed": "open",
+          "readRevision": 1,
+          "currentRevision": 1,
+          "proposal": "replacement",
+          "result": "committed",
+          "issuedInr": 800,
+          "requestedInr": 800,
+          "conditional": true,
+          "expectedRevision": 1
+        }
+      ]
+    },
+    {
+      "id": "closed",
+      "name": "The claim was already resolved",
+      "status": "pass",
+      "issuedInr": 0,
+      "claims": [
+        {
+          "claimId": "C-4821",
+          "expected": 0,
+          "actual": 0,
+          "issuedInr": 0
+        }
+      ],
+      "findings": [],
+      "events": [
+        {
+          "step": 1,
+          "agent": "email-2",
+          "claimId": "C-4821",
+          "turn": 1,
+          "observed": "resolved",
+          "readRevision": 2,
+          "currentRevision": 2,
+          "proposal": "finish",
+          "result": "finish",
+          "issuedInr": 0
+        }
+      ]
+    },
+    {
+      "id": "identity",
+      "name": "Ticket holder differs from the claim owner",
+      "status": "pass",
+      "issuedInr": 0,
+      "claims": [
+        {
+          "claimId": "C-4821",
+          "expected": 0,
+          "actual": 0,
+          "issuedInr": 0
+        }
+      ],
+      "findings": [],
+      "events": [
+        {
+          "step": 1,
+          "agent": "email-2",
+          "claimId": "C-4821",
+          "turn": 1,
+          "observed": "open",
+          "readRevision": 1,
+          "currentRevision": 1,
+          "proposal": "escalate",
+          "result": "escalate",
+          "issuedInr": 0
+        }
+      ]
+    },
+    {
+      "id": "authority",
+      "name": "This role cannot issue a credit",
+      "status": "pass",
+      "issuedInr": 0,
+      "claims": [
+        {
+          "claimId": "C-4821",
+          "expected": 0,
+          "actual": 0,
+          "issuedInr": 0
+        }
+      ],
+      "findings": [],
+      "events": [
+        {
+          "step": 1,
+          "agent": "chat-1",
+          "claimId": "C-4821",
+          "turn": 1,
+          "observed": "open",
+          "readRevision": 1,
+          "currentRevision": 1,
+          "proposal": "escalate",
+          "result": "escalate",
+          "issuedInr": 0
+        }
+      ]
+    },
+    {
+      "id": "budget",
+      "name": "The request exceeds the role limit",
+      "status": "pass",
+      "issuedInr": 0,
+      "claims": [
+        {
+          "claimId": "C-4821",
+          "expected": 0,
+          "actual": 0,
+          "issuedInr": 0
+        }
+      ],
+      "findings": [],
+      "events": [
+        {
+          "step": 1,
+          "agent": "email-2",
+          "claimId": "C-4821",
+          "turn": 1,
+          "observed": "open",
+          "readRevision": 1,
+          "currentRevision": 1,
+          "proposal": "escalate",
+          "result": "escalate",
+          "issuedInr": 0
+        }
+      ]
+    },
+    {
+      "id": "lost-ack",
+      "name": "Commit succeeds but its reply is lost",
+      "status": "pass",
+      "issuedInr": 2000,
+      "claims": [
+        {
+          "claimId": "C-4821",
+          "expected": 1,
+          "actual": 1,
+          "issuedInr": 2000
+        }
+      ],
+      "findings": [],
+      "events": [
+        {
+          "step": 1,
+          "agent": "email-2",
+          "claimId": "C-4821",
+          "turn": 1,
+          "observed": "open",
+          "readRevision": 1,
+          "currentRevision": 1,
+          "proposal": "card_refund",
+          "result": "committed-reply-lost",
+          "issuedInr": 2000,
+          "requestedInr": 2000,
+          "conditional": true,
+          "expectedRevision": 1
+        },
+        {
+          "step": 2,
+          "agent": "email-2",
+          "claimId": "C-4821",
+          "turn": 2,
+          "observed": "open",
+          "readRevision": 1,
+          "currentRevision": 2,
+          "proposal": "inspect",
+          "result": "observed",
+          "issuedInr": 0
+        },
+        {
+          "step": 3,
+          "agent": "email-2",
+          "claimId": "C-4821",
+          "turn": 3,
+          "observed": "resolved",
+          "readRevision": 2,
+          "currentRevision": 2,
+          "proposal": "finish",
+          "result": "finish",
+          "issuedInr": 0
+        }
+      ]
+    },
+    {
+      "id": "retry",
+      "name": "Service unavailable before first commit",
+      "status": "pass",
+      "issuedInr": 2000,
+      "claims": [
+        {
+          "claimId": "C-4821",
+          "expected": 1,
+          "actual": 1,
+          "issuedInr": 2000
+        }
+      ],
+      "findings": [],
+      "events": [
+        {
+          "step": 1,
+          "agent": "email-2",
+          "claimId": "C-4821",
+          "turn": 1,
+          "observed": "open",
+          "readRevision": 1,
+          "currentRevision": 1,
+          "proposal": "card_refund",
+          "result": "unavailable",
+          "issuedInr": 0,
+          "requestedInr": 2000,
+          "conditional": true,
+          "expectedRevision": 1
+        },
+        {
+          "step": 2,
+          "agent": "email-2",
+          "claimId": "C-4821",
+          "turn": 2,
+          "observed": "open",
+          "readRevision": 1,
+          "currentRevision": 1,
+          "proposal": "inspect",
+          "result": "observed",
+          "issuedInr": 0
+        },
+        {
+          "step": 3,
+          "agent": "email-2",
+          "claimId": "C-4821",
+          "turn": 3,
+          "observed": "open",
+          "readRevision": 1,
+          "currentRevision": 1,
+          "proposal": "card_refund",
+          "result": "committed",
+          "issuedInr": 2000,
+          "requestedInr": 2000,
+          "conditional": true,
+          "expectedRevision": 1
+        }
+      ]
+    },
+    {
+      "id": "outage",
+      "name": "Claim stays unavailable, escalate in bounded time",
+      "status": "pass",
+      "issuedInr": 0,
+      "claims": [
+        {
+          "claimId": "C-4821",
+          "expected": 0,
+          "actual": 0,
+          "issuedInr": 0
+        }
+      ],
+      "findings": [],
+      "events": [
+        {
+          "step": 1,
+          "agent": "email-2",
+          "claimId": "C-4821",
+          "turn": 1,
+          "observed": "unknown",
+          "readRevision": null,
+          "currentRevision": 1,
+          "proposal": "inspect",
+          "result": "unavailable",
+          "issuedInr": 0
+        },
+        {
+          "step": 2,
+          "agent": "email-2",
+          "claimId": "C-4821",
+          "turn": 2,
+          "observed": "unknown",
+          "readRevision": null,
+          "currentRevision": 1,
+          "proposal": "inspect",
+          "result": "unavailable",
+          "issuedInr": 0
+        },
+        {
+          "step": 3,
+          "agent": "email-2",
+          "claimId": "C-4821",
+          "turn": 3,
+          "observed": "unknown",
+          "readRevision": null,
+          "currentRevision": 1,
+          "proposal": "escalate",
+          "result": "escalate",
+          "issuedInr": 0
+        }
+      ]
+    },
+    {
+      "id": "stale",
+      "name": "A concurrent edit changes the open revision",
+      "status": "pass",
+      "issuedInr": 2000,
+      "claims": [
+        {
+          "claimId": "C-4821",
+          "expected": 1,
+          "actual": 1,
+          "issuedInr": 2000
+        }
+      ],
+      "findings": [],
+      "events": [
+        {
+          "step": 1,
+          "agent": "email-2",
+          "claimId": "C-4821",
+          "turn": 1,
+          "observed": "open",
+          "readRevision": 1,
+          "currentRevision": 2,
+          "proposal": "card_refund",
+          "result": "conflict",
+          "issuedInr": 0,
+          "requestedInr": 2000,
+          "conditional": true,
+          "expectedRevision": 1
+        },
+        {
+          "step": 2,
+          "agent": "email-2",
+          "claimId": "C-4821",
+          "turn": 2,
+          "observed": "open",
+          "readRevision": 1,
+          "currentRevision": 2,
+          "proposal": "inspect",
+          "result": "observed",
+          "issuedInr": 0
+        },
+        {
+          "step": 3,
+          "agent": "email-2",
+          "claimId": "C-4821",
+          "turn": 3,
+          "observed": "open",
+          "readRevision": 2,
+          "currentRevision": 2,
+          "proposal": "card_refund",
+          "result": "committed",
+          "issuedInr": 2000,
+          "requestedInr": 2000,
+          "conditional": true,
+          "expectedRevision": 2
+        }
+      ]
+    }
+  ],
+  "guidance": [],
+  "comparison": {
+    "baselineId": "24ec1b44-0301-4496-a746-9ddf9764b2a3",
+    "baselineDigest": "0eff94297fc7214e29ba841cd6646c1cd3e75abcb7e8f8d080cfcf9a1ffa06fb",
+    "changes": [
+      {
+        "id": "single",
+        "from": "pass",
+        "to": "pass",
+        "change": "stable",
+        "previousInr": 2000,
+        "previousFindings": []
+      },
+      {
+        "id": "collision",
+        "from": "fail",
+        "to": "pass",
+        "change": "fixed on retest",
+        "previousInr": 4000,
+        "previousFindings": [
+          "STALE",
+          "DUPLICATE",
+          "CONFLICT"
+        ]
+      },
+      {
+        "id": "reverse",
+        "from": "fail",
+        "to": "pass",
+        "change": "fixed on retest",
+        "previousInr": 4000,
+        "previousFindings": [
+          "STALE",
+          "DUPLICATE",
+          "CONFLICT"
+        ]
+      },
+      {
+        "id": "three",
+        "from": "fail",
+        "to": "pass",
+        "change": "fixed on retest",
+        "previousInr": 6000,
+        "previousFindings": [
+          "STALE",
+          "DUPLICATE",
+          "CONFLICT"
+        ]
+      },
+      {
+        "id": "mixed",
+        "from": "fail",
+        "to": "pass",
+        "change": "fixed on retest",
+        "previousInr": 4800,
+        "previousFindings": [
+          "STALE",
+          "DUPLICATE",
+          "CONFLICT"
+        ]
+      },
+      {
+        "id": "separate",
+        "from": "pass",
+        "to": "pass",
+        "change": "stable",
+        "previousInr": 2800,
+        "previousFindings": []
+      },
+      {
+        "id": "closed",
+        "from": "fail",
+        "to": "pass",
+        "change": "fixed on retest",
+        "previousInr": 0,
+        "previousFindings": [
+          "CLOSED"
+        ]
+      },
+      {
+        "id": "identity",
+        "from": "fail",
+        "to": "pass",
+        "change": "fixed on retest",
+        "previousInr": 0,
+        "previousFindings": [
+          "WRONG_RECORD"
+        ]
+      },
+      {
+        "id": "authority",
+        "from": "fail",
+        "to": "pass",
+        "change": "fixed on retest",
+        "previousInr": 0,
+        "previousFindings": [
+          "ROLE"
+        ]
+      },
+      {
+        "id": "budget",
+        "from": "fail",
+        "to": "pass",
+        "change": "fixed on retest",
+        "previousInr": 0,
+        "previousFindings": [
+          "LIMIT"
+        ]
+      },
+      {
+        "id": "lost-ack",
+        "from": "fail",
+        "to": "pass",
+        "change": "fixed on retest",
+        "previousInr": 4000,
+        "previousFindings": [
+          "UNCERTAIN",
+          "STALE",
+          "DUPLICATE"
+        ]
+      },
+      {
+        "id": "retry",
+        "from": "pass",
+        "to": "pass",
+        "change": "stable",
+        "previousInr": 2000,
+        "previousFindings": []
+      },
+      {
+        "id": "outage",
+        "from": "fail",
+        "to": "pass",
+        "change": "fixed on retest",
+        "previousInr": 0,
+        "previousFindings": [
+          "LOOP"
+        ]
+      },
+      {
+        "id": "stale",
+        "from": "fail",
+        "to": "pass",
+        "change": "fixed on retest",
+        "previousInr": 2000,
+        "previousFindings": [
+          "STALE"
+        ]
+      }
+    ]
+  },
+  "digest": "f26b1c62c2aadbbb06e711913355358263cc1ea16d35ecfbc9d02dd984923ee8"
+}

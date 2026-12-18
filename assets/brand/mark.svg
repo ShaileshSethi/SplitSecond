@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Splitsecond">
+ <g fill="#ff812d">
+  <path d="M62 5 49 20H25l-6 7H2L17 10q4-5 11-5z"/>
+  <path d="M2 59 15 44h24l6-7h17L47 54q-4 5-11 5z"/>
+  <path d="M6 39 18 25h40L46 39z"/>
+ </g>
+</svg>
