@@ -10,7 +10,7 @@ coverage/
 test-results/
 private/
 recordings/*
-!recordings/Splitsecond-Tutorial.mp4
+!recordings/Splitsecond-Tutorial.mp4.00[1-6]
 !recordings/Splitsecond-Tutorial.en.srt
 !recordings/Splitsecond-Transcript.txt
 local-inputs/

@@ -48,21 +48,24 @@ const hasTutorial=webViewer&&assets.tutorial;
 const appDownload='<a class="webLink" href="./Splitsecond-Local.zip" download>Download local app (.zip)</a>';
 on.tutorial=()=>{
  if(!hasTutorial)return;
- modal('Team tutorial',`<p>Only email starts with the flawed policy. The team goes from 5/14 to 14/14 when email changes. The default example starts at 3/14.</p>
- <div class="row">${btn('teamPreset','Open team example','agents') }${btn('defaultPreset','All channels flawed','tests','plain')}</div>
- <video controls playsinline aria-label="Testing three agents with English narration and subtitles" src="./Splitsecond-Tutorial.mp4"></video>
-
- <div class="row"><a class="webLink" href="./Splitsecond-Tutorial.mp4" download>Download video</a>
- <a class="webLink" href="./Splitsecond-Tutorial.en.srt" download>Subtitles</a>
- <a class="webLink" href="./Splitsecond-Transcript.txt" target="_blank" rel="noopener">Transcript</a>
+ modal('Splitsecond tutorial · 2 min',`<p>Follow one duplicate refund from the failed test to the fix. The default example goes from 3/14 to 14/14.</p>
+ <video controls playsinline preload="metadata" aria-label="Splitsecond walkthrough with English narration and captions" src="./Splitsecond-Tutorial.mp4?v=29ce0b8d"></video>
+ <div class="row">${btn('defaultPreset','Open tutorial example','tests','primary')}
+ <a class="webLink" href="./Splitsecond-Tutorial.mp4?v=29ce0b8d" download>Download video</a>
+ <a class="webLink" href="./Splitsecond-Tutorial.en.srt?v=29ce0b8d" download>Subtitles</a>
+ <a class="webLink" href="./Splitsecond-Transcript.txt?v=29ce0b8d" target="_blank" rel="noopener">Transcript</a>
  ${appDownload}</div>`);
  const video=$('modal').querySelector('video');
  video.addEventListener('error',()=>{
   if(!video.isConnected)return;
-  video.replaceWith(Object.assign(document.createElement('p'),{textContent:'Playback unavailable. Open the team example above or read the transcript below.'}));
+  video.replaceWith(Object.assign(document.createElement('p'),{textContent:'Playback unavailable. Download the video or read the transcript below.'}));
  },{once:true});
- video.play().catch(()=>{ /* Native playback controls remain available. */ });
+ video.play().catch(()=>{ /* Direct visits may require a tap on the native play control. */ });
 };
+if(hasTutorial)window.addEventListener('hashchange',()=>{
+ if(location.hash==='#tutorial'&&!$('modal').querySelector('video'))on.tutorial();
+ else if(location.hash!=='#tutorial'&&$('modal').querySelector('video'))on.dismiss();
+});
 function say(msg){$('announce').textContent=msg}
 function toast(msg){
  clearTimeout(toastId);$('toast').hidden=false;$('toast').textContent=msg;
@@ -79,7 +82,12 @@ function modal(label,body){
  if(!$('modal').open)$('modal').showModal();
 }
 on.dismiss=()=>$('modal').close();
-$('modal').addEventListener('close',()=>{if(!$('modal').open)$('modal').innerHTML=''});
+$('modal').addEventListener('close',()=>{
+ if($('modal').open)return;
+ $('modal').querySelector('video')?.pause();
+ $('modal').innerHTML='';
+ if(hasTutorial&&location.hash==='#tutorial')history.replaceState(null,'',location.pathname+location.search);
+});
 function ask(label,message,act,button){modal(label,note(message)+btn(act,button,'','danger'))}
 async function copy(value){
  try{await navigator.clipboard.writeText(value);say('Copied');if($('modal').open)$('dialogError').textContent='Copied';else toast('Copied')}
@@ -115,7 +123,7 @@ function header(){
  $('header').innerHTML=`<div class="brand">${assets.mark.replace('role="img"','aria-hidden="true"')}Splitsecond</div>
  <nav aria-label="Workspace">${navItems().slice(0,4).map(([k,v])=>btn('go:'+k,v,'','',view===k?'aria-current="page"':'')).join('')}</nav>
  <div class="row tools">${busy?btn('running','Running','clock','accent'):local?btn('go:agents',verified?.ok?'Ready':'Local app','','connection plain'):btn('go:agents',webViewer?'Run locally':'Offline viewer',webViewer?'plug':'lock','connection plain')}
- ${hasTutorial?btn('tutorial','Team tutorial','play','plain watch','title="Team tutorial" aria-label="Team tutorial"'):''}
+ ${hasTutorial?btn('tutorial','Watch tutorial','play','plain watch','title="Watch tutorial (2 min)" aria-label="Watch tutorial"'):''}
  ${audioButton()}${ib('workspaceMenu','menu','Workspace menu','plain')}</div>`;
 }
 on.workspaceMenu=()=>modal('Workspace',`<div class="appMenu">
@@ -181,6 +189,7 @@ async function init(){
  }
  draw();
  if(webViewer&&location.hash==='#collision')on.guide();
+ if(hasTutorial&&location.hash==='#tutorial')on.tutorial();
 }
 async function startWorkspace(){
  $('main').innerHTML='<p role="status" class="note">Opening Splitsecond and checking saved evidence…</p>';

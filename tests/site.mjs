@@ -12,7 +12,7 @@ const config=JSON.parse(text('vercel.json')),out=join(root,config.outputDirector
 assert.equal(config.buildCommand,'node tools/build-site.mjs');
 assert.equal(config.installCommand,'');
 const files=['index.html','Splitsecond-Local.zip'];
-const tutorial=existsSync(join(root,'recordings/Splitsecond-Tutorial.mp4'));
+const tutorial=existsSync(join(root,'recordings/Splitsecond-Tutorial.mp4.001'));
 if(tutorial)files.push('Splitsecond-Tutorial.mp4','Splitsecond-Tutorial.en.srt','Splitsecond-Transcript.txt');
 assert.deepEqual(readdirSync(out).sort(),files.sort());
 assert.deepEqual(readFileSync(join(out,'Splitsecond-Local.zip')),localArchive());
@@ -39,7 +39,7 @@ try{
  await size(1366,768);await load(base);
  assert.equal(await js('!!webViewer&&!local&&source==="example"'),true);
  assert.equal(await js('!!hasTutorial'),tutorial);
- assert(!requests.some(path=>path.endsWith('.mp4')));
+ assert(!requests.some(path=>path.split('?')[0].endsWith('.mp4')));
  await shot('site-desktop');
  assert(await js('document.querySelector(".incident h1").innerText.includes("Two payouts.")&&document.querySelector(".controls").getBoundingClientRect().bottom<=innerHeight'));
  await shot('site-entry-phone',390,844);
@@ -118,9 +118,18 @@ try{
   await click('tutorial');
   await js('var film=document.querySelector("video");film.muted=true;film.play()');
   await wait('film.currentTime>0.3&&film.videoWidth===1920');
-  assert(await js('film.duration>148&&film.duration<149'));
+  assert(await js('Math.abs(film.duration-120)<0.1&&film.videoHeight===1080'));
+  assert(await js('document.getElementById("modal").innerText.includes("3/14 to 14/14")'));
+  assert(await js('document.querySelector("#modal a[download]").href===film.src'));
   await shot('site-tutorial');
-  await click('dismiss');await wait('!document.querySelector("video")');
+  await click('dismiss');await wait('!document.querySelector("video")&&film.paused');
+  await size(390,844);await load(base+'#tutorial');
+  await wait('document.querySelector("#modal video")?.duration===120');
+  assert(await js('document.querySelector("#modal video").getBoundingClientRect().right<=innerWidth'));
+  await shot('site-tutorial-mobile');
+  await click('defaultPreset');
+  await wait('!location.hash&&!document.querySelector("video")&&current.summary.pass===3&&activeCase().id==="collision"');
+  await size(1366,768);
  }
  await click('go:agents');
  assert.equal(await js('document.querySelector(".webLink").href'),base+'Splitsecond-Local.zip');

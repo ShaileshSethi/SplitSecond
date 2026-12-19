@@ -13,7 +13,12 @@ dist/
 releases/
 web-output/
 recordings/*
-!recordings/Splitsecond-Tutorial.mp4
+!recordings/Splitsecond-Tutorial.mp4.001
+!recordings/Splitsecond-Tutorial.mp4.002
+!recordings/Splitsecond-Tutorial.mp4.003
+!recordings/Splitsecond-Tutorial.mp4.004
+!recordings/Splitsecond-Tutorial.mp4.005
+!recordings/Splitsecond-Tutorial.mp4.006
 !recordings/Splitsecond-Tutorial.en.srt
 !recordings/Splitsecond-Transcript.txt
 START_HERE.html

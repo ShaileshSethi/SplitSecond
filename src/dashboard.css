@@ -585,5 +585,5 @@ body[data-view=tests]:has(.focused) main{max-width:1600px}
 .tools .watch{color:var(--accent);white-space:nowrap}
 #modal:has(video){width:min(1060px,96vw)}
 #modal video{display:block;width:100%;aspect-ratio:16/9;max-height:66dvh;background:#090a0b;border-radius:6px}
-#modal:has(video) .row{column-gap:22px;row-gap:0}
+#modal:has(video) .row{column-gap:22px;row-gap:0;margin-bottom:0}
 @media(max-width:540px){.tools:has(.watch) .connection{display:none}.tools .watch{padding-inline:6px}}

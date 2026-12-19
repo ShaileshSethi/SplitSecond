@@ -7,7 +7,7 @@ Extract the archive before opening any files. Nothing requires an account, a key
 1. Open **index.html** in your browser. Choose **Try the collision** to start a private simulation with a ₹2,000 claim.
 2. Select **Move email’s check earlier**. The two checks now happen before either action. Turn protection on, then off, to compare the same order. Try ₹1,500 and select **Apply**. **Reset** restores the default. **Exit** returns to the original evidence.
 3. Choose **See the tested fix**. This switches to saved Mixed claims evidence at the changed email decision. **Check the second claim** shows the required ₹800 voice action on both sides. The retest finishes after two further decisions. Download the brief or the paired JSON at the end.
-4. **Workspace menu → Flawed email only** opens the team tutorial setup with 5 of 14 checks passed. **All channels flawed** restores the default with 3 of 14. Neither saved run calls your adapter.
+4. **Workspace menu → Flawed email only** opens the separate team example with 5 of 14 checks passed. **All channels flawed** restores the default with 3 of 14. Neither saved run calls your adapter.
 
 ## Local or Source
 

@@ -4,3 +4,4 @@
 *.webp binary
 *.zip binary
 *.mp4 binary
+*.mp4.00[1-6] binary

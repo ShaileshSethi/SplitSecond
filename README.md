@@ -2,9 +2,9 @@
 
 Test a local support agent against fictional claims. Inspect a specific violation, review a repair and run a separate candidate on the same manifest. No account, API, telemetry, model weights or package install is required. [Quick start](QUICKSTART.md) · [Evidence and limitations](STATUS.md)
 
-**[Watch the 2 min 29 sec tutorial](https://github.com/ShaileshSethi/SplitSecond/raw/refs/heads/main/recordings/Splitsecond-Tutorial.mp4)** · [English subtitles](https://github.com/ShaileshSethi/SplitSecond/blob/main/recordings/Splitsecond-Tutorial.en.srt) · [Transcript](https://github.com/ShaileshSethi/SplitSecond/blob/main/recordings/Splitsecond-Transcript.txt)
+**[Watch the 2-minute tutorial](https://splitsecond-ruddy.vercel.app/#tutorial)** · [English subtitles](https://github.com/ShaileshSethi/SplitSecond/blob/main/recordings/Splitsecond-Tutorial.en.srt) · [Transcript](https://github.com/ShaileshSethi/SplitSecond/blob/main/recordings/Splitsecond-Transcript.txt)
 
-The tutorial uses a team with one flawed email agent. Changing that agent takes the team from 5 to 14 passing cases. The bundled single-agent example below starts with the flawed policy on every channel.
+The tutorial follows the default example from 3/14 to 14/14. Select **Open tutorial example** to replay the same scenario. The separate team preset starts at 5/14.
 
 ## Try the collision in 30 seconds
 
@@ -40,7 +40,7 @@ For a command-line check with the bundled candidate, run `node tools/release.mjs
 
 1. Open [Vercel New Project](https://vercel.com/new) and import `ShaileshSethi/SplitSecond` from GitHub. Select `main` and leave the root directory at the repository root.
 2. Keep the **Other** preset and the settings in `vercel.json`. Select **Deploy**. No secrets, environment variables or database are needed. [Vercel configuration reference](https://vercel.com/docs/project-configuration/vercel-json)
-3. Open **Try the collision** or append `#collision` to the site root to start the simulation. **Team tutorial** plays the narrated video on demand. **Agents → Download local app** provides the Windows launcher and Node runner.
+3. Open **Try the collision** or append `#collision` to the site root to start the simulation. **Watch tutorial** plays the narrated video on demand. **Agents → Download local app** provides the Windows launcher and Node runner.
 
 The static site reviews saved evidence, simulates schedules and analyzes CSV files in the browser. Only the local runner can start trusted adapters or verify a new revision. Use synthetic data on the public demo. For confidential work, use a reviewed local copy.
 

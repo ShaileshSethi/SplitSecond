@@ -1,59 +1,55 @@
-Splitsecond  /  Testing a team of support agents
+Splitsecond • English transcript
+https://splitsecond-ruddy.vercel.app/
 
-English transcript  ·  2 min 29 sec  ·  Local example agents and simulated claims
+00:00    One order, two payouts
+One order goes missing.
+Chat issues ₹2,000 in credit. Email refunds the same amount.
+Two agents. One claim. Twice the payout.
+Splitsecond catches mistakes like this by testing support agents on simulated claims.
 
-00:00  One order, two payments
-A customer reports one missing order through chat and email.
-Chat issues a credit. Email sends a refund. One claim gets paid twice.
-Splitsecond tests how AI agents work together before they handle real claims.
+00:15    Replay the saved example
+Open the web app. It starts with a saved run.
+In Channel collision, click Explain failure. Watch the two agents.
+Both saw an open claim at revision one.
+Chat closed it. Email used the old version and paid again.
+Click View retest to see the saved result after the fix.
+The second payment is blocked. The total is right.
 
-00:13  Connect the agents
-Launch Start-Splitsecond.cmd and open Agents.
-Under Adapter routing, choose Team.
-Chat and voice use corrected examples. Email runs the flawed version.
-Click Check connection to send each agent a synthetic ticket.
-Three valid replies. Now let’s test their decisions.
+00:38    Start the local app
+To run it yourself, open Agents and download the local app.
+Extract the zip. You’ll need Node.js 20 or newer.
+On Windows, double-click the launcher shown here.
+On screen — Start-Splitsecond.cmd
+Or run this command inside the extracted Splitsecond folder.
+On screen — node tools/start.mjs
 
-00:30  Run the tests
-Each eligible claim needs exactly one remedy. Denying everything fails too.
-Click Run tests. The agents propose actions. A simulated ledger records them.
-Five cases passed. Nine failed. Let’s investigate Channel collision.
+00:54    Run the example
+In the local app, click Try example. That runs the flawed agent.
+Just 3 of 14 tests passed in our run.
 
-00:45  Find the duplicate payment
-Click Explain failure, then switch to Timeline.
-Both agents saw an open claim at revision one.
-Chat issued ₹2,000 in credit, advancing the claim to revision two.
-Email used the old revision and refunded another ₹2,000.
-Open Details. One remedy was required, but two went through.
+01:02    Review the fix and retest
+In Channel collision, click Review fix.
+The suggestion is to check the revision and reserve the claim in a single operation.
+You make the change in a separate copy.
+Click Choose candidate. Use the corrected example.
+Select Retest all to run the same 14 cases.
 
-01:03  Review the fix and change the email agent
-Review fix suggests a change without editing your code.
-For any remedy, reserve the claim only if it’s still open and unchanged.
-On a conflict, read the claim again before acting.
-Click Choose candidate. The original test cases stay locked.
-Switch only email to the corrected program.
+01:20    Compare the decisions
+All 14 passed. Eleven failures fixed.
+Open the case list, pick Mixed claims, then click Compare.
+Here’s the same refund. It went through on the left.
+The corrected agent’s write was blocked.
+Step forward. The separate ₹800 replacement still goes through.
 
-01:20  Retest with fresh ledgers
-Select Retest failing for a quick check.
-All nine pass. Five other cases still need testing.
-Open Choose candidate again and select Retest all.
-The agents run again with fresh ledgers under the same conditions.
-All fourteen passed. Nine fixed, five stable.
-Email now sees a conflict, refreshes the claim and stops.
+01:39    Download evidence
+Close the replay and download the brief for the full results.
 
-01:40  Compare the two runs
-Open Mixed claims. Voice has a separate replacement to handle.
-Select Compare to see the first decision that changed.
-The extra refund went through on the left. The retest blocked it.
-Step forward. Voice still delivers the ₹800 replacement in both runs.
-Open Analysis. The first claim drops to ₹2,000. The second stays at ₹800.
+01:42    Test your agents
+Testing your own agents? In Agents, choose Team.
+Assign trusted, offline test copies to chat, email and voice.
+Check the connection, then run your tests.
 
-02:02  Review and export the evidence
-Scroll to Run review to check results by policy area.
-Select any bar to see which cases changed.
-Download brief saves the full summary, even with a filter applied.
-For offline review, choose Run options, then Export. Save both runs together.
+01:53    Open Splitsecond
+That’s Splitsecond. Catch the second payout before money moves.
 
-02:17  What the results show
-That’s Splitsecond. We stopped the duplicate and kept the valid replacement.
-These results cover the examples. Test your own isolated agent before release.
+Recorded with the included JavaScript examples and synthetic claims. English narration is AI-generated.
