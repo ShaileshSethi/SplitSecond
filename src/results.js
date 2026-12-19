@@ -41,11 +41,15 @@ function results(){
  const summaryText=c.status==='fail'?repairs[(c.findings.find(f=>f.code==='DUPLICATE')??c.findings[0])?.code]?.[0]??'Review findings':c.status==='incomplete'?'Incomplete check':row?.change==='fixed on retest'?'Fixed on retest':row?.change==='unverified'?'Unverified change':'Policy satisfied';
  const canRetest=local&&!['example','import','recorded'].includes(source);
  const primary=local?(r.partial&&canRetest?btn('candidate','Choose candidate','arrow','primary'):source==='example'?btn('try','Try example','play','primary'):btn('go:agents','Run tests','play','primary')):
-  webViewer&&source==='example'?btn('examplePair',base?'View baseline':'View retest','pair','primary'):btn('import','Import evidence','import','primary');
- return `<div class="runHeading">
- <div class="runTitle"><h1>${title}</h1>${btn('metadata',tag,'','plain sourceLabel','title="Run details" aria-label="'+tag+' · Run details"')}</div>
- <div class="runActions">${btn('analysis','Analysis','analysis','plain analysisBtn','title="Run analysis" aria-label="Run analysis"')}${primary}${ib('runMenu','more','Run options','plain')}</div>
- </div>
+  source==='example'?btn('examplePair',base?'View baseline':'View retest','pair','primary'):btn('import','Import evidence','import','primary');
+ const demo=!focus&&source==='example'&&!base&&r.runId===assets.example.runId&&c.id==='collision';
+ const setup=source==='example'?(isTeamExample()?(base?'Team · email corrected':'Team · flawed email'):'All channels'):'';
+ const extra=c.claims.reduce((n,x)=>n+Math.max(0,x.issuedInr-x.expected*x.valueInr),0);
+ const intro=demo?incidentIntro():`<div class="runHeading">
+ <div class="runTitle"><h1>${title}</h1>${btn('metadata',setup?tag+' · '+setup:tag,'','plain sourceLabel','title="Run details" aria-label="'+tag+' · Run details"')}</div>
+ <div class="runActions">${btn('analysis','Analysis','analysis','plain analysisBtn','title="Run analysis" aria-label="Run analysis"')}${!local&&!webViewer&&source==='example'?ib('import','import','Import evidence','plain'):''}${primary}${ib('runMenu','more','Run options','plain')}</div>
+ </div>`;
+ return `${intro}
  ${scoreBand(counts)}
  ${warning.length?note(warning.join(' ')):''}
  <dialog id="casePanel" aria-labelledby="casePanelTitle">
@@ -58,7 +62,7 @@ function results(){
  <div class="caseIntro">
  <div class="caseHeadline"><h2><button class="plain caseTitle" data-do="browseCases" title="Browse test cases" aria-label="Select test case · ${h(caseTitle(c))}" aria-haspopup="dialog">${h(caseTitle(c))} ${icon('down',18)}</button></h2>${badge(c.status)}</div>
  <div class="viewActions">${canCompare()?btn('compareReplay','Compare','pair','plain compareBtn','title="Compare replays" aria-label="Compare replays"'):''}${c.events.length?switcher():''}${ib('focus','focus',focus?'Exit focus':'Focus replay','plain')}</div>
- <div class="amounts">${money(c.issuedInr)} issued <span>${money(expected)} expected</span>${c.findings.length?' <span class="fail">'+c.findings.length+' '+(c.findings.length===1?'finding':'findings')+'</span>':''}<span class="policyLine">One remedy per eligible claim</span></div>
+ <div class="amounts"><span>${c.status==='incomplete'?'Incomplete · ':''}Expected ${money(expected)}</span> <b>${money(c.issuedInr)} issued${c.status==='incomplete'?' so far':' total'}</b> <span class="${extra?'fail':''}">${money(extra)} extra</span>${c.findings.length?' <span class="fail">'+c.findings.length+' '+(c.findings.length===1?'finding':'findings')+'</span>':''}<span class="policyLine">One remedy per eligible claim</span></div>
  </div>
  ${c.events.length?`<div id="stage">${stage()}</div>${controls()}<div id="detail">${stepDetail()}</div>`:note('Not executed after interruption. Restore the adapter and run the full suite.')}
  </section>
@@ -66,7 +70,7 @@ function results(){
  <div class="decisionCopy">
  <div class="outcomeText ${c.status}">${icon(c.status==='pass'?'shield':c.status,19)}<b>${h(summaryText)}</b>${row&&row.previousInr!==c.issuedInr?(prior()&&prior().status!=='incomplete'&&c.status!=='incomplete'?btn('analysis','Baseline '+money(row.previousInr),'analysis','plain baselineLink','title="Compare claim amounts"'):`<span>Baseline ${money(row.previousInr)}</span>`):''}</div>
  <p>${h(decisionNote(c))}</p></div>
- <div class="outcomeActions">${c.status==='fail'?btn('explain','Explain failure','','plain')+btn('reviewRepair','Review fix','fix','highlighted'):''}
+ <div class="outcomeActions">${c.status==='fail'&&!demo?btn('explain','Explain failure','','plain')+btn('reviewRepair','Review fix','fix','highlighted'):''}
  ${btn('details',c.status==='fail'?'Details':'Case details','down','plain','aria-controls="evidence" aria-expanded="false"')}
  </div></div>
  <section class="panel evidence" id="evidence" hidden>${drawer()}${alignment()}</section>
@@ -74,7 +78,7 @@ function results(){
  </div>`;
 }
 on.runMenu=()=>modal('Run options',[
- ...(webViewer?[['import','Import evidence','import']]:[]),
+ ...(!local?[['import','Import evidence','import']]:[]),
  ['metadata','Run details','tests'],['export','Export','export'],
  ...(local?[['roster','Swap agents','swap'],['go:agents','Connect agent','plug']]:[['go:agents','Local app guide','plug']]),
  ['go:history','Run history','history']
@@ -125,8 +129,8 @@ function timeline(){
  ${s.actors.map((a,j)=>`<div class="lane ${a.actor.channel}" style="grid-row:${j+2}">${icon(a.actor.channel)}${h(s.actors.filter(x=>x.actor.channel===a.actor.channel).length>1?a.actor.id:title(a.actor.channel))}</div><div class="track" style="grid-row:${j+2}"></div>`).join('')}
  <div class="needle"></div>${cells}</div></div>
  <div class="strips">${s.claims.map(x=>{
-  const hits=events.slice(0,step).filter(e=>e.claimId===x.id&&e.issuedInr),count=hits.length;
-  return `<div class="strip"><span>${icon('suite',15)} ${x.id}</span><span>${money(x.valueInr)} claim</span><span class="${count>s.expected[x.id]?'fail':count?'pass':''}">${count} / ${s.expected[x.id]} issued · ${money(count*x.valueInr)}</span></div>`;
+  const row=currentLedger().find(item=>item.id===x.id);
+  return `<div class="strip"><span>${icon('suite',15)} ${x.id}</span><span>${money(x.valueInr)} claim</span><span class="${stateTone[row.state]}">${progressLabel(row,activeCase(),step===events.length)} · ${money(row.amount)}</span></div>`;
  }).join('')}</div>`;
 }
 function alignment(){
@@ -142,7 +146,7 @@ function stepDetail(inspecting=false){
  const text=e.read?e.result==='unavailable'?'No readable observation.':`Read ${e.result} at revision ${e.readRevision}.`:
  `${actionName(e.proposal)} · ${e.result}${e.conditional?' · required r'+e.expectedRevision:''} · read ${e.readRevision??'—'} → current ${e.currentRevision}`;
  const hit=activeCase().findings.some(x=>x.at===e.step);
- return `<div class="beat ${hit?'warning':''}"><div class="row"><b class="${e.channel}">${icon(e.channel)} ${e.agent}</b> <span class="mono">${e.claimId}</span>${e.issuedInr?'<b class="'+(hit?'fail':'pass')+'">+'+money(e.issuedInr)+'</b>':''}</div><p>${h(text)}</p></div>`;
+ return `<div class="beat ${hit?'warning':''}"><div class="row"><b class="${e.channel}">${icon(e.channel)} ${e.agent}</b> <span class="mono">${e.claimId}</span>${e.issuedInr?'<b class="'+(hit?'fail':'pass')+'">+'+money(e.issuedInr)+'</b>':''}</div><p>${e.read?'Initial snapshot':'Decision '+e.step} · ${h(text)}</p></div>`;
 }
 function controls(){
  return `<div class="controls">${ib('restart','rewind','Restart (Home)','plain')}${ib('back','prev','Previous event (←)','plain')}
@@ -152,13 +156,15 @@ function controls(){
 }
 function pause(){
  clearTimeout(timer);timer=null;
+ document.querySelectorAll('.wire.travelling,.wire.observing').forEach(w=>w.classList.remove('travelling','observing'));
  if($('play')){$('play').innerHTML=icon('play');$('play').setAttribute('aria-label','Play (Space)')}
 }
 function paint(){
  $('scrub').value=step;$('scrub').style.setProperty('--pct',100*step/(maxStep()||1)+'%');$('position').textContent=step+'/'+maxStep();
  if(view==='sim'){$('stage').innerHTML=simStage();if(timer&&step)chime(outcome().events[step-1].channel);return}
  const scroll=$('stage').querySelector('.board')?.scrollLeft;
- $('stage').innerHTML=stage();$('detail').innerHTML=stepDetail(true);
+ if(mode==='flow')updateFlow();else $('stage').innerHTML=stage();
+ $('detail').innerHTML=stepDetail(true);
  const board=$('stage').querySelector('.board'),item=board?.querySelector('.here');
  if(board)board.scrollLeft=item?Math.max(0,item.offsetLeft-board.clientWidth/2+50):scroll;
  const e=trace()[step-1];
@@ -175,7 +181,10 @@ function play(to){
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){seek(to);return}
  if(step>=to)step=0;paint();
  $('play').innerHTML=icon('pause');$('play').setAttribute('aria-label','Pause (Space)');
- function tick(){step++;paint();if(step>=to)pause();else timer=setTimeout(tick,760/speed)}
+ function tick(){
+  if(step>=to){pause();return}
+  step++;paint();timer=setTimeout(tick,760/speed);
+ }
  timer=setTimeout(tick,760/speed);
 }
 on.play=()=>play(maxStep());on.seek=seek;on.back=()=>seek(step-1);on.next=()=>seek(step+1);on.restart=()=>seek(0);
@@ -188,7 +197,7 @@ on.explain=()=>{
 };
 on.focus=()=>{focus=!focus;draw();document.querySelector('[data-do="focus"]')?.focus({preventScroll:true});window.scrollTo(0,0)};
 document.addEventListener('keydown',e=>{
- if($('modal').open||$('casePanel')?.open||e.altKey||e.ctrlKey||e.metaKey||!$('scrub')||e.target.matches('input,select,textarea'))return;
+ if($('collisionGuide').open||$('modal').open||$('casePanel')?.open||e.altKey||e.ctrlKey||e.metaKey||!$('scrub')||e.target.matches('input,select,textarea'))return;
  if(e.key===' '&&e.target.matches('button'))return;
  const action=({' ':'play',ArrowRight:'next',ArrowLeft:'back',Home:'restart',f:'focus',Escape:focus?'focus':''})[e.key];
  if(action&&(action!=='focus'||view==='tests')){e.preventDefault();on[action]()}
@@ -198,7 +207,7 @@ function drawer(){
  const c=activeCase(),f=c.findings[finding],e=f?c.events[f.at-1]:null;
  const diffRow=changes()?.[caseIndex];
  const head=`<div class="tabs">${(f?['finding','repair','trace']:['finding','trace']).map(k=>btn('tab:'+k,k==='finding'&&!f?'Overview':title(k),'',tab===k?'chosen':'')).join('')}</div><div class="caseContext">${h(c.name)} · One full remedy per eligible claim</div>`;
- const retest=source==='recorded'?note('Historical decisions only. No live agent or fix verification.'):local&&!['example','import'].includes(source)?btn('candidate','Choose candidate','arrow','primary wide'):local?btn('try','Try example','play','primary wide'):btn('go:agents','Open local app guide','plug','wide');
+ const retest=source==='example'&&!base?btn('examplePair','View saved retest','pair','primary wide'):source==='recorded'?note('Historical decisions only. No live agent or fix verification.'):local&&!['example','import'].includes(source)?btn('candidate','Choose candidate','arrow','primary wide'):local?btn('try','Try example','play','primary wide'):btn('go:agents','Open local app guide','plug','wide');
  if(tab==='trace')return head+`<div class="pad"><h3>Decision log</h3>${c.events.map(x=>`<button class="log" data-do="seek:${spec().actors.length+x.step}"><b>${x.step} · ${x.agent} / ${x.claimId}</b><span>${actionName(x.proposal)} → ${x.result}</span><span>read ${x.readRevision??'—'} · live ${x.currentRevision} · ${money(x.issuedInr)}</span><small>${x.requestId}</small></button>`).join('')||note('No recorded turns.')}</div>`;
  if(!e)return head+`<div class="pad"><h2>${c.status==='pass'?'Policy satisfied':'No verdict'}</h2>
  ${note(diffRow?.change==='unverified'?'Verification requires a changed revision and a complete compatible run.':c.status==='pass'?'Every required remedy completed exactly once.':'This case was not completed. Check connection and rerun.')}
@@ -212,7 +221,15 @@ function drawer(){
  const tip=advice(f.code,python),snippet=edited[f.code+python]??tip.sample;
  const menu=c.findings.length>1?`<select id="finding" aria-label="Select finding">${c.findings.map((x,i)=>option(i,repairs[x.code][0]+' · '+x.at,i===finding)).join('')}</select>`:'';
  const body=tab==='repair'?`<div class="eyebrow">${tip.layer}</div><h2>${tip.title}</h2>
- <p>${tip.change}</p><label class="field">${python?'Python':'JavaScript'} pseudocode · editable<textarea id="snippet" spellcheck="false" maxlength="2048">${h(snippet)}</textarea></label>
+ <p>Decision ${e.step} · ${h(e.agent)} on ${h(e.claimId)} · ${h(frameTitle(e))} · ${money(e.issuedInr)} issued</p>
+ <p>${tip.change}</p>
+ ${['DUPLICATE','CONFLICT','STALE'].includes(f.code)?`<div class="repairCode"><h3>Before · unconditional write</h3><pre>settle(claim, remedy)</pre>
+ <h3>After · shared claim service</h3><pre>slot = reserveIfOpen(claim, observedRevision)
+if slot.conflict:
+    return inspect(claim)
+return settleOnce(slot, remedy)</pre>
+ <p>The service must reserve an open claim at the observed revision atomically across all channels. Reuse the reservation on retries. Inspect an uncertain result before acting again.</p></div>`:''}
+ <label class="field">${python?'Python':'JavaScript'} pseudocode · editable<textarea id="snippet" spellcheck="false" maxlength="2048">${h(snippet)}</textarea></label>
  <div class="row">${btn('copyFix','Copy fix','copy')}${btn('restoreFix','Reset','rewind','plain')}</div>
  ${note(tip.trade)}<h3>Regression checks</h3><p>${tip.retest}</p>
  ${btn('regression','Export regression','export','wide')}${note('Review and change a separate copy. No source edits are applied. A prompt cannot enforce atomic writes.')}`:`<div class="row ${c.status}">${icon(c.status)}<span class="eyebrow">${f.code.replaceAll('_',' ')} · Decision ${e.step}</span></div>
@@ -253,7 +270,7 @@ on.exportPair=()=>{
  download('Splitsecond-pair-'+short(current.runId)+'.json',data);
 };
 on.examplePair=async()=>{
- const {baseline,retest}=await modules.review.validatePair({format:'splitsecond.pair/1',baseline:assets.example,retest:assets.exampleRetest});
+ const {baseline,retest}=await savedPair();
  const paired=current.runId===retest.runId;
  const id=source==='example'?activeCase().id:'mixed';
  show(paired?baseline:retest,'example',paired?null:baseline,null,id);
@@ -265,7 +282,7 @@ function show(r,kind,prev=null,comparison=null,preferred=null){
  const chosen=r.cases.findIndex(c=>c.id===preferred);
  selectCase(chosen>=0?chosen:first>=0?first:example>=0?example:0);go('tests');
 }
-const rowFor=r=>({runId:r.runId,createdAt:r.createdAt,summary:r.summary,name:r.definition.name,adapter:r.adapter,imported:true,digest:r.digest});
+const rowFor=r=>({runId:r.runId,createdAt:r.createdAt,summary:r.summary,name:r.definition.name,adapter:r.adapter,suiteHash:r.suiteHash,partial:r.partial,imported:true,digest:r.digest});
 on.import=()=>file('.json',async raw=>{
  const x=JSON.parse(raw);
  if(x?.format==='splitsecond.decisions/1')return show(await modules.recorded.replayDecisions(x),'recorded');
@@ -284,8 +301,8 @@ async function openRun(id,kind='saved'){
  show(r,kind,prev);
 }
 function historyPage(){
- return heading('Run history',local?'Saved on this device. Imports last until reload.':'Saved evidence · Imports last until reload.',btn('clear','Clear session','trash')+btn('import','Import evidence','import','primary'))+
- `<div class="panel pad"><div class="split"><label class="search">${icon('search')}<input id="find" placeholder="Search ID, project or revision" aria-label="Search runs"></label>${btn('compare','Compare selected','tests')}</div><div id="historyList">Loading…</div></div>`;
+ return heading('Run history',local?'Saved on this device. Imports last until reload.':'Saved evidence · Imports last until reload.',btn('clear','Clear session','trash','','id="clearHistory" disabled')+btn('import','Import evidence','import','primary'))+
+ `<div class="panel pad"><div class="split"><label class="search">${icon('search')}<input id="find" placeholder="Search ID, project or revision" aria-label="Search runs"></label>${btn('compare','Compare selected','pair','','id="compareHistory" disabled')}</div><p class="note" id="compareHint" role="status"></p><div id="historyList">Loading…</div></div>`;
 }
 async function loadHistory(){
  if(local)recent=await api('history');
@@ -295,14 +312,28 @@ async function loadHistory(){
 function historyFilter(q){
  $('historyList').innerHTML=historyRows.map((r,i)=>{
   if(!JSON.stringify(r).toLowerCase().includes(q.toLowerCase()))return '';
-  const label=(r.imported?'Import · ':'')+short(r.runId);
+  const label=(r.imported?'Import · ':'Local · ')+short(r.runId);
   return `<div class="historyRow entry">${r.invalid?'<b class="incomplete">Invalid record '+h(label)+'</b>':`<input type="checkbox" name="compare" value="${i}" aria-label="Select ${h(label)}">
  <button class="plain" data-do="open:${i}">${icon(r.summary.incomplete?'incomplete':r.summary.fail?'fail':'pass',19)}<span>${h(r.name)} <small>#${h(label)}</small></span></button>
  <span>${h(new Date(r.createdAt).toLocaleString())} · ${h(adapterLabel(r.adapter))} ${r.partial?'· Partial':''}</span><div class="tinyBar" aria-hidden="true">${['pass','fail','incomplete'].map(k=>`<i class="${k}" style="flex:${r.summary[k]}"></i>`).join('')}</div>
  ${badge('pass',r.summary.pass)}${badge('fail',r.summary.fail)}${badge('incomplete',r.summary.incomplete)}`}
  ${ib('delete:'+i,'trash','Delete '+label,'plain')}</div>`;
- }).join('')||note('No matching evidence. Try the example or import a run JSON file.');
+ }).join('')||(historyRows.length?note('No search matches. Clear the search to see all runs.')+btn('resetHistory','Clear search','rewind'):
+  note('No saved runs yet. Explore the example or import saved evidence.')+btn(local?'try':'defaultPreset',local?'Try example':'View saved example','play'));
+ $('clearHistory').disabled=!historyRows.length;
+ updateHistoryControls();
 }
+on.resetHistory=()=>{$('find').value='';historyFilter('');$('find').focus()};
+const selectedHistory=()=>[...document.querySelectorAll('[name=compare]:checked')].map(b=>historyRows[b.value]).sort((a,b)=>a.createdAt.localeCompare(b.createdAt));
+function updateHistoryControls(){
+ const rows=selectedHistory(),[a,b]=rows;
+ const issue=rows.length!==2?'Select two runs with the same manifest.':
+  a.runId===b.runId?'Select two different runs.':a.partial?'The older run must be a complete baseline.':
+  a.suiteHash!==b.suiteHash?'These runs use different manifests. Compare runs with identical cases and limits.':'';
+ $('compareHistory').disabled=!!issue;
+ $('compareHint').textContent=historyRows.length?issue||'Compare saved outcomes. Verification requires a fresh linked retest.':'';
+}
+document.addEventListener('change',e=>{if(e.target.name==='compare')updateHistoryControls()});
 const fetchRow=r=>r.imported?imported.find(x=>x.digest===r.digest):api('read',{id:r.runId});
 on.open=i=>{
  if(!historyRows[i].imported)return openRun(historyRows[i].runId);
@@ -310,7 +341,7 @@ on.open=i=>{
  show(r,'import',imported.find(x=>x.digest===r.comparison?.baselineDigest));
 };
 on.compare=async()=>{
- const rows=[...document.querySelectorAll('[name=compare]:checked')].map(b=>historyRows[b.value]).sort((a,b)=>a.createdAt.localeCompare(b.createdAt));
+ const rows=selectedHistory();
  if(rows.length!==2)throw Error('Select two compatible runs.');
  const [a,b]=await Promise.all(rows.map(fetchRow)),comparison=diff(a,b);
  for(const x of comparison.changes)if(x.change==='fixed on retest')x.change='unverified';

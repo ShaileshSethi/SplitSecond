@@ -1,0 +1,269 @@
+/* Incident overview and the isolated timing exercise */
+:root{--bg:#101113;--panel:#1b1c1f;--well:#151619;--ink:#f7f5f0;--teal:#75ddba;--coral:#ff9188;--amber:#f3bf72}
+body[data-view=tests] main{padding-top:22px}
+.incident,.incidentMeta,.casePicker,.guideHead>span,.guardText,.ledgerTotals,.claimName{display:flex;align-items:center}
+.incident{justify-content:space-between;gap:18px;margin-bottom:20px}
+.incident h1{font:700 clamp(29px,2.85vw,40px)/1.12 Gro,Arial,sans-serif;letter-spacing:-.045em;margin:7px 0}
+.incident em{color:var(--coral);font-style:normal}
+.incident p,.exerciseTitle p,.guideFoot p,.allOrders p{margin:0;color:var(--copy);line-height:1.5;font-size:15px}
+.incident .purpose,.allOrders p,.exerciseTitle p,.guideFoot p{font-size:13px;color:#b6b9bf}
+.incidentMeta{gap:8px;font-size:12px;color:var(--mute)}
+.incidentMeta button{color:var(--accent);padding:0;min-height:22px;font-size:inherit}
+.incidentMeta svg{width:14px}
+.incidentTools{flex-shrink:0;padding-top:18px}
+.incidentTools .row{justify-content:end;gap:9px}
+.incidentTools .row:first-child button{min-height:46px;font-size:15px;padding-inline:21px}
+.incidentTools .row:last-child{gap:2px;margin-top:7px}
+.incidentTools .plain{font-size:13px;padding:7px 9px}
+.incidentTools .square{width:33px}
+.scoreBand{grid-template-columns:222px minmax(0,1fr) 158px;gap:20px;padding:11px 21px}
+.scoreDial{width:50px}
+.scoreDial strong{font-size:16px}
+.scoreCounts>small{font-size:12px;color:var(--mute);display:block}
+.scoreCounts>.count{font-size:17px;padding:0;line-height:1.2}
+.scoreCounts>div .count{padding:0}
+.casePicker{flex-direction:column;align-items:start}
+.casePicker .plain{min-height:28px;padding:1px 0;color:var(--ink)}
+.casePicker span{color:var(--mute);font-size:12px;max-width:100%;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.amounts{gap:4px 15px}
+.amounts span::before{display:none}
+.trace .caseIntro{padding-block:13px}
+.constellation{background:radial-gradient(circle,#ffffff12 .85px,transparent 1px) center/17px 17px,radial-gradient(ellipse at 85% 60%,#48291e36,transparent 60%),#151618}
+.links{--right:clamp(175px,29%,284px);height:max(clamp(218px,28vh,320px),calc(var(--n)*91px),calc(var(--claims)*143px))}
+.vault{padding:16px 10px;gap:6px}
+.vault .claimName{gap:7px;justify-content:center}
+.vault .db{width:24px;height:24px}
+.vault b{font-size:12px}
+.vault .payout{font:700 clamp(30px,4cqw,44px)/1.05 Gro,Arial,sans-serif;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.payout small{display:inline;font:500 13px Arial,sans-serif;letter-spacing:0}
+.vault .long{font-size:21px}
+.claimMath,.claimProgress{font:400 13px/1.35 Arial,sans-serif}
+.claimMath{color:var(--copy)}
+.claimProgress{font-size:12px}
+.vault.multiple{padding-block:8px;gap:3px}
+.multiple .payout:not(.long){font-size:30px}
+.vault,.actor,.packet,.frameLedger,.ledgerTotals{overflow-wrap:anywhere}
+.travelling.stopped .signal{animation-name:stopAtGuard}
+.observing .packet,.moved .bot{animation:readPulse .55s ease}
+@keyframes readPulse{35%{background:var(--tint);border-color:var(--orange)}}
+@keyframes stopAtGuard{0%{stroke-dashoffset:3;opacity:0}15%,80%{opacity:1}100%{opacity:0;stroke-dashoffset:-49}}
+body:has(#collisionGuide[open]){overflow:hidden}
+#collisionGuide{width:min(945px,96vw);max-height:95dvh;padding:0;overscroll-behavior:contain;border-color:#46484c;background:var(--panel)}
+#collisionGuide::backdrop{background:#07080bd9}
+.guideHead{padding:10px 23px;position:sticky;top:0;z-index:3;background:#202124;border-bottom:1px solid var(--line)}
+.guideHead>span{gap:8px;font-weight:600;color:var(--accent)}
+.guideHead .row,.exerciseActions .row:last-child{gap:2px}
+.guideHead .plain{font-size:13px}
+#exercise{padding:18px 24px}
+#exercise h2{font:700 clamp(23px,2.25vw,30px)/1.16 Gro,Arial,sans-serif;letter-spacing:-.035em;margin:0 0 3px}
+.amountInput{gap:7px;font-size:13px;color:var(--copy)}
+.amountInput input{width:116px;font:14px var(--mono);padding:7px}
+.amountInput .plain{padding:6px 8px}
+.moments,.miniOrders{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.moments{margin-top:14px}
+.moment{position:relative;flex-direction:column;align-items:flex-start;gap:7px;padding:14px 15px;background:var(--well);min-height:106px}
+.moment>span{display:flex;align-items:center;gap:6px;font:12px var(--mono);color:#c0c1c5}
+.moment b{color:var(--ink);font-size:16px}
+.moment small{font-size:14px}
+.moment.moved{border-color:var(--orange);background:#30251e;animation:shiftCheck .32s ease-out}
+.moment[aria-current=step]{border-color:currentColor}
+.moment[aria-current=step]:is(.pass,.fail,.incomplete){background:color-mix(in srgb,currentColor 9%,var(--well))}
+@keyframes shiftCheck{from{transform:translateX(42%);opacity:.5}}
+.exerciseResult{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:24px;padding:18px 0}
+.exerciseResult p{color:var(--copy);margin:0;font-size:14px;line-height:1.5}
+.ledgerTotals{gap:clamp(16px,3vw,50px)}
+.ledgerTotals span{font-size:13px}
+.ledgerTotals b{display:block;font:700 clamp(21px,2.3vw,30px)/1.28 Gro,Arial,sans-serif;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.exerciseActions{padding-top:13px;border-top:1px solid var(--line)}
+.exerciseActions button,.guideFoot button{min-height:40px}
+.exerciseActions [role=switch][aria-checked=true]{color:var(--teal);border-color:var(--teal);background:#193328}
+.guardText{gap:8px;color:#c3c4c7;font-size:14px;margin:10px 0 15px}
+.guardText svg{flex-shrink:0;color:var(--teal)}
+.allOrders{padding:15px 0;border-block:1px solid var(--line)}
+.allOrders h3{font-size:16px;margin:0 0 4px}
+.miniOrders{grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin:12px 0}
+.miniOrders button{display:flex;flex-direction:column;gap:5px;background:var(--well);padding:10px 4px}
+.miniOrders button[aria-pressed=true],.miniOrders button:hover{border-color:var(--orange)}
+.miniOrders span{display:flex;gap:7px}
+.miniOrders i{font:12px var(--mono)}
+.miniOrders b{font-size:12px}
+.allOrders summary{color:var(--copy);font-size:13px}
+.guideFoot{padding:10px 14px;background:#26272a;border:1px solid var(--line);border-radius:9px;margin:0 0 12px}
+.guideFoot p{color:var(--copy)}
+#collisionGuide .split:first-child,#collisionGuide .row,.pairViewer .split:first-child,#pairContext .row{margin:0}
+#collisionGuide .exerciseTitle{margin-bottom:8px}
+#collisionGuide .allOrders{padding:6px 0 0;border:0}
+#collisionGuide .moments{margin-top:10px}
+#collisionGuide .exerciseResult{padding-block:12px}
+#collisionGuide .allOrders summary{min-height:28px}
+#collisionGuide .guardText{margin:8px 0 12px}
+#collisionGuide .guideHead .plain{min-height:36px}
+#collisionGuide .guideHead{background:#202124}
+@media(min-width:850px) and (max-height:800px){
+ #exercise{padding:14px 23px 8px}
+ .moment{min-height:92px;padding:11px 13px}
+ #collisionGuide .guideHead{padding-block:6px}
+ .miniOrders{margin:8px 0}
+ .miniOrders button{padding-block:7px}
+}
+#guideNotice:not(:empty){padding:0 24px 16px;color:var(--teal)}
+#guideNotice input{width:100%}
+dialog:has(.pairViewer){width:min(925px,96vw);padding:20px 23px}
+#pairContext:not([hidden]){margin:0 0 12px;background:#26272a;padding:11px 14px;border-radius:8px}
+#pairContext strong{flex:1 1 280px;font-size:14px;line-height:1.45}
+.frameAction b{font-size:14px;display:block;margin:4px 0}
+.frameSide{padding:14px}
+.frameAction{margin:8px 0 0;padding:9px 12px}
+.frameSide p{min-height:0;margin:9px 0}
+.frameLedger small{font-size:13px;line-height:1.35}
+.frameLedger .db{width:30px;flex-shrink:0}
+.pairMeta,.pairTransport{padding:8px 0;margin:0}
+.frameLedger b{flex-shrink:0}
+.repairCode pre,.setupGuide pre,.installation pre{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(min-width:851px) and (max-height:800px){
+ body[data-view=tests] main{padding-top:15px}
+ .incident{margin-bottom:14px}
+ .trace .constellation{padding-block:8px}
+ .trace .caseIntro{padding-block:9px}
+ .workspace{margin-top:13px}
+ .links{height:max(196px,calc(var(--n)*89px),calc(var(--claims)*132px))}
+ .frameLedger>div{padding:6px 0 0}
+ .frameLedger>div+div{margin-top:5px}
+ .pairHint{margin-top:5px}
+}
+@media(max-width:1000px){
+ .scoreBand{grid-template-columns:195px minmax(0,1fr) 135px;padding:10px 14px;gap:12px}
+ .incidentTools .row:first-child button{padding-inline:13px}
+ .incidentTools .plain{padding-inline:6px}
+ .incidentTools .row{gap:4px}
+ .incidentTools .row:last-child{gap:0}
+ .miniOrders{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .links{--right:clamp(176px,30%,245px)}
+ .vault .payout{font-size:28px}
+ .vault .long{font-size:18px}
+ .links:has(.multiple){height:max(calc(var(--n)*100px),calc(var(--claims)*165px))}
+}
+@media(max-width:825px){
+ .incident{align-items:start;flex-direction:column;gap:10px}
+ .incidentTools{padding-top:0}
+ .incidentTools .row{justify-content:start}
+ .incidentTools .row:last-child{margin-top:3px}
+ .incidentTools .plain:first-child{padding-left:0}
+ .scoreBand{grid-template-columns:1fr auto;gap:5px}
+ .tileArea{grid-column:1/-1;grid-row:2;padding:0;border:0}
+ .scoreCounts>small{flex-basis:100%}
+ .miniOrders span{gap:5px}
+ .moment{padding:9px;min-height:95px;gap:5px}
+ .moment b{font-size:14px}
+ .moment small{font-size:13px}
+ .links{--right:clamp(158px,33%,200px)}
+ .vault .claimMath,.vault .claimProgress{font-size:11.5px}
+ .vault .payout{font-size:24px}
+ .vault .long{font-size:17px}
+}
+@media(max-width:670px){
+ .moments{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .exerciseResult{grid-template-columns:1fr;gap:8px;padding:13px 0}
+ .exerciseActions .row:first-child{flex:1 1 100%}
+ .exerciseActions .row:first-child button{flex:auto}
+ .guideHead{padding:7px 11px;gap:2px}
+ .guideHead>span{font-size:13px}
+ .guideHead .plain{padding:4px 6px;gap:3px}
+ #exercise{padding:14px}
+ .amountInput{gap:4px}
+ .amountInput input{width:94px}
+ .guideFoot button{width:100%}
+ .miniOrders{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .guardText,.exerciseResult p{font-size:13px}
+ .ledgerTotals{justify-content:space-between}
+ .incident h1{font-size:28px}
+ .incident em{white-space:nowrap}
+ .incident p{font-size:14px}
+ .incident .purpose{font-size:13px;margin-top:4px}
+ .incidentTools{width:100%}
+ .incidentTools .row:first-child button{padding-inline:6px;font-size:13px;flex:1;gap:5px}
+ .incidentTools .plain{font-size:12px;padding-inline:5px;min-height:36px}
+ .incidentTools .square{width:29px}
+ .incidentMeta,.incidentMeta button{font-size:11px}
+ .incidentTools .row:last-child{justify-content:space-between}
+ .incidentTools .localTrial{flex-basis:100%;justify-content:flex-start;color:var(--accent)}
+ .incidentTools .square{flex-shrink:0}
+ .casePicker span{display:none}
+ .casePicker .plain{font-size:12px;gap:4px}
+ .scoreCounts>small{font-size:11px}
+ .scoreBand{padding:8px 12px}
+ .scoreDial{width:42px}
+ .scoreDial strong{font-size:14px}
+ .amounts{gap:4px 10px}
+ .tileNames{display:none}
+ .frameSide{padding:12px}
+ dialog:has(.pairViewer){padding:12px;max-width:98vw}
+ #pairSides{flex-direction:column;gap:10px}
+ .pairViewer{display:flex;flex-direction:column}
+ .pairViewer .pairMeta{padding:5px 0}
+ #pairContext:not([hidden]){padding:9px 10px;margin-bottom:4px;gap:7px}
+ .pairViewer .pairTransport{order:-1;position:sticky;z-index:2;top:-13px;background:var(--panel);padding:6px 0}
+ .frameSide .split .mono{display:inline}
+ .frameSide .frameAction{min-height:0;margin-top:4px}
+ .frameSide .frameAction div{margin-block:3px}
+ .frameAction b{font-size:13px}
+ .frameSide p{min-height:0}
+ .frameLedger>div{flex-wrap:nowrap;padding-top:6px}
+ .frameLedger b{width:auto}
+ #collisionGuide{width:calc(100vw - 12px);max-width:none;max-height:98dvh}
+ #collisionGuide .guideHead{padding:5px 12px}
+ #collisionGuide .guideHead .row{justify-content:space-between;width:100%}
+ #collisionGuide .guideHead .plain{min-height:32px;padding-block:3px}
+ .exerciseTitle{gap:6px}
+ #collisionGuide .guideFoot{padding:10px}
+ #collisionGuide .exerciseActions{gap:4px}
+ #collisionGuide .guideFoot button{order:-1}
+ .guideFoot p{font-size:12px}
+ .moments .moment{min-height:85px;padding:8px}
+ .amountInput{flex-wrap:nowrap}
+ .amountInput label{font-size:12px}
+ #exercise h2{font-size:22px}
+ .frameLedger span,.frameLedger small{font-size:12px}
+ .frameLedger>div{gap:6px}
+ .frameLedger b{font-size:13px}
+ .frameLedger .db{width:24px}
+ .runTitle{min-width:0}
+ .runTitle .sourceLabel{white-space:normal;text-align:left}
+}
+@container trace (max-width:580px){
+ .links,.links:has(.multiple){height:max(228px,calc(var(--n)*113px),calc(var(--claims)*144px));--left:30%;--right:34%}
+ .vault,.vault.multiple{padding:10px 4px;gap:4px}
+ .vault .payout,.vault.multiple .payout{font-size:clamp(17px,5.8cqw,23px)}
+ .vault .long{font-size:13px}
+ .vault .payout small{display:block;margin:2px 0;font-size:11px}
+ .vault .db{display:none}
+ .vault b,.vault .claimMath,.vault .claimProgress{font-size:10px}
+ .actor{flex-direction:column;justify-content:center;gap:3px;padding:6px;text-align:center}
+ .actor b{font-size:12px}
+ .actor small{font-size:10px}
+ .packet{padding:4px;gap:2px;left:49%;font-size:10px;max-width:89%}
+ .packet svg{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .moved,.travelling .signal,.observing .packet,.moment.moved,.actor .bot,.vault .db{animation:none!important;transition:none!important}
+}
+@media print{.incidentTools,.casePicker{display:none}}
+.installation .webLink{display:inline-flex;align-items:center;justify-content:center;min-height:43px;padding:10px 16px;border-radius:8px;background:var(--orange);color:#1a100a;font-weight:650;text-decoration:none;transition:background .16s}
+.installation .webLink:hover{background:#ff9d5a}
+.installation ol,.turnGuide{padding-left:22px}
+.installation li,.turnGuide li{margin:9px 0}
+.setupGuide h3{margin:23px 0 6px}
+.setupGuide pre,.installation pre{padding:12px;font-size:13px;border-radius:8px;background:var(--well)}
+#draftState{display:block;font-size:13px;margin:0 0 8px}
+#draftPreview .note{line-height:1.6}
+@media(max-width:850px){
+ .tools:has(.watch) .watch{font-size:0;gap:0;width:32px;min-height:38px;padding:5px}
+ .tools:has(.watch) .connection{display:inline-flex}
+ .tools:has(.watch) .connection svg{display:none}
+}
+@media(max-width:390px){
+ header:has(.watch){gap:4px;padding-inline:9px}
+ header:has(.watch) .brand{font-size:17px;gap:4px}
+ header:has(.watch) .brand svg{width:24px}
+}
+@media(max-width:330px){.tools:has(.watch) .connection{display:none}}

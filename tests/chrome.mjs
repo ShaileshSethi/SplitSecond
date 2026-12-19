@@ -99,6 +99,7 @@ export async function runBrowser(){
   await send('Browser.setDownloadBehavior',{behavior:'allow',downloadPath:output},null);
   await b.size(1366,768);await load(app.origin+'/');
   await shot('first',1366,768);
+  assert(await js('local&&source==="example"&&!!document.querySelector(".incident")'));
   assert(await js(`!document.querySelector('canvas,.aura,.pupil')&&
    ['.primary','.actor','.packet','.vault','.bot','.brand svg'].every(selector=>{
     const style=getComputedStyle(document.querySelector(selector));
@@ -164,10 +165,13 @@ export async function runBrowser(){
   await click('analysis');assert(await js('document.querySelector(".insights").innerText.includes("Complete every trial")&&!document.querySelector(".curve")'));await click('dismiss');
   await click('go:agents');await click('try');await shot('running');await wait('source==="fresh"&&current.summary.fail===11');
   const id=await js('current.runId');
+  assert(await js('!document.querySelector(".incident")&&source==="fresh"'));
   assert(await js('document.querySelector("#toast").hidden'));
   await shot('baseline',1366,768);
   await click('reviewRepair');assert(await js('!document.querySelector("#evidence").hidden&&tab==="repair"'));await shot('repair',1440,900);
-  await click('regression');await click('candidate');await click('subset');
+  await click('regression');await click('candidate');
+  assert(await js('document.getElementById("modal").innerText.includes("Locked manifest")&&document.getElementById("modal").innerText.includes("changed")'));
+  await click('subset');
   await wait('view==="tests"&&!!current.partial');
   await click('candidate');await click('full');await wait('view==="tests"&&current.summary.pass===14');
   assert.equal(await js('current.comparison.baselineId'),id);

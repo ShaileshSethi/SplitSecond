@@ -81,3 +81,21 @@ test('Review brief excludes observations, adapter paths and raw response metadat
  assert.match(brief,/Policy checks failed/);assert.match(brief,/DUPLICATE at 2/);
  assert.doesNotMatch(brief,/PRIVATE_/);assert.ok(brief.includes(copy.digest));
 });
+
+test('The saved team changes only email and fixes nine cases under the same manifest',async()=>{
+ const data=JSON.parse(readFileSync(new URL('../examples/team-pair.json',import.meta.url)));
+ const {baseline:old,retest:now}=await validatePair(data);
+ const model=reviewRun(now,old,'example');
+ assert.notEqual(old.runId,baseline.runId);
+ assert.deepEqual([old.summary.pass,now.summary.pass,model.fixed],[5,14,9]);
+ assert.equal(model.rows.filter(r=>r.delta.change==='stable').length,5);
+ for(const name of ['chat','voice','email']){
+  const a=old.adapter.channels[name].sha256,b=now.adapter.channels[name].sha256;
+  assert.equal(a===b,name!=='email');
+ }
+ const brief=reviewBrief(now,model);
+ assert.match(brief,/C-4821 · 4000 → 2000 issued/);
+ assert.match(brief,/C-7754 · 800 → 800 issued/);
+ assert.match(brief,/decision 2 · email · card_refund · conflict · 0 issued/);
+ assert.equal(model.tone,'neutral');
+});

@@ -16,15 +16,25 @@ node tools/package.mjs
 node tools/verify-release.mjs
 ```
 
-The Python check needs a local Python 3.10+ interpreter. Browser checks require an installed Chromium browser and can take a `CHROME` executable path. The HTTP, local, browser and archive smoke tests require IPv4 loopback. Archive verification uses a ZIP-capable `tar` such as Windows bsdtar. Source QA also supports `node tools/record.mjs` and `node tests/playback.mjs` with Chrome MediaRecorder support. The first writes or replaces `recordings/Splitsecond-showcase.webm`. No network service is required beyond the explicit local tests.
+The Python check needs a local Python 3.10+ interpreter. Browser checks require an installed Chromium browser and can take a `CHROME` executable path. The HTTP, local, browser and archive smoke tests require IPv4 loopback. Archive verification uses `unzip` on Linux when installed and a ZIP-capable `tar` such as bsdtar elsewhere. Source QA also supports `node tools/record.mjs` and `node tests/playback.mjs` with Chrome MediaRecorder support. The first writes or replaces `recordings/Splitsecond-showcase.webm`. No network service is required beyond the explicit local tests.
 
 ## Static site
 
 Use the repository root. `node tools/build-site.mjs` builds the site for Vercel. Run `node tests/site.mjs` to serve that output only on a temporary loopback port and check it in Chrome. The Vercel configuration skips dependency installation and publishes only `web-output/`. The site has no API or serverless functions. The launcher inside the downloadable ZIP runs on a separate computer under its operator's control.
 
-The site build validates the example pair and assembles the same Local archive as the release packager. It checks the three tutorial files against reviewed SHA-256 hashes, refuses unexpected output entries and never copies working directories. To replace the video, review all three files for private content before updating the hashes. A clean Source ZIP omits all recordings and builds a viewer with the tutorial controls hidden. The GitHub checkout includes the finished video, subtitles and transcript.
+The site build validates the default and team example pairs and assembles the same Local archive as the release packager. It checks the three tutorial files against reviewed SHA-256 hashes, refuses unexpected output entries and never copies working directories. To replace the video, review all three files for private content before updating the hashes. A clean Source ZIP omits all recordings and builds a viewer with the tutorial controls hidden. The GitHub checkout includes the finished video, subtitles and transcript.
 
 ## Architecture
+
+- `src/collision.js` and `src/collision.css` implement the built-in timing exercise. A private copy of the two-agent fixture is parsed and enumerated with `src/workflow.mjs`. The only deep link is the fixed `#collision` fragment in web mode. The exercise never accepts uploaded adapter data.
+- `examples/team-pair.json` contains two independently executed, validated runs on the reference suite. Generate fresh evidence in new output directories to check the setup. The baseline is expected to exit 1. Run each command separately.
+
+```sh
+node tools/agents.mjs run --chat js:examples/agents/candidate.mjs --email js:examples/agents/baseline.mjs --voice js:examples/agents/candidate.mjs --test-only --out runs/team-before
+node tools/agents.mjs retest --baseline runs/team-before/report.json --chat js:examples/agents/candidate.mjs --email js:examples/agents/candidate.mjs --voice js:examples/agents/candidate.mjs --test-only --out runs/team-after
+```
+
+Run IDs, dates and request IDs change on every invocation. The team test checks which channel changed and counts fixed and stable cases.
 
 - `runner/review.mjs` derives the dashboard review and Markdown export from validated runs. `src/workbench.js` renders the suite and results list. `src/compare.js` synchronizes the two ledgers. The build catches duplicate named UI actions across scripts.
 - `runner/analysis.mjs` computes the three-valued claim monitor and repeat consistency. `src/insights.js` renders the review and links to trace decisions. See [Methods](METHODS.md).

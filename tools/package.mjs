@@ -17,7 +17,7 @@ const generated={
  'examples/csv/mapping.json':JSON.stringify(standard,null,2)+'\n'
 };
 const files=(dir,names,ext='')=>names.split(' ').map(x=>dir+'/'+x+ext);
-const common=['index.html','docs/METHODS.md','QUICKSTART.md','CREDITS.md','NOTICE.md','examples/example.json','examples/example-retest.json','examples/decisions.json',
+const common=['index.html','docs/METHODS.md','QUICKSTART.md','CREDITS.md','NOTICE.md','examples/example.json','examples/example-retest.json','examples/team-pair.json','examples/decisions.json',
  'examples/turn.json','examples/reply.json','examples/agent.mjs','examples/agent.py','examples/csv/records.csv','examples/csv/review.csv',
  ...Object.keys(generated),...files('assets/fonts','dm-mono-OFL.txt space-grotesk-OFL.txt'),...files('assets/brand','mark.svg tokens.json'),
  'fixtures/schema.json','fixtures/README.md',...files('fixtures/valid','two-same two-separate three-same three-mixed','.json')];
@@ -29,7 +29,7 @@ const app=[...common,'Start-Splitsecond.cmd','README.md','STATUS.md','package.js
  ...files('src','workflow records','.mjs')];
 const source=[...app,'.gitignore','.gitattributes','AGENTS.md','Splitsecond-Master-Prompt.md',
  'vercel.json','.vercelignore','tools/build-site.mjs','tests/site.mjs',
- ...files('assets/fonts','DMMono-Regular.ttf SpaceGrotesk-Bold.ttf'),...files('src','dashboard.html dashboard.css app.js studio.js workbench.js workbench.css compare.js connect.js labs.js insights.js results.js model.js shell.html styles.css ui.js'),
+ ...files('assets/fonts','DMMono-Regular.ttf SpaceGrotesk-Bold.ttf'),...files('src','dashboard.html dashboard.css app.js studio.js workbench.js workbench.css collision.js collision.css compare.js connect.js labs.js insights.js results.js model.js shell.html styles.css ui.js'),
  ...files('tools','accept-m1 check package verify-release record','.mjs'),
  ...files('tests','agents.test analysis.test review.test fixtures.test integration.test model.test product.test ui.test chrome oracle playback','.mjs'),
  'tests/legacy.html','tests/expected.json',
@@ -81,6 +81,7 @@ function archive(entries){
 export function localArchive(){return archive(expected('Local'))}
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
  if(render()!==text('index.html'))throw Error('Rebuild the viewer first.');
+ await validatePair(JSON.parse(text('examples/team-pair.json')));
  await validatePair({format:'splitsecond.pair/1',baseline:bundled,retest:JSON.parse(text('examples/example-retest.json'))});
  const out=join(root,'dist');mkdirSync(out,{recursive:true});
  const sums=[];

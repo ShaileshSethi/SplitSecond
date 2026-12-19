@@ -1,4 +1,4 @@
-# Splitsecond 1.0
+# Splitsecond
 
 Test a local support agent against fictional claims. Inspect a specific violation, review a repair and run a separate candidate on the same manifest. No account, API, telemetry, model weights or package install is required. [Quick start](QUICKSTART.md) · [Evidence and limitations](STATUS.md)
 
@@ -6,15 +6,47 @@ Test a local support agent against fictional claims. Inspect a specific violatio
 
 The tutorial uses a team with one flawed email agent. Changing that agent takes the team from 5 to 14 passing cases. The bundled single-agent example below starts with the flawed policy on every channel.
 
+## Try the collision in 30 seconds
+
+Open [index.html](index.html) directly from this checkout. Use **Try the collision**, then **Move email’s check earlier**. Both agents see an open claim. The second action changes the issued value from ₹2,000 to ₹4,000. Turn on protection and compare the exact same order. The service rejects the stale request and the first ₹2,000 stays issued.
+
+Choose **See the tested fix** to switch from a hypothetical simulation to two saved runs. Select **Check the second claim**. Voice still issues the separate ₹800 replacement. Step to the end to see the total simulated face value change from ₹4,800 to ₹2,800. The button **Compare the fix** goes straight to this evidence. See the [90-second walkthrough](submission/DEMO.md).
+
+| Saved setup | Baseline | Retest | Fixed | Stable |
+|---|---:|---:|---:|---:|
+| Default · flawed policy on every channel | 3/14 | 14/14 | 11 | 3 |
+| Team · only email starts flawed | 5/14 | 14/14 | 9 | 5 |
+
+Switch between the two setups in the workspace menu. The score counts agent checks. The six selectable orders in the browser model show possible timings. They do not estimate how often a customer incident will happen.
+
+## How a company uses it
+
+Wrap a trusted, isolated copy of a planner with the [turn contract](docs/CONNECT.md). Remove all access to production tools and credentials. Register each local program, check its reply, run the suite, then change a separate candidate and retest with the original manifest. Normal child processes keep your OS permissions.
+
+```mermaid
+flowchart TD
+  A["Test case and channel roles"] --> B["Local runner"]
+  B -->|"Synthetic observation"| C["Trusted planner"]
+  C -->|"Proposed action"| D["Validate proposal"]
+  D --> E["Simulated claim ledger"]
+  E -->|"Next observation"| B
+  E -->|"Recorded events"| F["Independent policy and completion checks"]
+  F --> G["Review findings and retest"]
+```
+
+For a command-line check with the bundled candidate, run `node tools/release.mjs corrected --test-only`. A standalone result covers the selected suite. To compare a new revision, pass `--baseline` with the original report. A clean run exits 0, policy findings exit 1, invalid input exits 2 and an incomplete run exits 3.
+
 ## Deploy the viewer on Vercel
 
 1. Open [Vercel New Project](https://vercel.com/new) and import `ShaileshSethi/SplitSecond` from GitHub. Select `main` and leave the root directory at the repository root.
 2. Keep the **Other** preset and the settings in `vercel.json`. Select **Deploy**. No secrets, environment variables or database are needed. [Vercel configuration reference](https://vercel.com/docs/project-configuration/vercel-json)
-3. Open **View retest → Mixed claims → Compare** to explore the saved example. **Tutorial** plays the narrated video on demand. **Agents → Download local app** provides the Windows launcher and Node runner.
+3. Open **Try the collision** or append `#collision` to the site root to start the simulation. **Team tutorial** plays the narrated video on demand. **Agents → Download local app** provides the Windows launcher and Node runner.
 
 The static site reviews saved evidence, simulates schedules and analyzes CSV files in the browser. Only the local runner can start trusted adapters or verify a new revision. Use synthetic data on the public demo. For confidential work, use a reviewed local copy.
 
 ## Run locally
+
+For the changes in this checkout use `node tools/start.mjs`, or build current archives with `npm run package`. The following links point to the original 1.0.0 release.
 
 [Local app ZIP](https://github.com/ShaileshSethi/SplitSecond/raw/refs/heads/main/releases/1.0.0/Splitsecond-Local.zip) · [Offline viewer ZIP](https://github.com/ShaileshSethi/SplitSecond/raw/refs/heads/main/releases/1.0.0/Splitsecond-Offline.zip) · [Source ZIP](https://github.com/ShaileshSethi/SplitSecond/raw/refs/heads/main/releases/1.0.0/Splitsecond-Source.zip) · [SHA-256 checksums](https://github.com/ShaileshSethi/SplitSecond/blob/main/releases/1.0.0/SHA256SUMS.txt)
 

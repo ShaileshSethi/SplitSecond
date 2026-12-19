@@ -20,9 +20,11 @@ for(const kind of Object.keys(contents)){
  const dir=join(work,kind+' clean copy'),file=join(root,'dist','Splitsecond-'+kind+'.zip');
  const project=join(dir,'Splitsecond'),entries=expected(kind);
  mkdirSync(dir);
- const lines=cmd(dir,'tar',['-tf',file]).trim().split(/\r?\n/);
+ // GNU tar cannot read ZIP. Prefer Info-ZIP on Linux, retaining bsdtar elsewhere.
+ const unzip=process.platform==='linux'&&spawnSync('unzip',['-v'],{stdio:'ignore'}).status===0;
+ const lines=(unzip?cmd(dir,'unzip',['-Z1',file]):cmd(dir,'tar',['-tf',file])).trim().split(/\r?\n/);
  assert.deepEqual(lines,[...entries.keys()].map(f=>'Splitsecond/'+f));
- cmd(dir,'tar',['-xf',file]);
+ if(unzip)cmd(dir,'unzip',['-q',file]);else cmd(dir,'tar',['-xf',file]);
  for(const [path,b] of entries){
   const x=join(project,path);
   assert(lstatSync(x).isFile());assert(readFileSync(x).equals(b),path);

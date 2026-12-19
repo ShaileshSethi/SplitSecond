@@ -28,7 +28,7 @@ function scoreBand(counts){
    <div class="scoreDial" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke-width="5">
     <circle cx="32" cy="32" r="26" stroke="var(--amber)"/>${arc('var(--teal)',p,0)}${arc('var(--coral)',q,p)}
    </svg><strong>${Math.round(p)}<small>%</small></strong></div>
-   <div class="scoreCounts">${line(...primary)}
+   <div class="scoreCounts"><small>Agent checks passed</small>${line(...primary)}
     <div>${others.length?others.map(x=>line(...x)).join(''):btn('browseCases','All cases','list','plain count')}</div>
    </div>
   </div>
@@ -36,8 +36,14 @@ function scoreBand(counts){
    <div class="tileNames">${paired?'<span>Baseline</span>':''}<span>${paired?label:'Cases'}</span></div>
    <div class="suiteTiles ${paired?'paired':''}" style="--slots:${Math.min(18,n)}">${tiles}</div>
   </div>
+  <div class="casePicker">${btn('browseCases','Browse cases','list','plain')}<span id="tileName">${h(caseTitle(activeCase()))}</span></div>
  </section>`;
 }
+// The preview is supplementary. The button's accessible name and selected case persist on touch.
+for(const type of ['focusin','focusout','pointerover','pointerout'])document.addEventListener(type,e=>{
+ const tile=e.target.closest?.('.suiteTiles button');
+ if(tile&&$('tileName'))$('tileName').textContent=type.endsWith('out')?caseTitle(activeCase()):tile.title;
+});
 function highlightTile(){
  const el=document.querySelector('.suiteTiles [aria-current="true"]');
  if(el&&el.parentElement.scrollWidth>el.parentElement.clientWidth){

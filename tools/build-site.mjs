@@ -8,6 +8,7 @@ import {validatePair} from '../runner/review.mjs';
 
 await validatePair({format:'splitsecond.pair/1',baseline:JSON.parse(text('examples/example.json')),
  retest:JSON.parse(text('examples/example-retest.json'))});
+await validatePair(JSON.parse(text('examples/team-pair.json')));
 const offline=render();
 if(!existsSync(join(root,'index.html'))||text('index.html')!==offline)writeFileSync(join(root,'index.html'),offline);
 const out=join(root,'web-output');

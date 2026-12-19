@@ -65,6 +65,7 @@ on.palette=()=>{
  updateActions();$('jump').focus();
 };
 document.addEventListener('keydown',e=>{
+ if($('collisionGuide').open)return;
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&!$('modal').open&&!$('casePanel')?.open){e.preventDefault();on.palette()}
  if(!$('matches'))return;
  const choices=[$('jump'),...$('matches').querySelectorAll('button')];
@@ -121,6 +122,24 @@ function stage(){
  if(mode==='lanes')return timeline();
  return flowMap();
 }
+// Keep the channel nodes and paths mounted when only the replay cursor changes.
+function updateFlow(){
+ const live=$('stage').querySelector('.links'),template=document.createElement('template');
+ template.innerHTML=flowMap();
+ const next=template.content.querySelector('.links');
+ if(!live||live.children.length!==next.children.length){$('stage').replaceChildren(template.content);return}
+ for(const [i,node] of [...live.children].entries()){
+  const fresh=next.children[i];
+  if(node.outerHTML===fresh.outerHTML)continue;
+  for(const {name,value} of fresh.attributes)if(node.getAttribute(name)!==value)node.setAttribute(name,value);
+  if(node.matches('.wire')){
+   const packet=node.querySelector('.packet'),updated=fresh.querySelector('.packet');
+   for(const {name,value} of updated.attributes)packet.setAttribute(name,value);
+   packet.innerHTML=updated.innerHTML;
+   if(node.matches('.travelling'))for(const anim of node.querySelector('.signal').getAnimations())anim.currentTime=0;
+  }else node.innerHTML=fresh.innerHTML;
+ }
+}
 function flowMap(){
  const c=activeCase(),s=spec(),events=trace(),shown=events.slice(0,step),ledger=currentLedger();
  const point=(i,n)=>100*(i+.5)/n;
@@ -128,7 +147,7 @@ function flowMap(){
   const j=shown.findLastIndex(e=>e.agent===actor.id);
   const e=shown[j],ch=actor.channel;
   const hit=e&&c.findings.some(f=>f.at===e.step);
-  const tone=hit?c.status:e?.issuedInr?'pass':ch;
+  const tone=hit?c.status:e?.issuedInr?'pass':e?.result==='conflict'?'incomplete':ch;
   const from=point(i,s.actors.length);
   const siblings=s.actors.filter(a=>a.ticket.claimId===ticket.claimId);
   const port=siblings.findIndex(a=>a.actor.id===actor.id)-(siblings.length-1)/2;
@@ -137,20 +156,27 @@ function flowMap(){
   const label=e?.issuedInr?'+'+money(e.issuedInr)+(extra?' extra':''):e?.result==='finish'&&e.observed==='resolved'?'Closed':e?eventText(e):'Waiting';
   const linkIndex=e?j+1:i+1;
   const name=s.actors.filter(a=>a.actor.channel===ch).length>1?actor.id:title(ch)+' agent';
-  const caption=e?.read?'Read · '+eventText(e):e?e.issuedInr?actionName(e.proposal):eventText(e):'No read yet';
+  const caption=actionName(ticket.requestedAction);
+  const travel=timer&&j===step-1&&e?(e.issuedInr?'travelling':e.result==='conflict'?'travelling stopped':'observing'):'';
   const path=`M0 ${from} H50 C 77 ${from} 66 ${to} 94 ${to} H100`;
   return `<button type="button" data-do="actor:${i}" class="actor ${ch} ${step&&j===step-1&&(timer||step!==events.length)?'acting':''}" style="top:${from}%" aria-label="Inspect ${h(actor.id)} · ${h(caption)}">
-   ${bot(ch)}<span><b>${h(name)}</b>${e?.issuedInr?'<small>'+h(caption)+'</small>':''}</span><i></i></button>
-   <div class="wire ${tone} ${e?'':'pending'} ${timer&&j===step-1?'travelling':''}">
+   ${bot(ch)}<span><b>${h(name)}</b><small>${h(caption)}</small></span><i></i></button>
+   <div class="wire ${tone} ${e?'':'pending'} ${travel}">
     <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="${path}" class="trail"/><path d="${path}" pathLength="100" class="signal"/></svg><i class="port" style="top:${to}%"></i>
     <button data-do="seek:${linkIndex}" style="top:${from}%" title="Event ${linkIndex} · ${h(actor.id)}" aria-label="Go to event ${linkIndex} · ${h(actor.id)} · ${h(label)}" class="packet ${tone}">${icon(hit?c.status:e?.issuedInr?'pass':e?.result==='conflict'?'rewind':e?.read?'eye':'dot',14)}${h(label)}</button>
    </div>`;
  }).join('');
  const claims=s.claims.map((claim,i)=>{
-  const {count:n,required,amount,state}=ledger[i];
-  const tone=stateTone[state],hint=n+' of '+required+' issued · '+stateLabel[state];
-  return `<button type="button" style="top:${point(i,s.claims.length)}%" class="vault ${tone}" data-do="claim:${i}" title="${hint}" aria-label="Inspect claim ${claim.id} · ${money(amount)} issued · ${hint}">
-   ${database(state)}<span><b>${claim.id}</b><small>${money(amount)} issued</small></span></button>`;
+  const {required,amount,state}=ledger[i];
+  const ended=step===events.length,tone=stateTone[state],hint=progressLabel(ledger[i],c,ended);
+  const last=shown.findLast(e=>e.claimId===claim.id&&!e.read);
+  const revision=last?last.currentRevision+Number(last.issuedInr>0):claim.revision;
+  const expected=required*claim.valueInr,extra=Math.max(0,amount-expected);
+  return `<button type="button" style="top:${point(i,s.claims.length)}%" class="vault ${tone} ${s.claims.length>1?'multiple':''}" data-do="claim:${i}" title="${hint}" aria-label="Inspect claim ${claim.id} · ${money(amount)} issued · ${hint}">
+   <span class="claimName">${database(state)}<b>${h(claim.id)} · r${revision}</b></span>
+   <span class="payout ${amount>=1000000?'long':''}">${money(amount)} <small>issued${ended&&c.status!=='incomplete'?'':' so far'}</small></span>
+   <span class="claimMath">${money(expected)} expected · ${money(extra)} extra</span>
+   <span class="claimProgress">${hint}</span></button>`;
  }).join('');
  return `<div class="constellation" style="--n:${s.actors.length};--claims:${s.claims.length}"><div class="links">${actors}${claims}</div></div>`;
 }
@@ -167,7 +193,7 @@ on.actor=i=>{
 on.claim=i=>{
  const x=spec().claims[i],row=activeCase().claims.find(a=>a.claimId===x.id);
  const now=currentLedger()[i];
- modal('Claim '+x.id,'<div class="auditRow">'+database(now.state)+'<div><b>'+stateLabel[now.state]+'</b><small>At replay step '+step+' · '+now.count+' of '+now.required+' required</small></div></div>'+
+ modal('Claim '+x.id,'<div class="auditRow">'+database(now.state)+'<div><b>'+progressLabel(now,activeCase(),step===trace().length)+'</b><small>At replay step '+step+' · '+now.count+' of '+now.required+' required</small></div></div>'+
  (now.breach?btn('event:'+(spec().actors.length+now.breach),'Show first excess · decision '+now.breach,'eye','plain insightLink'):'')+
  pairs([['Face value',money(x.valueInr)],['At start',x.status+' · r'+x.revision],['Expected',spec().expected[x.id]],['Final count',row?.actual],['Final value',money(row?.issuedInr)]])+'<h3>Recorded events</h3>'+traceLinks(e=>e.claimId===x.id));
 };

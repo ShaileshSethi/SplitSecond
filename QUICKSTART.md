@@ -1,6 +1,13 @@
-# Splitsecond 1.0 · Quick start
+# Splitsecond · Quick start
 
 Extract the archive before opening any files. Nothing requires an account, a key or npm install.
+
+## First visit
+
+1. Open **index.html** in your browser. Choose **Try the collision** to start a private simulation with a ₹2,000 claim.
+2. Select **Move email’s check earlier**. The two checks now happen before either action. Turn protection on, then off, to compare the same order. Try ₹1,500 and select **Apply**. **Reset** restores the default. **Exit** returns to the original evidence.
+3. Choose **See the tested fix**. This switches to saved Mixed claims evidence at the changed email decision. **Check the second claim** shows the required ₹800 voice action on both sides. The retest finishes after two further decisions. Download the brief or the paired JSON at the end.
+4. **Workspace menu → Flawed email only** opens the team tutorial setup with 5 of 14 checks passed. **All channels flawed** restores the default with 3 of 14. Neither saved run calls your adapter.
 
 ## Local or Source
 
@@ -9,6 +16,16 @@ Extract the archive before opening any files. Nothing requires an account, a key
 3. Select **Review fix** to inspect the sample change. Select **Choose candidate**, then the corrected example. **Retest failing** only gives feedback. **Choose candidate → Retest all** invokes a separate implementation across the full manifest. Expect 14 passed. Select the case title and choose **Mixed claims** to see the independent ₹800 remedy.
 4. Select **Compare** in Mixed claims. At the first changed outcome, the same refund request commits on the left and is blocked on the right. Step forward to check the independent claim. Select **Close**, then scroll down to **Run review**. Choose a policy area to filter cases or **Download brief** to save the full review.
 5. Use **Workspace menu → History** to compare records or delete them. In Tests, **Run options (…) → Export** saves JSON or a printable HTML report. Evidence covers synthetic checks only. The service models atomic revision checks in memory.
+
+## Test a company policy
+
+Use a reviewed offline copy of decision code. Remove production tools, network dependencies and credentials. Open **Agents → Connect a test copy** for JavaScript and Python stubs, a sample request and the response format. From the project root, after reviewing the wrapper, run the following command.
+
+```sh
+node tools/register.mjs QA js company-local/agent.mjs --test-only
+```
+
+Select **Refresh registrations**, choose the program for each channel, then **Check connection**. A valid reply confirms connectivity only. Use **Run tests** for policy and completion checks. Review a finding, update a separate copy, register it under a new name and select **Choose candidate → Retest all**. The command `node tools/release.mjs corrected --test-only` runs the bundled corrected sample.
 
 ## Explore a run
 

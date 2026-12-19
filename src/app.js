@@ -48,13 +48,20 @@ const hasTutorial=webViewer&&assets.tutorial;
 const appDownload='<a class="webLink" href="./Splitsecond-Local.zip" download>Download local app (.zip)</a>';
 on.tutorial=()=>{
  if(!hasTutorial)return;
- modal('Splitsecond tutorial',`<video controls playsinline aria-label="Testing three agents with English narration and subtitles" src="./Splitsecond-Tutorial.mp4"></video>
- <p class="note">A local team test with one flawed email agent. The saved example in this viewer uses the flawed agent on all three channels.</p>
+ modal('Team tutorial',`<p>Only email starts with the flawed policy. The team goes from 5/14 to 14/14 when email changes. The default example starts at 3/14.</p>
+ <div class="row">${btn('teamPreset','Open team example','agents') }${btn('defaultPreset','All channels flawed','tests','plain')}</div>
+ <video controls playsinline aria-label="Testing three agents with English narration and subtitles" src="./Splitsecond-Tutorial.mp4"></video>
+
  <div class="row"><a class="webLink" href="./Splitsecond-Tutorial.mp4" download>Download video</a>
  <a class="webLink" href="./Splitsecond-Tutorial.en.srt" download>Subtitles</a>
  <a class="webLink" href="./Splitsecond-Transcript.txt" target="_blank" rel="noopener">Transcript</a>
  ${appDownload}</div>`);
- $('modal').querySelector('video').play().catch(()=>{ /* Native playback controls remain available. */ });
+ const video=$('modal').querySelector('video');
+ video.addEventListener('error',()=>{
+  if(!video.isConnected)return;
+  video.replaceWith(Object.assign(document.createElement('p'),{textContent:'Playback unavailable. Open the team example above or read the transcript below.'}));
+ },{once:true});
+ video.play().catch(()=>{ /* Native playback controls remain available. */ });
 };
 function say(msg){$('announce').textContent=msg}
 function toast(msg){
@@ -67,6 +74,7 @@ function problem(e){
 }
 function modal(label,body){
  pause();
+ stopComparison();
  $('modal').innerHTML=`<div class="split"><h2 id="dialogTitle">${h(label)}</h2>${ib('dismiss','close','Close')}</div>${body}<div class="fail" role="alert" id="dialogError"></div>`;
  if(!$('modal').open)$('modal').showModal();
 }
@@ -106,14 +114,16 @@ const projectName=()=>def.name==='Reference'?'Support QA':def.name;
 function header(){
  $('header').innerHTML=`<div class="brand">${assets.mark.replace('role="img"','aria-hidden="true"')}Splitsecond</div>
  <nav aria-label="Workspace">${navItems().slice(0,4).map(([k,v])=>btn('go:'+k,v,'','',view===k?'aria-current="page"':'')).join('')}</nav>
- <div class="row tools">${busy?btn('running','Running','clock','accent'):local?btn('go:agents',verified?.ok?'Ready':'Local app','','connection plain'):btn('go:agents',webViewer?'Web viewer':'Offline viewer','lock','connection plain')}
- ${hasTutorial?btn('tutorial','Tutorial','play','plain watch'):''}
+ <div class="row tools">${busy?btn('running','Running','clock','accent'):local?btn('go:agents',verified?.ok?'Ready':'Local app','','connection plain'):btn('go:agents',webViewer?'Run locally':'Offline viewer',webViewer?'plug':'lock','connection plain')}
+ ${hasTutorial?btn('tutorial','Team tutorial','play','plain watch','title="Team tutorial" aria-label="Team tutorial"'):''}
  ${audioButton()}${ib('workspaceMenu','menu','Workspace menu','plain')}</div>`;
 }
 on.workspaceMenu=()=>modal('Workspace',`<div class="appMenu">
  ${btn('projects',projectName(),'folder','jump plain','title="Switch project"')}
  ${navItems().map(([k,v])=>btn('go:'+k,v,k,'jump plain'+(view===k?' selected':''))).join('')}
  <hr>${hasTutorial?btn('tutorial','Watch tutorial','play','jump plain'):''}${btn('palette','Quick actions (Ctrl K)','command','jump plain')}
+ ${btn('defaultPreset','All channels flawed · 3/14','tests','jump plain')}
+ ${btn('teamPreset','Flawed email only · 5/14','agents','jump plain')}
  ${btn('help','Quick start','help','jump plain')}
  ${local?btn('off','Shut down','power','jump plain'):''}</div>`);
 function draw(){
@@ -170,6 +180,7 @@ async function init(){
   }
  }
  draw();
+ if(webViewer&&location.hash==='#collision')on.guide();
 }
 async function startWorkspace(){
  $('main').innerHTML='<p role="status" class="note">Opening Splitsecond and checking saved evidence…</p>';

@@ -55,7 +55,12 @@ export function reviewRun(run,before=null,context='saved'){
    if(!priorities.has(code))priorities.set(code,{code,indices:[]});
    priorities.get(code).indices.push(i);
   }
-  return {id:c.id,group,index:i,status:c.status,delta:pair?.changes[i]};
+  const old=pair?before.cases.find(x=>x.id===c.id):null;
+  const changes=old?alignedDecisions(run.manifest.find(s=>s.id===c.id),old,c):[];
+  const first=changes.find(f=>f.outcomeChanged);
+  const decisive=c.events.find(e=>e.step===(c.findings.find(f=>f.code==='DUPLICATE')??c.findings[0])?.at);
+  return {id:c.id,group,index:i,status:c.status,delta:pair?.changes[i],
+   priorClaims:old?.claims,action:first?.now??(first?null:decisive),previousAction:first?.old};
  });
  const risks=[...priorities.values()].sort((a,b)=>b.indices.length-a.indices.length);
  const stats=consistency(run);
@@ -126,6 +131,17 @@ export function reviewBrief(run,model){
   const c=run.cases[row.index];
   lines.push('| '+[c.id,row.group,row.delta?.from??'—',c.status,row.delta?.change??'—',c.issuedInr??'—',
    c.findings.map(f=>f.code+' at '+f.at).join(', ')||'—'].join(' | ')+' |');
+ }
+ lines.push('','## Claim changes and decisive actions','','Each case starts with a separate simulated ledger. Amounts are face values in INR.','');
+ const describe=e=>e?'decision '+e.step+' · '+e.channel+' · '+e.proposal+' · '+e.result+' · '+e.issuedInr+' issued':'no corresponding action';
+ for(const row of model.rows){
+  const c=run.cases[row.index],old=row.priorClaims;
+  const changes=c.claims.map(x=>{
+   const prev=old?.find(p=>p.claimId===x.claimId);
+   return x.claimId+' · '+(prev?prev.issuedInr+' → ':'')+x.issuedInr+' issued ('+x.actual+' of '+x.expected+' required)';
+  });
+  lines.push('- **'+c.id+'** · '+(c.status==='incomplete'?'incomplete · ':'')+(changes.join(' / ')||'no completed trace'));
+  if(row.action||row.previousAction)lines.push('  - '+(row.previousAction?describe(row.previousAction)+' → ':'')+describe(row.action));
  }
  lines.push('','Atomic conditional commits and immediate read-back are modeled in memory. A checksum detects edits but cannot authenticate a file. Keep the original evidence for audit.','');
  return lines.join('\n');

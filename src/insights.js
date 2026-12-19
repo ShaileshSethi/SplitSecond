@@ -5,6 +5,13 @@ function currentLedger(){
  const end=c.status!=='incomplete'&&step===trace().length;
  return monitorClaims(s,c.events.slice(0,Math.max(0,step-s.actors.length)),end);
 }
+// A committed count is visible immediately. Completion remains the monitor's decision.
+function progressLabel(x,c,ended){
+ const count=x.required===0&&!x.count?'No payout required':x.count+' of '+x.required+' issued';
+ const incomplete=ended&&c.status==='incomplete';
+ const status=incomplete?'Incomplete':ended?stateLabel[x.state]:'Case still running';
+ return count+(ended||!x.required?'':' so far')+' · '+(x.breach&&(!ended||incomplete)?'Excess · ':'')+status;
+}
 const stateLabel={met:'Count met',pending:'Pending',missing:'Missing',excess:'Excess'};
 const stateTone={met:'pass',pending:'neutral',missing:'fail',excess:'fail'};
 function pairedClaim(x,before,total){
@@ -72,11 +79,11 @@ on.analysis=()=>{
  <small>Based on Bauer, Leucker &amp; Schallhart (2011), Runtime Verification for LTL and TLTL, and Yao et al. (2024), τ-bench section 3. See docs/METHODS.md in the release.</small>
  </details></div>`);
 };
-on.setupRepeats=()=>{
+on.setupRepeats=()=>replaceDraft(()=>{
  // Create a separate draft. Keep both the selected adapter and the run immutable.
  let name='Three trials',i=1;
  while(profiles().some(d=>d.name===name))name='Three trials '+(++i);
  draft={...structuredClone(current.definition),name,repeats:3,reviewed:false};
  go('suite');
  $('repeats').focus();toast('Draft only. Review outcomes, save the suite and choose an agent to run it.');
-};
+});

@@ -17,17 +17,17 @@ function bundle(){
 export function render({web=false,tutorial=false}={}){
  const font=name=>readFileSync(resolve(root,'assets/fonts',name+'.ttf')).toString('base64');
  const json=f=>JSON.parse(text(f));
- const files={example:json('examples/example.json'),exampleRetest:json('examples/example-retest.json'),mark:text('assets/brand/mark.svg'),
+ const files={team:json('examples/team-pair.json'),example:json('examples/example.json'),exampleRetest:json('examples/example-retest.json'),mark:text('assets/brand/mark.svg'),
   scenarios:['two-same','three-same','two-separate','three-mixed'].map(n=>json('fixtures/valid/'+n+'.json')),
   downloads:Object.fromEntries(['agent.mjs','agent.py','csv/records.csv','csv/review.csv','turn.json','reply.json','decisions.json'].map(f=>[f.split('/').at(-1),text('examples/'+f)]))};
  if(web)Object.assign(files,{web:true,tutorial});
- const scripts=['app','studio','insights','workbench','compare','results','connect','labs'].map(x=>text('src/'+x+'.js'));
+ const scripts=['app','studio','insights','workbench','compare','results','connect','labs','collision'].map(x=>text('src/'+x+'.js'));
  const handlers=new Set();
  for(const code of scripts)for(const [,name] of code.matchAll(/\b((?:on|change)\.\w+)\s*=(?!=)/g)){
   if(handlers.has(name))throw Error('Duplicate UI action '+name);
   handlers.add(name);
  }
- const parts={CSS:text('src/dashboard.css')+'\n'+text('src/workbench.css'),FONT1:font('SpaceGrotesk-Bold'),FONT2:font('DMMono-Regular'),
+ const parts={CSS:text('src/dashboard.css')+'\n'+text('src/workbench.css')+'\n'+text('src/collision.css'),FONT1:font('SpaceGrotesk-Bold'),FONT2:font('DMMono-Regular'),
   UI:['const modules={},assets='+JSON.stringify(files).replaceAll('<','\\u003c')+';',bundle(),...scripts,'startWorkspace();'].join('\n'),
   OFL:['space-grotesk','dm-mono'].map(f=>text('assets/fonts/'+f+'-OFL.txt')).join('\n')};
  let page=text('src/dashboard.html');

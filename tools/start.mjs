@@ -33,7 +33,7 @@ export async function start(){
     const r=await validateEvidence(get('history',id));
     if(r.runId!==id)throw Error();
     const {runId,createdAt,summary,adapter,partial,digest}=r;
-    rows.push({runId,createdAt,summary,adapter,partial,digest,name:r.definition.name,baseline:r.comparison?.baselineId});
+    rows.push({runId,createdAt,summary,adapter,partial,digest,suiteHash:r.suiteHash,name:r.definition.name,baseline:r.comparison?.baselineId});
    }catch{rows.push({runId:id,invalid:true})}
   }
   return rows.sort((a,b)=>(b.createdAt??'').localeCompare(a.createdAt??''));

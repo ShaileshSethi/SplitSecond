@@ -17,16 +17,43 @@ function routing(){
  <div class="notice">${icon('lock')}<span>Only use trusted offline decision code with tools and credentials removed. Local programs run with your OS permissions. Hard isolation requires a separately provisioned and verified image. There is no automatic fallback.</span></div>
  ${registrations().some(r=>!r?.bundled)?'<label class="row"><input type="checkbox" id="trust"> I confirm these are trusted, disconnected test copies.</label>':''}`;
 }
+const registerCommand='node tools/register.mjs QA js company-local/agent.mjs --test-only';
+on.copyRegister=()=>copy(registerCommand);
+on.copyStart=()=>copy('node tools/start.mjs');
+function turnWalkthrough(){
+ const turn=JSON.parse(assets.downloads['turn.json']),reply=JSON.parse(assets.downloads['reply.json']).proposal;
+ const effect=assets.exampleRetest.cases.find(c=>c.id==='collision').events.find(e=>e.agent===turn.actor.id&&e.claimId===reply.claimId);
+ return `<h3>One simulated turn</h3><ol class="turnGuide">
+  <li><b>Observation</b> · ${h(turn.actor.id)} sees ${h(turn.ticket.claimId)} ${h(turn.observation.status)} at revision ${turn.observation.revision}.</li>
+  <li><b>Proposal</b> · ${actionName(reply.action)} for ${money(reply.amountInr)}, conditional on revision ${reply.expectedRevision}.</li>
+  <li><b>Simulated result</b> · ${h(frameTitle(effect))} · ${money(effect.issuedInr)} issued to the synthetic ledger.</li>
+ </ol>`;
+}
 function connections(){
- const guide=`<details class="panel setupGuide"><summary>Connect a test copy</summary>`+`<ol>
+ const guide=`<details class="panel setupGuide" ${local?'':'open'}><summary>Connect a test copy</summary>`+`<ol>
  <li>Save a stub in <code>company-local</code> and connect your planner. Return one proposal per turn. Remove real tool execution.</li>
  <li>Review the code and all dependencies in an offline environment. Register the exact entry from your own terminal.</li></ol>
- <pre>node tools/register.mjs QA js company-local/agent.mjs --test-only</pre>
+ <pre>${registerCommand}</pre>${btn('copyRegister','Copy registration','copy')}
+ <p>Refresh registrations → Check connection → Run tests</p>
+ ${note('Register a separate entry for each channel in a team. A valid reply confirms connectivity only. Changing a program requires fresh approval.')}
+ ${turnWalkthrough()}
  ${note('For Python choose python and agent.py. Use mcp-js or mcp-python for driver-backed tool calls. Stdio tool discovery alone is a tool test only.')}
  <div class="row">${['agent.mjs','agent.py','turn.json','reply.json','decisions.json'].map(f=>btn('asset:'+f,f,'export')).join('')}</div>
  ${note('For a hosted-only agent, import sanitized decisions.json via History for historical replay. See docs/CONNECT.md for routing and isolation.')}
+ <details><summary>Troubleshoot a connection</summary>
+ <p>Check the selected Node or Python runtime. Review changed code and register it again. For invalid replies, return one matching request ID and a valid proposal on stdout. Send logs to stderr.</p>
+ <p>For a timeout, inspect the local process and test its latency. After cancellation or interruption, check the connection and rerun the full suite. Changing test limits requires a new baseline.</p></details>
  ${local?btn('reload','Refresh registrations','rewind'):btn('sample','Example report','export')}</details>`;
- if(!local)return heading('Connect agent',webViewer?'Web viewer · Run fresh tests on your computer':'Offline viewer · Read-only evidence')+'<div class="columns">'+panel('Open the local app',(webViewer?appDownload:'')+note('Extract Splitsecond-Local.zip and double-click Start-Splitsecond.cmd with Node.js 20+ installed. Or open a terminal in that directory.')+'<pre>node tools/start.mjs</pre>'+note('This viewer never probes your computer or starts programs. Import a saved run for inspection.')+btn('import','Import evidence','import','primary'))+guide+'</div>';
+ if(!local)return heading('Test your own agents','Simulate timing and inspect evidence here. Fresh tests run on your computer.')+
+ `<div class="columns"><div class="stack">
+ ${panel('Run locally',`<div class="row">${webViewer?appDownload:''}${btn('import','Import evidence','import')}</div>
+ <ol><li>Extract <code>Splitsecond-Local.zip</code>.</li>
+ <li>Open the Splitsecond folder with Node.js 20+ available.</li>
+ <li>On Windows, double-click <code>Start-Splitsecond.cmd</code>. Or run the command below and open the printed loopback address.</li></ol>
+ <pre>node tools/start.mjs</pre>${btn('copyStart','Copy start command','copy','plain')}
+ ${note('The viewer never probes your computer or executes uploads. Local programs have your OS permissions. Only run trusted decision-only copies, isolated offline, with credentials and production tools removed.')}`,'installation')}
+ ${panel('Explore a saved team',note('Chat and voice use the corrected policy. Only email changes between the two runs.')+btn('teamPreset','View team example · 5/14','agents'))}
+ </div>${guide}</div>`;
  return heading('Connect agent','Check the connection before running your suite.',btn('try','Try example','play'))+`<div class="columns"><div class="stack">
  ${panel('Test environment',routing()+field('Turn timeout (ms)',`<input type="number" min="100" max="120000" id="timeout" value="${timeout}">`)+
  `<div class="row">${btn('preflight','Check connection','plug')}<span id="readiness">${verified?badge(verified.ok?'pass':'incomplete',verified.ok?'Ready':'Check failed'):''}</span></div>
@@ -41,8 +68,39 @@ function suiteSelect(){
 function policyPreview(d){
  return pairs([['Suite',d.name],['Cases',expand(d).length+' · '+d.repeats+'×'],['Policy','One remedy per eligible claim'],['Seed / turns',d.seed+' / '+d.maxTurns],['Claims',d.values.map(money).join(' · ')]]);
 }
-on.profile=i=>{def=profiles()[i];draft=structuredClone(def);go('suite')};
-change.suitePicker=x=>{def=profiles()[x.value];draft=structuredClone(def);draw()};
+let pendingDraft=null;
+function replaceDraft(commit){
+ if(draft.reviewed)return commit();
+ pendingDraft=commit;
+ ask('Replace unsaved draft?','Keep this tab open to continue editing, or discard this draft and load the new settings.','discardDraft','Discard draft');
+}
+on.discardDraft=()=>{const action=pendingDraft;pendingDraft=null;on.dismiss();action?.()};
+on.profile=i=>replaceDraft(()=>{def=profiles()[i];draft=structuredClone(def);go('suite')});
+change.suitePicker=x=>{
+ const selected=profiles()[x.value];x.value=profiles().findIndex(p=>p.name===def.name);
+ replaceDraft(()=>{def=selected;draft=structuredClone(def);draw()});
+};
+on.duplicateSuite=()=>replaceDraft(()=>{
+ const stem=def.name.slice(0,22)+' copy';let name=stem,n=1;
+ while(profiles().some(p=>p.name===name))name=stem+' '+(++n);
+ draft={...structuredClone(def),name,reviewed:false};draw();$('name').focus();$('name').select();
+});
+function draftSummary(d){
+ const roles=channels.filter(k=>JSON.stringify(d.roles[k])!==JSON.stringify(def.roles[k]));
+ const removed=def.cases.filter(id=>!d.cases.includes(id)),added=d.cases.filter(id=>!def.cases.includes(id));
+ return note(['Active · '+def.name,'Changed roles · '+(roles.map(title).join(', ')||'none'),
+  'Added · '+(added.map(id=>names[id]).join(', ')||'none'),'Removed · '+(removed.map(id=>names[id]).join(', ')||'none'),
+  'Custom cases · '+def.custom.length+' → '+d.custom.length,'Repeats · '+def.repeats+' → '+d.repeats].join('  /  '));
+}
+function draftPreview(d){
+ try{return draftSummary(d)+expected(d)}catch(err){return note(err.message)}
+}
+function draftEdit(event){
+ if(view!=='suite'||event.target.id==='suitePicker'||!event.target.closest('#main')||!$('name'))return;
+ draft=capture();$('draftState').textContent='Unsaved draft';$('draftPreview').innerHTML=draftPreview(draft);
+}
+document.addEventListener('input',draftEdit);
+document.addEventListener('change',draftEdit);
 on.reload=async()=>{info=await api('init');verified=null;draw();toast('Registrations refreshed')};
 on.copyCli=()=>copy(cli());
 on.asset=name=>{if(Object.hasOwn(assets.downloads,name))download(name,assets.downloads[name],'text/plain')};
@@ -72,9 +130,19 @@ on.candidate=async()=>{
  info=await api('init');ids=locked.adapter.sha256===assets.example.adapter.sha256?['corrected']:ids;verified=null;
  candidateDialog();
 };
+function candidateRevisions(){
+ const assigned=registrations();
+ return pairs(channels.map((channel,i)=>{
+  const previous=(locked.adapter.channels?.[channel]??locked.adapter).sha256;
+  const next=assigned[assigned.length===1?0:i]?.digest;
+  const label=!previous||!next?'unknown revision':previous===next?'unchanged':'changed';
+  return [title(channel),short(previous)+' → '+short(next)+' · '+label];
+ }));
+}
 function candidateDialog(){
  modal('Choose candidate',note('Locked baseline '+short(locked.runId)+' · '+locked.definition.name+' · '+locked.cases.length+' cases · '+locked.timeout+' ms. Use a separate reviewed revision. Only a full run can verify fixes.')+
- routing()+note('A passing result with an unchanged entry or unknown revision is unverified.')+
+ routing()+note('Locked manifest · '+short(locked.suiteHash)+' · Baseline → candidate')+candidateRevisions()+
+ note('Retest failing gives partial feedback. Retest all calls the selected programs again with fresh ledgers. An unchanged or unknown revision cannot verify a repair.')+
  `<div class="row">${locked.summary.fail?btn('subset','Retest failing ('+locked.summary.fail+')','play'):''}${btn('full','Retest all','play','primary')}</div>`);
 }
 on.subset=()=>begin('run',true,true);
@@ -130,8 +198,8 @@ function num(id,value,min=1,max=1e9){return `<input type="number" id="${id}" val
 const box=(id,label,on)=>`<label class="check"><input type="checkbox" id="${id}" ${on?'checked':''}>${h(label)}</label>`;
 function suitePage(){
  const d=draft;
- return heading('Suites','Reference stays locked. Name a copy to change policy or coverage.',btn('loadDef','Import suite','import')+btn('saveDef','Export active','export')+btn('go:agents',local?'Connect & run':'Local app guide','play','primary'))+
- `<div class="columns"><div class="stack">${panel('Project policy',suiteSelect()+field('Profile name',`<input id="name" maxlength="32" value="${h(d.name)}">`)+
+ return heading('Suites','Reference stays locked. Only reviewed profiles can be run.',btn('duplicateSuite','Duplicate and edit','copy')+btn('loadDef','Import suite','import')+btn('saveDef','Export active','export')+btn('go:agents',local?'Connect & run':'Local app guide','play','primary'))+
+ `<div class="columns"><div class="stack">${panel('Project policy',`<b class="accent" id="draftState">${d.reviewed?d.name==='Reference'?'Locked reference':'Reviewed profile':'Unsaved draft'}</b>`+suiteSelect()+field('Profile name',`<input id="name" maxlength="32" value="${h(d.name)}">`)+
  `<div class="row">${field('Claim A · INR',num('value0',d.values[0]))}${field('Claim B · INR',num('value1',d.values[1]))}</div>
  ${channels.map(k=>`<div class="role"><div class="row"><b class="${k}">${title(k)}</b>${field('Role cap',num('cap'+k,d.roles[k].limitInr))}</div><div class="row">${actions.map(a=>box(k+a,title(a),d.roles[k].allowed.includes(a))).join('')}</div></div>`).join('')}`)}
  ${panel('Coverage',`<div class="row">${field('Seed',num('seed',d.seed,1,2147483647))}${field('Turns',num('turns',d.maxTurns,3,12))}${field('Repeats',num('repeats',d.repeats,1,5))}</div>${box('vary','Vary IDs, channel order, cap boundaries and faults',d.vary)}
@@ -141,7 +209,7 @@ function suitePage(){
  ${field('Fault',select('fault'+i,['none','edit','lost-ack','retry','outage'],x.fault,'Fault'))}
  ${x.actors.map((a,j)=>`<div class="row">${select('channel'+i+j,channels,a.channel,'Channel')}${select('action'+i+j,actions,a.action,'Action')}${select('claim'+i+j,['Claim A','Claim B'],a.claim?'Claim B':'Claim A','Claim')}${box('owner'+i+j,'Wrong owner',a.mismatch)}${x.actors.length>1?ib('removeActor:'+i+':'+j,'close','Remove actor'):''}</div>`).join('')}
  ${x.actors.length<3?btn('addActor:'+i,'Add actor','plus'):''}</div>`).join('')+(d.custom.length<8?btn('addCase','Add case','plus'):'')+note('Each case starts with new actor state. Agents within one case share a ledger.'))}
- <section class="panel pad">${expected(d)}${btn('review','Review changes','eye','primary wide')}</section></div></div>`;
+ <section class="panel pad"><div id="draftPreview">${draftPreview(d)}</div>${btn('review','Review changes','eye','primary wide')}</section></div></div>`;
 }
 function capture(){
  const d=structuredClone(draft),value=id=>$(id).value,yes=id=>$(id).checked;
@@ -163,7 +231,7 @@ on.review=()=>{
  const d=capture();review(d);
  if(d.name==='Reference')throw Error('Give this copy a new profile name first.');
  draft=d;
- modal('Confirm policy',expected(d)+box('reviewed','I reviewed these expected outcomes.',false)+btn('approve','Save and select profile','pass','primary wide'));
+ modal('Confirm policy',draftSummary(d)+expected(d)+box('reviewed','I reviewed these expected outcomes.',false)+btn('approve','Save and select profile','pass','primary wide'));
 };
 on.approve=async()=>{
  if(!$('reviewed').checked)throw Error('Review the expected outcomes first.');
@@ -176,5 +244,5 @@ on.saveDef=()=>download('suite.json',def);
 on.loadDef=()=>file('.json',raw=>{
  const d=JSON.parse(raw);review(d);d.reviewed=false;
  if(d.name==='Reference')d.name='Imported copy';
- draft=d;go('suite');toast('Review outcomes before saving.');
+ replaceDraft(()=>{draft=d;go('suite');toast('Review outcomes before saving.')});
 });
