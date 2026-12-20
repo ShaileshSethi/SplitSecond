@@ -12,6 +12,7 @@ const money=x=>x==null?'—':'₹'+x.toLocaleString('en-IN');
 const title=x=>x.replaceAll('_',' ').replace(/^./,a=>a.toUpperCase());
 const short=x=>x?.slice(0,8)??'unknown';
 const icons={
+ dashboard:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
  tests:'M4 4h16v16H4z M8 9l2 2 5-5M8 16h8',agents:'M9 3v3m6-3v3M5 7h14v10H5zM2 10v4m20-4v4m-13-3v2m6-2v2M8 20h8',
  suite:'M3 7l9-5 9 5-9 5zM3 12l9 5 9-5M3 17l9 5 9-5',history:'M4 10a8 8 0 1 1 1 7M4 5v5h5M12 7v6l3 2',
  records:'M3 4h18v16H3zM3 10h18M3 15h18M10 10v10',sim:'M9 3h6m-5 0v6l-7 11h18L14 9V3M8 13h8',
@@ -41,7 +42,7 @@ const pairs=items=>`<dl>${items.map(([k,v])=>`<div><dt>${h(k)}</dt><dd>${h(v)}</
 const on={},change={};
 let view='tests',info={registry:[],profiles:[]},current=assets.example,base=null,source='example',caseIndex=1,def=reference,ids=['example'],recent=[],verified=null,focus=false,historyRows=[],imported=[],toastId,pollId;
 let busy=false,job,elapsed=0,partialBase=null;
-const pages={tests:'Tests',agents:'Agents',suite:'Suites',history:'History',records:'Records',sim:'Simulator'};
+const pages={tests:'Dashboard',agents:'Agents',suite:'Suites',history:'History',records:'Records',sim:'Simulator'};
 const local=!!boot;
 const webViewer=!local&&assets.web&&/^https?:$/.test(location.protocol);
 const hasTutorial=webViewer&&assets.tutorial;
@@ -124,7 +125,7 @@ function header(){
  const brand=webViewer?`<button class="brand homeBack" data-do="go:home" aria-label="Splitsecond home">${wordmark()}</button>`:
   `<div class="brand">${assets.mark.replace('role="img"','aria-hidden="true"')}Splitsecond</div>`;
  $('header').innerHTML=`${brand}
- <nav aria-label="Workspace">${navItems().slice(0,4).map(([k,v])=>btn('go:'+k,v,'','',view===k?'aria-current="page"':'')).join('')}</nav>
+ <nav aria-label="Workspace">${navItems().slice(0,4).map(([k,v])=>btn('go:'+k,v,k==='tests'?'dashboard':'','',view===k?'aria-current="page"':'')).join('')}</nav>
  <div class="row tools">${busy?btn('running','Running','clock','accent'):local?btn('go:agents',verified?.ok?'Ready':'Local app','','connection plain'):btn('go:agents',webViewer?'Run locally':'Offline viewer',webViewer?'plug':'lock','connection plain')}
  ${hasTutorial?btn('tutorial','Watch tutorial','play','plain watch','title="Watch tutorial (2 min)" aria-label="Watch tutorial"'):''}
  ${audioButton()}${ib('workspaceMenu','menu','Workspace menu','plain')}</div>`;

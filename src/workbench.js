@@ -28,13 +28,13 @@ function scoreBand(counts){
    <div class="scoreDial" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke-width="5">
     <circle cx="32" cy="32" r="26" stroke="var(--amber)"/>${arc('var(--teal)',p,0)}${arc('var(--coral)',q,p)}
    </svg><strong>${Math.round(p)}<small>%</small></strong></div>
-   <div class="scoreCounts"><small>Agent checks passed</small>${line(...primary)}
+   <div class="scoreCounts"><small>Agent checks</small>${line(...primary)}
     <div>${others.length?others.map(x=>line(...x)).join(''):btn('browseCases','All cases','list','plain count')}</div>
    </div>
   </div>
   <div class="tileArea">
    <div class="tileNames">${paired?'<span>Baseline</span>':''}<span>${paired?label:'Cases'}</span></div>
-   <div class="suiteTiles ${paired?'paired':''}" style="--slots:${Math.min(18,n)}">${tiles}</div>
+   <div class="suiteTiles ${paired?'paired':n===14?'referenceTiles':''}" style="--slots:${Math.min(18,n)}">${tiles}</div>
   </div>
   <div class="casePicker">${btn('browseCases','Browse cases','list','plain')}<span id="tileName">${h(caseTitle(activeCase()))}</span></div>
  </section>`;

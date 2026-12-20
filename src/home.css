@@ -2,15 +2,18 @@
 button.brand.homeBack{border:0;background:none;color:inherit;padding:0}
 button.brand.homeBack:hover{color:var(--accent)}
 body[data-view=home]{background:#0e0f10;--gutter:max(6vw,calc((100vw - 1240px)/2))}
-body[data-view=home] #header{display:flex;height:84px;padding:0 var(--gutter);background:transparent;border-color:#ffffff14;gap:30px}
+body[data-view=home] #header{display:flex;height:84px;padding:0 var(--gutter);position:sticky;top:0;z-index:5;background:#0e0f10f7;border-color:#ffffff20;gap:30px}
 body[data-view=home] .brand{font-size:25px;gap:8px}
 body[data-view=home] .brand svg{width:35px;height:35px}
 body[data-view=home] nav{display:flex;margin:0 0 0 auto;gap:32px}
 body[data-view=home] nav button,body[data-view=home] a{padding:0;color:#c6c6c8;font:500 15px/1.4 "Segoe UI",Arial;text-decoration:none}
 body[data-view=home] nav button:hover,body[data-view=home] a:hover{color:white;background:none}
 body[data-view=home] a{display:inline-flex;gap:6px;align-items:center}
-#header .enter,.homeActions button{color:#fff;border-color:#ffffff35;background:#ffffff06;gap:12px;border-radius:8px;padding:10px 16px;min-height:42px;font-size:14px}
-#header .enter:hover,.homeActions button:hover{border-color:#ffffff8a;background:#ffffff10}
+body[data-view=home] #header .enter{background:#301f14;color:#ffab72;border:1px solid #ae6033;font-weight:600;gap:9px;min-height:44px;padding:8px 17px;border-radius:8px;white-space:nowrap}
+body[data-view=home] #header .enter:hover{color:white;border-color:var(--orange);background:#472c1a}
+body[data-view=home] :is(button,a,[tabindex]){scroll-margin-top:96px}
+.homeActions button,body[data-view=home] .homeActions .enterApp{color:#fff;border-color:#ffffff35;background:#ffffff06;gap:12px;border-radius:8px;padding:10px 16px;min-height:42px;font-size:14px}
+.homeActions button:hover{border-color:#ffffff8a;background:#ffffff10}
 body[data-view=home] main{padding:0;margin:0;max-width:none;overflow:clip}
 .landing{padding-inline:var(--gutter);background:radial-gradient(ellipse 37% 38% at 74% 27%,#48230f38,transparent)}
 .intro{position:relative;display:grid;align-items:center;grid-template-columns:48% 52%;min-height:clamp(526px,42vw,660px);padding-block:44px}
@@ -21,13 +24,16 @@ body[data-view=home] main{padding:0;margin:0;max-width:none;overflow:clip}
 .heroCopy h1{font-size:clamp(62px,6.7vw,98px);line-height:1.01;letter-spacing:-.067em;color:#faf9f6;margin:22px 0 23px}
 .heroCopy h1 span{color:var(--orange)}
 .heroCopy p{font-size:clamp(17px,1.34vw,20px);line-height:1.58;letter-spacing:-.01em;color:#bcbec1;max-width:25em;margin:0}
-.homeActions{display:flex;align-items:center;gap:14px;margin-top:32px}
-.homeActions button{min-height:52px;font-size:16px;padding-inline:21px;gap:10px}
+.homeActions{display:grid;grid-template-columns:max-content max-content;gap:9px 14px;margin-top:30px;align-items:center}
+.homeActions button,body[data-view=home] .homeActions .enterApp{min-height:54px;font-size:16px;font-weight:600;padding-inline:22px;gap:10px;justify-content:center}
+.homeActions .homeWatch{grid-column:1/-1;justify-self:start;background:transparent;border:0;padding:0 2px;min-height:42px;color:#cfd1d4;font-weight:500;font-size:15px;gap:9px}
+.homeActions .homeWatch:hover{color:white;background:none}
+.homeWatch svg{color:var(--orange)}
 .homeActions small{font:13px var(--mono);color:#bbb}
-.homeActions .runDemo{background:var(--orange);border-color:#ffa060;color:#170d06;gap:17px}
-.homeActions .runDemo:hover{background:#ff9955;border-color:#ffab70;box-shadow:0 0 36px #fb641821}
-.homeActions .runDemo svg,#header .enter svg,.steps button svg{transition:transform .22s}
-.homeActions .runDemo:hover svg,#header .enter:hover svg,.steps button:hover svg{transform:translateX(3px)}
+body[data-view=home] .homeActions .enterApp{background:var(--orange);border-color:#ffa060;color:#170d06;gap:17px}
+body[data-view=home] .homeActions .enterApp:hover{background:#ff9955;border-color:#ffab70;box-shadow:0 0 36px #fb641821}
+body[data-view=home] .homeActions .enterApp svg,.steps button svg{transition:transform .22s}
+body[data-view=home] .homeActions .enterApp:hover svg,.steps button:hover svg{transform:translateX(3px)}
 .heroArt{position:relative;aspect-ratio:680/540;width:107%;margin-left:0;pointer-events:none;animation:homeIn .66s ease-out;container-type:inline-size}
 .circuit{display:block;width:100%;height:100%;overflow:visible;mask-image:radial-gradient(ellipse 50% 50%,#000 61%,transparent 100%)}
 .agentTag{position:absolute;display:flex;align-items:center;gap:.68em;font:600 clamp(13px,2.4cqw,17px)/1.2 'Segoe UI',Arial;letter-spacing:-.02em;white-space:nowrap;padding:.86em 1.1em;color:#f6f5f3;border:1px solid #746153;border-radius:11px;background:linear-gradient(145deg,#32302f,#191918 80%);box-shadow:inset 0 1px #ffffff15,0 5px 0 #171615,0 6px 0 #503220,0 10px 30px #000b;transform:translate(-50%,-50%)}
@@ -56,7 +62,8 @@ body[data-view=home] main{padding:0;margin:0;max-width:none;overflow:clip}
  body[data-view=home]{--gutter:4vw}
  body[data-view=home] nav{gap:20px}
  .heroCopy p{max-width:92%}
- .homeActions button{font-size:14px;padding-inline:13px}
+ .homeActions button,body[data-view=home] .homeActions .enterApp{font-size:15px;padding-inline:15px;gap:9px}
+ .homeActions .homeWatch{padding-left:2px}
  .heroArt{margin-left:-2%}
 }
 @media(max-width:900px){
@@ -65,8 +72,8 @@ body[data-view=home] main{padding:0;margin:0;max-width:none;overflow:clip}
  .heroCopy h1{font-size:6.95vw}
  .heroCopy p{font-size:16px}
  .homeActions{gap:9px}
- .homeActions small{display:none}
- .homeActions button{min-height:46px;gap:7px}
+ .homeActions button,body[data-view=home] .homeActions .enterApp{padding-inline:10px;font-size:14px;gap:7px}
+ .homeActions .homeWatch{padding-left:2px}
  .steps h3{font-size:20px}
  .steps p{font-size:15px}
  .agentTag{font-size:12px}
@@ -77,13 +84,17 @@ body[data-view=home] main{padding:0;margin:0;max-width:none;overflow:clip}
  body[data-view=home] #header{height:66px;gap:8px}
  body[data-view=home] .brand{font-size:20px;gap:6px}
  body[data-view=home] .brand svg{width:27px;height:27px}
- #header .enter{font-size:13px;min-height:38px;gap:7px;padding:6px 11px}
- .intro{grid-template-columns:100%;padding:47px 0 10px}
+ body[data-view=home] #header .enter{font-size:14px;gap:7px;padding:6px 11px}
+ .intro{grid-template-columns:100%;padding:35px 0 10px}
  .heroCopy h1{font-size:clamp(46px,13.6vw,78px);margin:15px 0 18px}
  .heroCopy p{max-width:28em;line-height:1.5}
  .overline{font-size:11px}
- .homeActions{margin-top:24px}
- .homeActions button{flex:1;max-width:200px;padding-inline:6px}
+ .homeActions{margin-top:22px;max-width:440px;grid-template-columns:1fr 1fr;gap:10px}
+ body[data-view=home] .homeActions .enterApp{grid-column:1/-1;min-height:54px;font-size:17px;gap:15px}
+ .homeActions button{min-height:46px;padding-inline:5px}
+ .homeActions button:only-of-type{grid-column:1/-1}
+ .homeActions .homeWatch{grid-column:auto;justify-self:stretch;border:1px solid #ffffff35;border-radius:8px;color:#fff;font-weight:600}
+ .homeActions .homeWatch small{display:none}
  .heroArt{margin:9px auto 0;max-width:500px;width:100%}
  .agentTag{font-size:clamp(10px,3.25vw,13px);border-radius:8px;padding:.75em .8em}
  .tagLeft,.tagRight{top:16%}
@@ -100,6 +111,6 @@ body[data-view=home] main{padding:0;margin:0;max-width:none;overflow:clip}
 @media(max-width:370px){
  .homeActions button{font-size:13px;gap:5px}
  body[data-view=home] .brand{font-size:18px}
- #header .enter{padding-inline:8px;font-size:12px}
+ body[data-view=home] #header .enter{padding-inline:8px;font-size:13px}
  .homeFoot svg{display:none}
 }

@@ -1137,6 +1137,100 @@ dialog:has(.pairViewer){width:min(925px,96vw);padding:20px 23px}
  header:has(.watch) .brand svg{width:24px}
 }
 @media(max-width:330px){.tools:has(.watch) .connection{display:none}}
+
+/* Workspace navigation stays visible at phone widths. */
+#header nav[aria-label="Workspace"] button{font-size:15px;font-weight:500;white-space:nowrap;color:#c6c8cc}
+#header nav[aria-label="Workspace"] button[aria-current]{color:var(--accent);font-weight:650}
+#header nav[aria-label="Workspace"] button:focus-visible{outline-offset:-3px}
+body[data-view=tests]{--mute:#bec1c6}
+.scoreCounts>small,.casePicker span,.incidentMeta{font-size:13px}
+.scoreCounts>.count{font-size:19px}
+.scoreCounts>div .count{font-size:14px}
+.casePicker .plain{padding:7px 10px;min-height:36px;border-color:#55585d;background:#282a2e;font-size:14px}
+.casePicker .plain:hover{border-color:var(--orange)}
+.casePicker span{margin-top:3px}
+.incidentTools .plain,.trace .viewActions .plain:not(.viewSwitch){color:var(--copy)}
+.suiteTiles button i svg{width:16px;height:16px}
+.suiteTiles button{min-width:28px}
+@media(min-width:1001px){
+ .scoreBand{grid-template-columns:224px minmax(0,1fr) 145px}
+ .incidentTools .plain{font-size:14px}
+ .incidentTools .square{width:38px}
+ .incidentTools{padding-top:6px}
+ .amounts,.decisionCopy p{font-size:15px}
+ .packet,.claimProgress{font-size:13px}
+ .claimMath,.actor small{font-size:14px}
+}
+@media(min-width:826px) and (max-width:1080px){
+ .casePicker .plain{padding-inline:6px;font-size:13px;white-space:nowrap}
+ .tileArea:has(.referenceTiles) .tileNames{display:none}
+ .referenceTiles{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:3px}
+ .referenceTiles button{min-width:0}
+}
+@media(max-width:960px){
+ #header nav[aria-label="Workspace"]{gap:0;margin:0 auto}
+ #header nav[aria-label="Workspace"] button{padding-inline:8px;font-size:14px}
+}
+@media(max-width:825px){
+ #header:has(nav[aria-label="Workspace"]){height:auto;display:grid;grid-template-columns:auto 1fr;grid-template-rows:54px 44px;gap:0 5px;padding-inline:14px}
+ #header nav[aria-label="Workspace"]{display:grid;grid-template-columns:1.45fr 1fr 1fr 1fr;grid-row:2;grid-column:1/-1;width:100%;max-width:580px}
+ #header nav[aria-label="Workspace"] button{padding-inline:2px;gap:5px}
+ #header nav[aria-label="Workspace"] button:after{left:2px;right:2px}
+ #header .tools{justify-self:end}
+ body[data-view=tests] main{padding-top:13px}
+ .incident{margin-bottom:10px}
+ .scoreBand{gap:6px}
+ .casePicker span{display:none}
+ .scoreCounts>.count{font-size:17px}
+ .scoreCounts>div .count{min-height:24px}
+ .casePicker .plain{font-size:13px;min-height:42px}
+ .suiteTiles button{min-width:34px}
+ .suiteTiles button i{height:30px}
+}
+@media(max-width:670px){
+ .incident h1{font-size:clamp(24px,6.7vw,30px);margin:4px 0}
+ .incidentMeta,.incidentMeta button{font-size:12px}
+ .incidentMeta button{min-height:28px;white-space:nowrap}
+ .incidentTools .plain{font-size:13px;padding-inline:3px;min-height:40px}
+ .incidentTools .square{width:35px}
+ .incidentTools .row:first-child{gap:9px}
+ .incidentTools .row:first-child button{font-size:14px}
+ .incidentTools .row:last-child{margin:0}
+ .scoreBand{padding:10px}
+ .scoreCounts{gap:0 7px}
+ .scoreCounts>small{display:none}
+ .scoreCounts>.count{min-height:25px}
+ .scoreCounts>div .count{font-size:13px}
+ .scoreCounts>div .count:before{content:none}
+ .referenceTiles{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+ .referenceTiles button{min-width:0;min-height:36px;padding:0;max-width:none}
+ .referenceTiles button i{height:30px}
+ .referenceTiles button[aria-current=true]::after{height:3px;bottom:0}
+ .workspace{margin-top:12px}
+ .amounts{font-size:13px;gap:3px 11px}
+ .trace .caseIntro{padding:10px 13px}
+ .trace .viewActions .square,.trace .viewActions .viewSwitch{min-height:38px;width:35px}
+ .trace .controls{padding:8px}
+ .trace .controls .square,.trace .controls .primary{width:36px;min-height:36px}
+ .decisionCopy p{font-size:14px}
+}
+@media(max-width:389px){
+ #header:has(nav[aria-label="Workspace"]){padding-inline:8px}
+ #header nav[aria-label="Workspace"] button{font-size:13px}
+ .incidentTools .plain{font-size:12px}
+ .incidentTools .square{width:30px}
+ .incidentTools .row:first-child button{font-size:13px}
+ .scoreBlock{gap:6px}
+ .scoreCounts>.count{font-size:15px}
+ .casePicker .plain{padding:5px;font-size:12px}
+ .scoreDial{width:37px}
+}
+@container trace (max-width:580px){
+ .vault b,.vault .claimMath,.vault .claimProgress,.actor small{font-size:11.5px}
+ .actor b{font-size:13px}
+ .vault .payout:not(.long){font-size:clamp(19px,6.3cqw,25px)}
+ .packet{font-size:11px;max-width:96%;padding:4px 2px}
+}
 </style>
 </head>
 <body>
@@ -2135,6 +2229,7 @@ const money=x=>x==null?'—':'₹'+x.toLocaleString('en-IN');
 const title=x=>x.replaceAll('_',' ').replace(/^./,a=>a.toUpperCase());
 const short=x=>x?.slice(0,8)??'unknown';
 const icons={
+ dashboard:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
  tests:'M4 4h16v16H4z M8 9l2 2 5-5M8 16h8',agents:'M9 3v3m6-3v3M5 7h14v10H5zM2 10v4m20-4v4m-13-3v2m6-2v2M8 20h8',
  suite:'M3 7l9-5 9 5-9 5zM3 12l9 5 9-5M3 17l9 5 9-5',history:'M4 10a8 8 0 1 1 1 7M4 5v5h5M12 7v6l3 2',
  records:'M3 4h18v16H3zM3 10h18M3 15h18M10 10v10',sim:'M9 3h6m-5 0v6l-7 11h18L14 9V3M8 13h8',
@@ -2164,7 +2259,7 @@ const pairs=items=>`<dl>${items.map(([k,v])=>`<div><dt>${h(k)}</dt><dd>${h(v)}</
 const on={},change={};
 let view='tests',info={registry:[],profiles:[]},current=assets.example,base=null,source='example',caseIndex=1,def=reference,ids=['example'],recent=[],verified=null,focus=false,historyRows=[],imported=[],toastId,pollId;
 let busy=false,job,elapsed=0,partialBase=null;
-const pages={tests:'Tests',agents:'Agents',suite:'Suites',history:'History',records:'Records',sim:'Simulator'};
+const pages={tests:'Dashboard',agents:'Agents',suite:'Suites',history:'History',records:'Records',sim:'Simulator'};
 const local=!!boot;
 const webViewer=!local&&assets.web&&/^https?:$/.test(location.protocol);
 const hasTutorial=webViewer&&assets.tutorial;
@@ -2247,7 +2342,7 @@ function header(){
  const brand=webViewer?`<button class="brand homeBack" data-do="go:home" aria-label="Splitsecond home">${wordmark()}</button>`:
   `<div class="brand">${assets.mark.replace('role="img"','aria-hidden="true"')}Splitsecond</div>`;
  $('header').innerHTML=`${brand}
- <nav aria-label="Workspace">${navItems().slice(0,4).map(([k,v])=>btn('go:'+k,v,'','',view===k?'aria-current="page"':'')).join('')}</nav>
+ <nav aria-label="Workspace">${navItems().slice(0,4).map(([k,v])=>btn('go:'+k,v,k==='tests'?'dashboard':'','',view===k?'aria-current="page"':'')).join('')}</nav>
  <div class="row tools">${busy?btn('running','Running','clock','accent'):local?btn('go:agents',verified?.ok?'Ready':'Local app','','connection plain'):btn('go:agents',webViewer?'Run locally':'Offline viewer',webViewer?'plug':'lock','connection plain')}
  ${hasTutorial?btn('tutorial','Watch tutorial','play','plain watch','title="Watch tutorial (2 min)" aria-label="Watch tutorial"'):''}
  ${audioButton()}${ib('workspaceMenu','menu','Workspace menu','plain')}</div>`;
@@ -2656,13 +2751,13 @@ function scoreBand(counts){
    <div class="scoreDial" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke-width="5">
     <circle cx="32" cy="32" r="26" stroke="var(--amber)"/>${arc('var(--teal)',p,0)}${arc('var(--coral)',q,p)}
    </svg><strong>${Math.round(p)}<small>%</small></strong></div>
-   <div class="scoreCounts"><small>Agent checks passed</small>${line(...primary)}
+   <div class="scoreCounts"><small>Agent checks</small>${line(...primary)}
     <div>${others.length?others.map(x=>line(...x)).join(''):btn('browseCases','All cases','list','plain count')}</div>
    </div>
   </div>
   <div class="tileArea">
    <div class="tileNames">${paired?'<span>Baseline</span>':''}<span>${paired?label:'Cases'}</span></div>
-   <div class="suiteTiles ${paired?'paired':''}" style="--slots:${Math.min(18,n)}">${tiles}</div>
+   <div class="suiteTiles ${paired?'paired':n===14?'referenceTiles':''}" style="--slots:${Math.min(18,n)}">${tiles}</div>
   </div>
   <div class="casePicker">${btn('browseCases','Browse cases','list','plain')}<span id="tileName">${h(caseTitle(activeCase()))}</span></div>
  </section>`;
@@ -3670,7 +3765,7 @@ function incidentIntro(){
   <div><div class="incidentMeta">${btn('metadata','Saved example','lock','plain')}<span>Simulated claims · Deliberately flawed</span></div>
    <h1>One ₹2,000 claim. <em>Two payouts.</em></h1>
    <p>Chat gave ₹2,000 in credit. Email refunded the same claim.</p>
-   <p class="purpose">Test support agents on simulated claims before they reach customers.</p>
+   ${webViewer?'':'<p class="purpose">Test support agents on simulated claims before they reach customers.</p>'}
   </div>
   <div class="incidentTools">
    <div class="row">${btn('guide','Try the collision','play','primary')}${btn('testedFix','Compare the fix','pair')}</div>

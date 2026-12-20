@@ -16,4 +16,4 @@ The current two-minute Splitsecond walkthrough uses synthetic cases, AI-generate
 
 ## 20 December 2026 home screen
 
-The public home screen uses an original inline SVG illustration based on the Splitsecond mark, local fonts and CSS motion. Codex assisted with the design, implementation and browser checks.
+The dashboard grid icon is drawn in SVG. The public home screen uses an original inline SVG illustration based on the Splitsecond mark, local fonts and CSS motion. Codex assisted with the design, implementation and browser checks.

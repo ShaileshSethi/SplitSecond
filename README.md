@@ -8,7 +8,7 @@ The tutorial follows the default example from 3/14 to 14/14. Select **Open tutor
 
 ## Start on the web
 
-[Home](https://splitsecond-ruddy.vercel.app/) opens with **Try the demo**, **Watch tutorial** and **Open dashboard**. Select the Splitsecond logo in the dashboard to return home. Bookmark [the dashboard](https://splitsecond-ruddy.vercel.app/#dashboard) to skip the introduction. The offline viewer and local app still open in the workspace.
+[Home](https://splitsecond-ruddy.vercel.app/) opens with **Open dashboard** as the main action. The **Dashboard** shortcut stays in the header as you scroll. On phones, switch between **Dashboard**, **Agents**, **Suites** and **History** directly below the logo. Select the Splitsecond logo in the dashboard to return home. Bookmark [the dashboard](https://splitsecond-ruddy.vercel.app/#dashboard) to skip the introduction. The offline viewer and local app still open in the workspace.
 
 ## Try the collision in 30 seconds
 

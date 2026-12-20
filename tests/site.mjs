@@ -48,13 +48,27 @@ try{
   await click('tutorial');await wait('document.querySelector("#modal video")?.duration===120');
   await click('dismiss');await wait('view==="home"&&!document.querySelector("video")');
  }
- await click('go:tests');await wait('view==="tests"&&location.hash==="#dashboard"');
+ const enter=async()=>{
+  for(const type of ['keyDown','keyUp'])await b.send('Input.dispatchKeyEvent',{type,key:'Enter',code:'Enter',windowsVirtualKeyCode:13,text:type==='keyDown'?'\r':''});
+ };
+ assert(await js(`document.querySelectorAll('a[href="#dashboard"]').length>=2 &&
+  document.querySelector('.enterApp').offsetWidth>=innerWidth*.8 &&
+  document.querySelector('.enterApp').offsetHeight>=44`));
+ await js('document.querySelector(".enterApp").focus()');
+ await enter();await wait('view==="tests"&&location.hash==="#dashboard"');
+ assert(await js(`document.querySelector('nav [aria-current="page"]').innerText.trim()==='Dashboard' &&
+  [...document.querySelectorAll('nav button')].every(el=>el.offsetHeight>=44) &&
+  document.querySelectorAll('.referenceTiles button').length===14 &&
+  [...document.querySelectorAll('.referenceTiles button')].every(el=>el.offsetWidth>=34 && el.offsetHeight>=36)`));
+ await click('go:agents');await wait('view==="agents"');
+ await click('go:tests');await wait('view==="tests"');
  await js('history.back()');await wait('view==="home"');
  await js('history.forward()');await wait('view==="tests"');
  await click('go:home');await wait('view==="home"&&!location.hash');
  await size(1366,768);
  await click('how');assert(await js('document.activeElement.id==="how"'));
- await click('go:agents');await wait('view==="agents"');
+ await js('document.querySelector("#header .enter").click()');await wait('view==="tests"');
+ await click('go:home');await click('go:agents');await wait('view==="agents"');
  await click('go:home');await click('testedFix');
  await wait('view==="tests"&&activeCase().id==="mixed"&&document.getElementById("modal").open');
  await click('dismiss');
@@ -62,15 +76,16 @@ try{
  await wait('view==="tests"&&current.summary.pass===3');
  await shot('site-desktop');
  assert(await js('document.querySelector(".incident h1").innerText.includes("Two payouts.")&&document.querySelector(".controls").getBoundingClientRect().bottom<=innerHeight'));
+ for(const width of [320,390,670,671,826,850,1001,1081,1366]){
+  await size(width,800);
+  assert(await js('document.querySelector("nav").offsetHeight>0 && document.querySelector(".referenceTiles").scrollWidth<=document.querySelector(".referenceTiles").clientWidth'), 'All example cases visible at '+width);
+ }
  await shot('site-entry-phone',390,844);
  await size(1366,768);
  // Put a non-default, unsaved simulator state behind the exercise, then test native focus return.
  await js(`loadSim(assets.scenarios[3]);scenario.title="Local copy";guard=true;orderIndex=3;
   var untouched=JSON.stringify([scenario,orderIndex,guard,simCursor,step,current,query,filter,draft]);
   document.querySelector('[data-do="guide"]').focus()`);
- const enter=async()=>{
-  for(const type of ['keyDown','keyUp'])await b.send('Input.dispatchKeyEvent',{type,key:'Enter',code:'Enter',windowsVirtualKeyCode:13,text:type==='keyDown'?'\r':''});
- };
  await enter();await wait('document.querySelector("#collisionGuide").open',2500);
  assert(await js('document.activeElement.id==="moveCheck"'));
  const total=()=>js('document.querySelector(".ledgerTotals span:nth-child(2) b").textContent');

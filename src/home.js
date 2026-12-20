@@ -9,7 +9,7 @@ function homeHeader(){
   ${btn('go:agents','Connect agents')}
   ${sourceLink}
  </nav>
- <button data-do="go:tests" class="enter">Open dashboard ${icon('arrow',16)}</button>`;
+ <a class="enter" href="#dashboard">${icon('dashboard',18)} Dashboard</a>`;
 }
 on.how=()=>{
  $('how').focus({preventScroll:true});
@@ -28,8 +28,9 @@ function homepage(){
    <h1 id="homeTitle">Two agents.<br><span>One refund.</span></h1>
    <p>Chat issues store credit. Email refunds the same order. Splitsecond lets you reproduce the double payout and test a fix before your agents go live.</p>
    <div class="homeActions">
-    <button class="runDemo" data-do="guide">Try the demo ${icon('arrow',19)}</button>
-    ${hasTutorial?`<button data-do="tutorial">${icon('play',16)} Watch tutorial <small>2:00</small></button>`:btn('go:tests','View test results','tests')}
+    <a href="#dashboard" class="enterApp">Open dashboard ${icon('arrow',20)}</a>
+    <button data-do="guide">Try the demo</button>
+    ${hasTutorial?`<button class="homeWatch" data-do="tutorial">${icon('play',16)} Watch tutorial <small>2:00</small></button>`:''}
    </div>
   </div>
   ${processor()}
@@ -117,9 +118,8 @@ function processor(){
  </div>`;
 }
 
-// Home and the workspace occupy separate browser history entries. The dashboard
-// keeps its in-memory cases when navigating between the two.
-if(webViewer)window.addEventListener('popstate',()=>{
+// Keep real dashboard links shareable. Back and Forward preserve the in-memory run.
+function syncHomeRoute(){
  if(location.hash==='#collision'){
   if($('modal').open)on.dismiss();
   if(!$('collisionGuide').open)on.guide();
@@ -130,7 +130,11 @@ if(webViewer)window.addEventListener('popstate',()=>{
  if($('modal').open)on.dismiss();
  const home=location.hash==='';
  if(home!==(view==='home'))go(home?'home':'tests',true);
-});
+}
+if(webViewer){
+ window.addEventListener('popstate',syncHomeRoute);
+ window.addEventListener('hashchange',syncHomeRoute);
+}
 
 if(webViewer)$('collisionGuide').addEventListener('close',()=>{
  if(location.hash==='#collision')history.replaceState(null,'',location.pathname+location.search+(view==='home'?'':'#dashboard'));

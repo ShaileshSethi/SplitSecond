@@ -16,7 +16,7 @@ function incidentIntro(){
   <div><div class="incidentMeta">${btn('metadata','Saved example','lock','plain')}<span>Simulated claims · Deliberately flawed</span></div>
    <h1>One ₹2,000 claim. <em>Two payouts.</em></h1>
    <p>Chat gave ₹2,000 in credit. Email refunded the same claim.</p>
-   <p class="purpose">Test support agents on simulated claims before they reach customers.</p>
+   ${webViewer?'':'<p class="purpose">Test support agents on simulated claims before they reach customers.</p>'}
   </div>
   <div class="incidentTools">
    <div class="row">${btn('guide','Try the collision','play','primary')}${btn('testedFix','Compare the fix','pair')}</div>

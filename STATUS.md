@@ -2,7 +2,7 @@
 
 ## Public home screen · 20 December 2026
 
-The web viewer opens on a dedicated home screen. The diagram illustrates the protected case. **Try the demo** opens the interactive simulation, **Compare results** opens saved evidence and **Set up locally** opens the Agents guide. The dashboard remains available at `#dashboard`. The Local and Offline packages keep their original entry points.
+The web viewer opens on a dedicated home screen. The diagram illustrates the protected case. **Try the demo** opens the interactive simulation, **Compare results** opens saved evidence and **Set up locally** opens the Agents guide. Both **Open dashboard** and the header shortcut link to `#dashboard`. The mobile workspace shows its four main sections and splits the 14 example results into two rows. The Local and Offline packages keep their original entry points.
 
 ## Web tutorial · 19 December 2026
 
