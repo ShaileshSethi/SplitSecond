@@ -2209,7 +2209,7 @@ $('modal').addEventListener('close',()=>{
  if($('modal').open)return;
  $('modal').querySelector('video')?.pause();
  $('modal').innerHTML='';
- if(hasTutorial&&location.hash==='#tutorial')history.replaceState(null,'',location.pathname+location.search);
+ if(hasTutorial&&location.hash==='#tutorial')history.replaceState(null,'',location.pathname+location.search+(view==='home'?'':'#dashboard'));
 });
 function ask(label,message,act,button){modal(label,note(message)+btn(act,button,'','danger'))}
 async function copy(value){
@@ -2243,7 +2243,10 @@ async function api(action,args={}){
 const navItems=()=>Object.entries(pages);
 const projectName=()=>def.name==='Reference'?'Support QA':def.name;
 function header(){
- $('header').innerHTML=`<div class="brand">${assets.mark.replace('role="img"','aria-hidden="true"')}Splitsecond</div>
+ if(view==='home'){$('header').innerHTML=homeHeader();return}
+ const brand=webViewer?`<button class="brand homeBack" data-do="go:home" aria-label="Splitsecond home">${wordmark()}</button>`:
+  `<div class="brand">${assets.mark.replace('role="img"','aria-hidden="true"')}Splitsecond</div>`;
+ $('header').innerHTML=`${brand}
  <nav aria-label="Workspace">${navItems().slice(0,4).map(([k,v])=>btn('go:'+k,v,'','',view===k?'aria-current="page"':'')).join('')}</nav>
  <div class="row tools">${busy?btn('running','Running','clock','accent'):local?btn('go:agents',verified?.ok?'Ready':'Local app','','connection plain'):btn('go:agents',webViewer?'Run locally':'Offline viewer',webViewer?'plug':'lock','connection plain')}
  ${hasTutorial?btn('tutorial','Watch tutorial','play','plain watch','title="Watch tutorial (2 min)" aria-label="Watch tutorial"'):''}
@@ -2259,13 +2262,21 @@ on.workspaceMenu=()=>modal('Workspace',`<div class="appMenu">
  ${local?btn('off','Shut down','power','jump plain'):''}</div>`);
 function draw(){
  pause();header();document.body.dataset.view=view;
+ if(view==='home'){
+  $('main').innerHTML=homepage();
+  document.title='Splitsecond · Test AI support agents';
+  return;
+ }
  $('main').innerHTML=({tests:results,agents:connections,suite:suitePage,history:historyPage,records:recordsPage,sim:simPage,running:runningPage})[view]();
  document.title='Splitsecond · '+(pages[view]??'Running');
  if(view==='tests'){
   refreshList();tableRows();highlightTile();const board=document.querySelector('.board');if(board&&step===trace().length)board.scrollLeft=board.scrollWidth;
  }
 }
-function go(page){
+function go(page,fromHistory=false){
+ if(webViewer&&!fromHistory&&((view==='home')!==(page==='home'))){
+  history.pushState(null,'',location.pathname+location.search+(page==='home'?'':'#dashboard'));
+ }
  clearTimeout(toastId);$('toast').hidden=true;
  if(view!==page){if(view==='sim')simCursor=step;if(view==='tests')resultCursor=step;step=page==='sim'?simCursor:resultCursor}
  if(view==='records'&&page!==view)csvReader?.abort();
@@ -2310,6 +2321,7 @@ async function init(){
    }
   }
  }
+ if(webViewer&&!['#collision','#dashboard','#tutorial'].includes(location.hash))view='home';
  draw();
  if(webViewer&&location.hash==='#collision')on.guide();
  if(hasTutorial&&location.hash==='#tutorial')on.tutorial();

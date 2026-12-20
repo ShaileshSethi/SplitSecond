@@ -76,7 +76,7 @@ export async function chrome(){
   assert(over<=1);
  }
  async function load(url){
-  await send('Page.navigate',{url});await sleep(300);await wait('!!document.querySelector(".workspace")',5000);
+  await send('Page.navigate',{url});await sleep(300);await wait('!!document.querySelector(".workspace,.landing")',5000);
  }
  async function upload(act,file){
   await click(act);

@@ -6,9 +6,13 @@ Test a local support agent against fictional claims. Inspect a specific violatio
 
 The tutorial follows the default example from 3/14 to 14/14. Select **Open tutorial example** to replay the same scenario. The separate team preset starts at 5/14.
 
+## Start on the web
+
+[Home](https://splitsecond-ruddy.vercel.app/) opens with **Try the demo**, **Watch tutorial** and **Open dashboard**. Select the Splitsecond logo in the dashboard to return home. Bookmark [the dashboard](https://splitsecond-ruddy.vercel.app/#dashboard) to skip the introduction. The offline viewer and local app still open in the workspace.
+
 ## Try the collision in 30 seconds
 
-Open [index.html](index.html) directly from this checkout. Use **Try the collision**, then **Move email’s check earlier**. Both agents see an open claim. The second action changes the issued value from ₹2,000 to ₹4,000. Turn on protection and compare the exact same order. The service rejects the stale request and the first ₹2,000 stays issued.
+Choose **Try the demo** on the web or open [index.html](index.html) directly from this checkout. In the offline viewer, use **Try the collision**. Then **Move email’s check earlier**. Both agents see an open claim. The second action changes the issued value from ₹2,000 to ₹4,000. Turn on protection and compare the exact same order. The service rejects the stale request and the first ₹2,000 stays issued.
 
 Choose **See the tested fix** to switch from a hypothetical simulation to two saved runs. Select **Check the second claim**. Voice still issues the separate ₹800 replacement. Step to the end to see the total simulated face value change from ₹4,800 to ₹2,800. The button **Compare the fix** goes straight to this evidence. See the [90-second walkthrough](submission/DEMO.md).
 

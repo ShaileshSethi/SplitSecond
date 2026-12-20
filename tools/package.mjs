@@ -29,7 +29,7 @@ const app=[...common,'Start-Splitsecond.cmd','README.md','STATUS.md','package.js
  ...files('src','workflow records','.mjs')];
 const source=[...app,'.gitignore','.gitattributes','AGENTS.md','Splitsecond-Master-Prompt.md',
  'vercel.json','.vercelignore','tools/build-site.mjs','tests/site.mjs',
- ...files('assets/fonts','DMMono-Regular.ttf SpaceGrotesk-Bold.ttf'),...files('src','dashboard.html dashboard.css app.js studio.js workbench.js workbench.css collision.js collision.css compare.js connect.js labs.js insights.js results.js model.js shell.html styles.css ui.js'),
+ ...files('assets/fonts','DMMono-Regular.ttf SpaceGrotesk-Bold.ttf'),...files('src','dashboard.html dashboard.css home.css home.js app.js studio.js workbench.js workbench.css collision.js collision.css compare.js connect.js labs.js insights.js results.js model.js shell.html styles.css ui.js'),
  ...files('tools','accept-m1 check package verify-release record','.mjs'),
  ...files('tests','agents.test analysis.test review.test fixtures.test integration.test model.test product.test ui.test chrome oracle playback','.mjs'),
  'tests/legacy.html','tests/expected.json',

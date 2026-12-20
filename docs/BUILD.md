@@ -26,7 +26,8 @@ The site build validates the default and team example pairs and assembles the sa
 
 ## Architecture
 
-- `src/collision.js` and `src/collision.css` implement the built-in timing exercise. A private copy of the two-agent fixture is parsed and enumerated with `src/workflow.mjs`. The only deep link is the fixed `#collision` fragment in web mode. The exercise never accepts uploaded adapter data.
+- `src/home.js` and `src/home.css` are bundled only for the public web build. Use the root URL for the introduction, `#dashboard` for the saved test example and `#tutorial` for the video.
+- `src/collision.js` and `src/collision.css` implement the built-in timing exercise. A private copy of the two-agent fixture is parsed and enumerated with `src/workflow.mjs`. The fixed `#collision` link opens the exercise in web mode. The exercise never accepts uploaded adapter data.
 - `examples/team-pair.json` contains two independently executed, validated runs on the reference suite. Generate fresh evidence in new output directories to check the setup. The baseline is expected to exit 1. Run each command separately.
 
 ```sh

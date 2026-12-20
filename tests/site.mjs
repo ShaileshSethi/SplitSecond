@@ -40,6 +40,26 @@ try{
  assert.equal(await js('!!webViewer&&!local&&source==="example"'),true);
  assert.equal(await js('!!hasTutorial'),tutorial);
  assert(!requests.some(path=>path.split('?')[0].endsWith('.mp4')));
+ assert(await js('view==="home"&&!!document.getElementById("homeTitle")&&!document.querySelector(".workspace")'));
+ await shot('home-desktop');await shot('home-mobile',390,844);
+ await click('guide');await wait('document.getElementById("collisionGuide").open');
+ await click('exitGuide');await wait('view==="home"&&!exercise');
+ if(tutorial){
+  await click('tutorial');await wait('document.querySelector("#modal video")?.duration===120');
+  await click('dismiss');await wait('view==="home"&&!document.querySelector("video")');
+ }
+ await click('go:tests');await wait('view==="tests"&&location.hash==="#dashboard"');
+ await js('history.back()');await wait('view==="home"');
+ await js('history.forward()');await wait('view==="tests"');
+ await click('go:home');await wait('view==="home"&&!location.hash');
+ await size(1366,768);
+ await click('how');assert(await js('document.activeElement.id==="how"'));
+ await click('go:agents');await wait('view==="agents"');
+ await click('go:home');await click('testedFix');
+ await wait('view==="tests"&&activeCase().id==="mixed"&&document.getElementById("modal").open');
+ await click('dismiss');
+ await load(base+'?test=entry#dashboard');
+ await wait('view==="tests"&&current.summary.pass===3');
  await shot('site-desktop');
  assert(await js('document.querySelector(".incident h1").innerText.includes("Two payouts.")&&document.querySelector(".controls").getBoundingClientRect().bottom<=innerHeight'));
  await shot('site-entry-phone',390,844);
@@ -128,7 +148,7 @@ try{
   assert(await js('document.querySelector("#modal video").getBoundingClientRect().right<=innerWidth'));
   await shot('site-tutorial-mobile');
   await click('defaultPreset');
-  await wait('!location.hash&&!document.querySelector("video")&&current.summary.pass===3&&activeCase().id==="collision"');
+  await wait('location.hash==="#dashboard"&&!document.querySelector("video")&&current.summary.pass===3&&activeCase().id==="collision"');
   await size(1366,768);
  }
  await click('go:agents');

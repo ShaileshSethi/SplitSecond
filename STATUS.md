@@ -1,5 +1,9 @@
 # Splitsecond · Verification notes
 
+## Public home screen · 20 December 2026
+
+The web viewer opens on a dedicated home screen. The diagram illustrates the protected case. **Try the demo** opens the interactive simulation, **Compare results** opens saved evidence and **Set up locally** opens the Agents guide. The dashboard remains available at `#dashboard`. The Local and Offline packages keep their original entry points.
+
 ## Web tutorial · 19 December 2026
 
 The public viewer uses the supplied 120-second 1080p walkthrough of the default example (3/14 → 14/14). Open **Watch tutorial** or visit `#tutorial`. The matching transcript and 53 English subtitle cues accompany the video. The previous 5/14 team example is still available in the workspace menu.

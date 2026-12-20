@@ -22,15 +22,17 @@ export function render({web=false,tutorial=false}={}){
   downloads:Object.fromEntries(['agent.mjs','agent.py','csv/records.csv','csv/review.csv','turn.json','reply.json','decisions.json'].map(f=>[f.split('/').at(-1),text('examples/'+f)]))};
  if(web)Object.assign(files,{web:true,tutorial});
  const scripts=['app','studio','insights','workbench','compare','results','connect','labs','collision'].map(x=>text('src/'+x+'.js'));
+ if(web)scripts.push(text('src/home.js'));
  const handlers=new Set();
  for(const code of scripts)for(const [,name] of code.matchAll(/\b((?:on|change)\.\w+)\s*=(?!=)/g)){
   if(handlers.has(name))throw Error('Duplicate UI action '+name);
   handlers.add(name);
  }
- const parts={CSS:text('src/dashboard.css')+'\n'+text('src/workbench.css')+'\n'+text('src/collision.css'),FONT1:font('SpaceGrotesk-Bold'),FONT2:font('DMMono-Regular'),
+ const parts={CSS:text('src/dashboard.css')+'\n'+text('src/workbench.css')+'\n'+text('src/collision.css')+(web?'\n'+text('src/home.css'):''),FONT1:font('SpaceGrotesk-Bold'),FONT2:font('DMMono-Regular'),
   UI:['const modules={},assets='+JSON.stringify(files).replaceAll('<','\\u003c')+';',bundle(),...scripts,'startWorkspace();'].join('\n'),
   OFL:['space-grotesk','dm-mono'].map(f=>text('assets/fonts/'+f+'-OFL.txt')).join('\n')};
  let page=text('src/dashboard.html');
+ if(web)page=page.replace('<title>', '<meta name="description" content="Test AI support agents on simulated claims. Replay a double refund, review the fix and check the same cases offline.">\n<title>');
  if(web&&tutorial)page=page.replace("default-src 'none';","default-src 'none'; media-src 'self';");
  for(const [name,content] of Object.entries(parts)){
   const key='__'+name+'__';
