@@ -2,13 +2,6 @@
 
 **[Try the collision](https://splitsecond-ruddy.vercel.app/#collision)** · [Open the dashboard](https://splitsecond-ruddy.vercel.app/#dashboard) · [Run locally](#run-locally)
 
-<a href="https://splitsecond-ruddy.vercel.app/#collision">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/ShaileshSethi/ShaileshSethi/main/assets/splitsecond.jpg" />
-    <img src="https://raw.githubusercontent.com/ShaileshSethi/ShaileshSethi/main/assets/splitsecond.webp" width="100%" alt="Open Splitsecond. Chat and email issue two refunds for the same claim. The retest blocks the second payment." />
-  </picture>
-</a>
-
 Two support agents see the same open claim. Each issues ₹2,000. Replay the collision with **Protection** enabled to see the second payment blocked.
 
 Test a local support agent against fictional claims. Inspect a specific violation, review a repair and run a separate candidate on the same manifest. No account, API, telemetry, model weights or package install is required. [Quick start](QUICKSTART.md) · [Evidence and limitations](STATUS.md)
